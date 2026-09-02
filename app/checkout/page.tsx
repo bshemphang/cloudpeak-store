@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useCart } from '../../context/CartContext';
+import { useCart, hasSavedCartItems } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import SafeImage from '../../components/SafeImage';
 import MountainRidgeDivider from '../../components/MountainRidgeDivider';
 import { SITE } from '../../lib/site';
 import { calculatePrebookAmount } from '../../lib/order-utils';
-import type { CustomerDetails } from '../../types/order';
+import type { CustomerDetails, Order } from '../../types/order';
 import Script from 'next/script';
 
 const emptyCustomer: CustomerDetails = {
@@ -54,6 +54,10 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Remembers the DB order created for the current cart+customer so that
+  // retrying a failed/cancelled payment reuses it instead of duplicating it.
+  const pendingOrderRef = useRef<{ order: Order; signature: string } | null>(null);
+
   const prebookAmount = calculatePrebookAmount(cartTotal);
 
   useEffect(() => {
@@ -72,7 +76,7 @@ export default function CheckoutPage() {
   }, [user]);
 
   useEffect(() => {
-    if (cart.length === 0) {
+    if (cart.length === 0 && !hasSavedCartItems()) {
       router.replace('/shop');
     }
   }, [cart.length, router]);
@@ -110,25 +114,39 @@ export default function CheckoutPage() {
 
     let dbOrderData: any = null;
 
-    try {
-      // 1. Create the order in the local database/store
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customer,
-          items: cart.map(({ id, name, price, quantity, image, size, color }) => ({
-            id, name, price, quantity, image, size, color,
-          })),
-          subtotal: cartTotal,
-        }),
-      });
+    const attemptSignature = JSON.stringify({
+      customer,
+      items: cart.map(({ id, name, price, quantity, image, size, color }) => ({
+        id, name, price, quantity, image, size, color,
+      })),
+      subtotal: cartTotal,
+    });
 
-      dbOrderData = await res.json();
-      if (!res.ok) {
-        setError(dbOrderData.error ?? 'Something went wrong. Please try again.');
-        setLoading(false);
-        return;
+    try {
+      // 1. Create the order in the local database/store (reuse a pending order
+      // created by an earlier attempt for the same cart and customer).
+      if (pendingOrderRef.current?.signature === attemptSignature) {
+        dbOrderData = { order: pendingOrderRef.current.order };
+      } else {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer,
+            items: cart.map(({ id, name, price, quantity, image, size, color }) => ({
+              id, name, price, quantity, image, size, color,
+            })),
+            subtotal: cartTotal,
+          }),
+        });
+
+        dbOrderData = await res.json();
+        if (!res.ok) {
+          setError(dbOrderData.error ?? 'Something went wrong. Please try again.');
+          setLoading(false);
+          return;
+        }
+        pendingOrderRef.current = { order: dbOrderData.order, signature: attemptSignature };
       }
     } catch {
       setError('Network error creating order. Please check your connection.');
@@ -202,6 +220,7 @@ export default function CheckoutPage() {
             }
 
             clearCart();
+            pendingOrderRef.current = null;
             router.push(`/order-confirmation/${dbOrderData.order.id}`);
           } catch {
             setError('Payment verification failed due to network error. Please contact support.');

@@ -367,9 +367,19 @@ export default function ProfilePage() {
                   {/* Order Financials */}
                   <div className="bg-storeWhite border-t border-borderGray px-4 py-3 flex flex-wrap justify-between items-center gap-3 text-xs">
                     <div>
-                      <span className="text-midnightNavy/50 uppercase tracking-widest font-bold">Amount Paid: </span>
+                      <span className="text-midnightNavy/50 uppercase tracking-widest font-bold">
+                        {order.status === 'pending_prebook' ? 'Amount Due: ' : 'Amount Paid: '}
+                      </span>
                       <strong className="text-sm font-black text-midnightNavy">₹{order.subtotal.toLocaleString('en-IN')}</strong>
                     </div>
+                    {order.status === 'pending_prebook' && (
+                      <Link
+                        href={`/order-confirmation/${order.id}`}
+                        className="bg-summitGold text-midnightNavy px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-summitGoldLight transition-colors"
+                      >
+                        Complete Payment →
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}

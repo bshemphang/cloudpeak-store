@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import ProductCard from '../../components/ProductCard';
 import MountainRidgeDivider from '../../components/MountainRidgeDivider';
 import ScrollReveal from '../../components/ScrollReveal';
@@ -9,22 +10,26 @@ import type { Product } from '../../types/product';
 
 interface ShopClientProps {
   initialProducts: Product[];
+  initialCategory: string;
 }
 
-export default function ShopClient({ initialProducts }: ShopClientProps) {
-  const [activeCategory, setActiveCategory] = useState('All');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const cat = params.get('category');
-      if (cat && ['Men', 'Women', 'Kids'].includes(cat)) {
-        setActiveCategory(cat);
-      }
-    }
-  }, []);
+export default function ShopClient({ initialProducts, initialCategory }: ShopClientProps) {
+  const router = useRouter();
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   const categories = ['All', ...PRODUCT_CATEGORIES];
+
+  const handleCategoryClick = (category: string) => {
+    setActiveCategory(category);
+    const params = new URLSearchParams(window.location.search);
+    if (category === 'All') {
+      params.delete('category');
+    } else {
+      params.set('category', category);
+    }
+    const query = params.toString();
+    router.replace(query ? `/shop?${query}` : '/shop', { scroll: false });
+  };
 
   const filteredProducts = activeCategory === 'All'
     ? initialProducts
@@ -47,7 +52,7 @@ export default function ShopClient({ initialProducts }: ShopClientProps) {
             {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => handleCategoryClick(category)}
                 className={`text-xs font-bold tracking-widest uppercase transition-colors ${
                   activeCategory === category
                     ? 'text-summitGoldDark border-b-2 border-summitGold pb-1'

@@ -1,10 +1,24 @@
 'use client';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '../context/CartContext';
 import SafeImage from './SafeImage';
 
 export default function CartSidebar() {
   const { isCartOpen, closeCart, cart, removeFromCart, updateQuantity, cartTotal } = useCart();
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeCart();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isCartOpen, closeCart]);
 
   if (!isCartOpen) return null;
 

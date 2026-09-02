@@ -20,6 +20,12 @@
 # production
 /build
 
+# local runtime data stores (orders/products written by file fallback)
+/data
+
+# locally uploaded review media (written by the file fallback)
+/public/uploads
+
 # misc
 .DS_Store
 *.pem

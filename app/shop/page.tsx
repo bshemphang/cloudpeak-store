@@ -13,8 +13,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Shop() {
+export default async function Shop({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const products = await getAllProducts();
+  const { category } = await searchParams;
+  const initialCategory = category && ['Men', 'Women', 'Kids'].includes(category) ? category : 'All';
 
-  return <ShopClient initialProducts={products} />;
+  return <ShopClient initialProducts={products} initialCategory={initialCategory} />;
 }

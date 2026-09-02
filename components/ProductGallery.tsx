@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SafeImage from './SafeImage';
 
 type ProductGalleryProps = {
@@ -13,6 +13,19 @@ export default function ProductGallery({ images, alt, isNew }: ProductGalleryPro
   const [selected, setSelected] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const gallery = images.length > 0 ? images : ['/images/product-fallback.svg'];
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [zoomOpen]);
 
   return (
     <div className="flex flex-col-reverse md:flex-row gap-3 md:gap-4">

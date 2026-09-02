@@ -132,6 +132,14 @@ export default function OrderConfirmationPage() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          {!isPaid && (
+            <Link
+              href="/checkout"
+              className="bg-summitGold text-midnightNavy px-8 py-4 text-xs font-black uppercase tracking-widest hover:bg-summitGoldLight transition-colors text-center"
+            >
+              Retry Payment
+            </Link>
+          )}
           <Link
             href="/shop"
             className="bg-midnightNavy text-summitGold px-8 py-4 text-xs font-black uppercase tracking-widest hover:bg-midnightNavyLight transition-colors text-center"

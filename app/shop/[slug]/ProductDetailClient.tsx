@@ -41,8 +41,23 @@ export default function ProductDetailClient({ product, similarProducts }: Produc
   // Lightbox media
   const [activeMediaUrl, setActiveMediaUrl] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!activeMediaUrl) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveMediaUrl(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [activeMediaUrl]);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const normalized = normalizeProduct(product);
+
+  const MAX_REVIEW_MEDIA = 5;
 
   const getDisplayPrice = () => {
     if (normalized.sizePrices && normalized.sizePrices[selectedSize]) {
@@ -131,6 +146,15 @@ export default function ProductDetailClient({ product, similarProducts }: Produc
   // Handle Review Media Upload
   const handleMediaUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
+
+    const remaining = MAX_REVIEW_MEDIA - uploadedMedia.length;
+    if (remaining <= 0) {
+      setReviewError(`You can attach up to ${MAX_REVIEW_MEDIA} photos/videos.`);
+      return;
+    }
+
+    const files = Array.from(e.target.files).slice(0, remaining);
+    const skipped = e.target.files.length - files.length;
     setUploadingMedia(true);
     setReviewError('');
 
@@ -141,8 +165,8 @@ export default function ProductDetailClient({ product, similarProducts }: Produc
         headers['Authorization'] = `Bearer ${user.token}`;
       }
 
-      for (let i = 0; i < e.target.files.length; i++) {
-        const file = e.target.files[i];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         const formData = new FormData();
         formData.append('file', file);
 
@@ -166,6 +190,9 @@ export default function ProductDetailClient({ product, similarProducts }: Produc
       }
 
       setUploadedMedia((prev) => [...prev, ...urls]);
+      if (skipped > 0) {
+        setReviewError(`You can attach up to ${MAX_REVIEW_MEDIA} photos/videos. Extra files were skipped.`);
+      }
     } catch (err: any) {
       setReviewError(err.message || 'File upload failed. Images/videos only.');
     } finally {
@@ -452,11 +479,15 @@ export default function ProductDetailClient({ product, similarProducts }: Produc
                         />
                         <button
                           type="button"
-                          disabled={uploadingMedia}
+                          disabled={uploadingMedia || uploadedMedia.length >= MAX_REVIEW_MEDIA}
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-full text-center border-2 border-dashed border-borderGray py-3 text-xs font-black uppercase tracking-wider text-midnightNavy hover:border-summitGold transition-colors bg-storeWhite"
+                          className="w-full text-center border-2 border-dashed border-borderGray py-3 text-xs font-black uppercase tracking-wider text-midnightNavy hover:border-summitGold transition-colors bg-storeWhite disabled:opacity-40 disabled:hover:border-borderGray"
                         >
-                          {uploadingMedia ? 'Uploading...' : '📤 Choose Files (Max 5)'}
+                          {uploadingMedia
+                            ? 'Uploading...'
+                            : uploadedMedia.length >= MAX_REVIEW_MEDIA
+                              ? '📤 Maximum 5 files reached'
+                              : '📤 Choose Files (Max 5)'}
                         </button>
                       </div>
 
