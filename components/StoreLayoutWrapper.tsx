@@ -6,7 +6,6 @@ import Navbar from './Navbar';
 import CartSidebar from './CartSidebar';
 import AnnouncementBar from './AnnouncementBar';
 import CustomCursor from './CustomCursor';
-import WhatsAppButton from './WhatsAppButton';
 import Newsletter from './Newsletter';
 import Logo from './Logo';
 import { SITE } from '../lib/site';
@@ -27,7 +26,6 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
         <Navbar />
       </header>
       <CartSidebar />
-      <WhatsAppButton />
 
       <main className="flex-grow">
         {children}
@@ -41,15 +39,16 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
             <div className="space-y-6">
               <Logo variant="footer" />
               <p className="text-storeWhite/50 text-sm leading-relaxed font-medium">
-                {SITE.location}<br />WhatsApp: +91 00000 00000<br />{SITE.email}
+                Shillong, Meghalaya, India<br />{SITE.email}
               </p>
             </div>
             <div>
               <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Main Menu</h4>
               <ul className="space-y-4 text-sm text-storeWhite/60 font-medium">
                 <li><Link href="/" className="hover:text-summitGold transition-colors">Home</Link></li>
-                <li><Link href="/shop" className="hover:text-summitGold transition-colors">Shop All</Link></li>
+                <li><Link href="/shillong-december-events-notes" className="hover:text-summitGold transition-colors">December Events Notes</Link></li>
                 <li><Link href="/about" className="hover:text-summitGold transition-colors">Our Story</Link></li>
+                <li><Link href="/shop" className="hover:text-summitGold transition-colors">Shop All</Link></li>
               </ul>
             </div>
             <div>
@@ -61,10 +60,10 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Socials</h4>
+              <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Contact</h4>
               <div className="flex flex-col space-y-4 text-sm text-storeWhite/60 font-medium">
-                <span className="cursor-pointer hover:text-summitGold transition-colors">Instagram</span>
-                <span className="cursor-pointer hover:text-summitGold transition-colors">WhatsApp</span>
+                <a href={`mailto:${SITE.email}`} className="hover:text-summitGold transition-colors">{SITE.email}</a>
+                <p className="text-storeWhite/40 text-xs leading-relaxed">Written anonymously from Shillong by x3npai. Questions or corrections welcome.</p>
               </div>
             </div>
           </div>
