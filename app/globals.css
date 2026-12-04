@@ -28,9 +28,35 @@
   }
 }
 
+/* Fluid editorial type scale. Headings size with clamp(), not breakpoints. */
 .font-display {
-  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
   letter-spacing: -0.01em;
+}
+
+.h-display {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.h-section {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 2.5vw + 0.75rem, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+/* Micro eyebrow label: 11px, wide tracking, mono. Used for field metadata. */
+.eyebrow {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 /* Keep scroll-reveal harmless and visible immediately on 2G/slow JS */
@@ -48,9 +74,9 @@
 
 .prose-policy h2,
 .prose-guide h2 {
-  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #15221E;
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
@@ -106,7 +132,7 @@
   border-color: #0F6B5C;
 }
 
-/* Showcase styles: award-style motion and type */
+/* Hero entrance: ends visible, never hides content when JS or CSS fails */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -122,33 +148,128 @@
   animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes marqueeMove {
-  from {
-    transform: translateX(0);
+/* Reading progress hairline. Pure CSS scroll-driven animation, guarded so
+   older browsers simply show no bar instead of breaking. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #0F6B5C;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scrollProgress linear both;
+    animation-timeline: scroll();
   }
-  to {
-    transform: translateX(-50%);
+  @keyframes scrollProgress {
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
-.marquee-track {
-  animation: marqueeMove 36s linear infinite;
+/* Gentle scroll reveals. Default state is fully visible; the animation only
+   applies in browsers that support scroll-driven animations. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: riseIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+/* Living trail line: draws down as the section enters view, fully drawn
+   on browsers without scroll-driven animation support. */
+.trail-draw {
+  transform-origin: top;
 }
 
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(251, 251, 249, 0.28);
+@supports (animation-timeline: view()) {
+  .trail-draw {
+    animation: drawLine linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  @keyframes drawLine {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* Photo hover: only the image inside scales, the frame stays fixed.
+   Zero layout shift. */
+.photo-zoom {
+  overflow: hidden;
+}
+
+.photo-zoom img {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* Whisper-quiet topographic contour watermark behind section headers. */
+.contour-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%2315221E' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M-20 100 C 80 60, 160 140, 260 100 S 420 120, 440 90'/%3E%3Cpath d='M-20 180 C 80 140, 160 220, 260 180 S 420 200, 440 170'/%3E%3Cpath d='M-20 260 C 80 220, 160 300, 260 260 S 420 280, 440 250'/%3E%3Cpath d='M-20 340 C 80 300, 160 380, 260 340 S 420 360, 440 330'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 400px 400px;
+}
+
+/* Scroll cue line under the hero. */
+@keyframes cueDrop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: cueDrop 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
     animation: none;
   }
-  .marquee-track {
+  .scroll-cue-line {
+    animation: none;
+  }
+  .reveal,
+  .trail-draw {
     animation: none;
   }
   html {
