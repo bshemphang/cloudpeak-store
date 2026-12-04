@@ -2,7 +2,6 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import AnnouncementBar from './AnnouncementBar';
 import Navbar from './Navbar';
 import CartSidebar from './CartSidebar';
 import { SITE } from '../lib/site';
@@ -10,6 +9,7 @@ import { SITE } from '../lib/site';
 export default function StoreLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
+  const isHome = pathname === '/';
 
   if (isAdmin) {
     return <>{children}</>;
@@ -17,9 +17,11 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
 
   return (
     <div className="min-h-screen flex flex-col bg-cloudPaper text-pineInk">
-      <AnnouncementBar />
       <Navbar />
       <CartSidebar />
+      {/* Fixed navbar sits over the full-bleed hero on the homepage. On every
+          other page, hold 72px of space so page content starts below it. */}
+      {!isHome && <div className="h-[72px] shrink-0" aria-hidden="true" />}
 
       <main id="main-content" className="flex-1">
         {children}
