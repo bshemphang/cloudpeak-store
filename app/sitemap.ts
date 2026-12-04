@@ -7,9 +7,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Static Routes
   const staticRoutes = [
     '',
-    '/shop',
+    '/shillong-december-events-notes',
     '/about',
     '/contact',
+    '/shop',
     '/privacy-policy',
     '/return-policy',
     '/terms-and-conditions',
@@ -17,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'daily' as const,
-    priority: route === '' ? 1.0 : route === '/shop' ? 0.9 : 0.7,
+    priority: route === '' ? 1.0 : route === '/shillong-december-events-notes' ? 0.9 : route === '/shop' ? 0.5 : 0.7,
   }));
 
   // 2. Dynamic Product Routes
