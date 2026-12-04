@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import HeroShowcase from '../components/HeroShowcase';
+import MarqueeStrip from '../components/MarqueeStrip';
+import Mountain3D from '../components/Mountain3D';
 
 export const metadata: Metadata = {
   title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
@@ -159,67 +162,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      {/* Light Editorial Split Hero (2G safe: 1 column mobile, compressed static image, zero video) */}
-      <section className="border-b border-stoneBorder bg-cloudPaper">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <div className="inline-flex flex-wrap items-center gap-2 bg-umngotTint text-umngotTealDark text-xs font-bold px-3 py-1.5 rounded-full mb-4">
-                <span>By x3npai, Shillong resident</span>
-                <span aria-hidden="true">|</span>
-                <span>Updated Dec 4, 2026</span>
-              </div>
+      <HeroShowcase />
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-pineInk leading-tight mb-4">
-                Cloudpeak Shillong: Anti-Scam and DIY Local Notes
-              </h1>
-
-              <p className="text-base sm:text-lg text-pineMuted leading-relaxed max-w-2xl mb-6">
-                Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, without tour-agency spin.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
-                <Link
-                  href="/shillong-december-events-notes"
-                  className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-6 py-3.5 rounded-md hover:bg-umngotTealDark transition-colors text-center"
-                >
-                  Read the December Events Note
-                </Link>
-                <a
-                  href="#the-notes"
-                  className="inline-flex items-center justify-center bg-mistSurface border border-stoneBorder text-pineInk text-base font-semibold px-6 py-3.5 rounded-md hover:border-umngotTeal transition-colors text-center"
-                >
-                  See All 6 Planned Notes
-                </a>
-              </div>
-
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm font-medium text-pineMuted border-t border-stoneBorder pt-4">
-                <li>0 driver or hotel commissions</li>
-                <li>Static pages built for 2G</li>
-                <li>Checked or marked unverified</li>
-              </ul>
-            </div>
-
-            <div className="lg:col-span-5">
-              <figure className="bg-mistSurface border border-stoneBorder rounded-lg overflow-hidden">
-                <div className="aspect-[4/3] w-full bg-mistSurface">
-                  <img
-                    src="/images/dawki-umngot-hero.webp"
-                    alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
-                    width={800}
-                    height={600}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="px-3.5 py-2.5 text-xs text-pineMuted border-t border-stoneBorder">
-                  Umngot River, Dawki (clearest Nov to Feb). Photo: ANKAN via Wikimedia Commons (CC BY-SA 4.0).
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MarqueeStrip />
 
       {/* Today Survival Strip */}
       <section className="bg-sohraTint border-b border-stoneBorder py-5 px-4 sm:px-6">
@@ -241,28 +186,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Notes Grid */}
-      <section id="the-notes" className="py-12 sm:py-16 bg-cloudPaper">
+      {/* 3D Land Section */}
+      <section className="py-14 sm:py-20 bg-cloudPaper">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-8 sm:mb-10">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-pineInk mb-3">
-              The Notes
-            </h2>
-            <p className="text-base text-pineMuted leading-relaxed">
-              Every local timing, fare, and open spot marked Verified was checked on foot with a phone camera. Anything not personally checked is marked unverified, not guessed.
+          <div className="flex items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-umngotTeal mb-3">01, The land</p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-pineInk leading-tight">
+                The hills, in 3D.
+              </h2>
+              <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-3">
+                Drag the range. Dawki river valley, Sohra plateau, Laitlum ridge, built as a low-poly
+                model that runs on your device. Nothing you do here leaves your phone.
+              </p>
+            </div>
+            <p className="hidden md:block font-display text-7xl font-bold text-stoneBorder select-none" aria-hidden="true">
+              3D
+            </p>
+          </div>
+          <Mountain3D />
+          <p className="text-xs text-pineMuted mt-4">
+            On a slow phone, or without WebGL, the model shows the Dawki photo instead. The film above
+            only plays on a wide screen with a good connection, otherwise the photo loads.
+          </p>
+        </div>
+      </section>
+
+      {/* The Notes Grid */}
+      <section id="the-notes" className="py-14 sm:py-20 bg-mistSurface border-y border-stoneBorder">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex items-end justify-between gap-6 mb-8 sm:mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-umngotTeal mb-3">02, The notes</p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-pineInk leading-tight">
+                The Notes
+              </h2>
+              <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-3">
+                Every local timing, fare, and open spot marked Verified was checked on foot with a phone
+                camera. Anything not personally checked is marked unverified, not guessed.
+              </p>
+            </div>
+            <p className="hidden md:block font-display text-7xl font-bold text-stoneBorder select-none" aria-hidden="true">
+              06
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {guides.map((guide) => {
+            {guides.map((guide, i) => {
               const isLive = Boolean(guide.href);
               return (
                 <article
                   key={guide.title}
-                  className={`rounded-lg border flex flex-col overflow-hidden ${
+                  className={`rounded-lg border flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg ${
                     isLive
                       ? 'bg-cloudPaper border-umngotTeal shadow-sm'
-                      : 'bg-mistSurface border-stoneBorder'
+                      : 'bg-cloudPaper border-stoneBorder'
                   }`}
                 >
                   {guide.image && (
@@ -291,7 +269,7 @@ export default function Home() {
                         className={`text-xs font-bold px-2.5 py-1 rounded ${
                           isLive
                             ? 'bg-umngotTint text-umngotTealDark'
-                            : 'bg-cloudPaper border border-stoneBorder text-pineMuted'
+                            : 'bg-mistSurface border border-stoneBorder text-pineMuted'
                         }`}
                       >
                         {guide.status}
@@ -301,6 +279,9 @@ export default function Home() {
                       </span>
                     </div>
 
+                    <p className="font-display text-sm font-bold text-stoneBorder mb-1" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </p>
                     <h3 className="text-xl font-bold text-pineInk leading-snug mb-2.5">
                       {guide.title}
                     </h3>
@@ -318,7 +299,7 @@ export default function Home() {
                           Read the note
                         </Link>
                       ) : (
-                        <span className="block w-full bg-cloudPaper border border-stoneBorder text-pineMuted font-semibold text-base px-5 py-3 rounded-md text-center">
+                        <span className="block w-full bg-mistSurface border border-stoneBorder text-pineMuted font-semibold text-base px-5 py-3 rounded-md text-center">
                           Coming soon
                         </span>
                       )}
@@ -332,19 +313,25 @@ export default function Home() {
       </section>
 
       {/* Why Trust This */}
-      <section className="py-12 sm:py-16 bg-mistSurface border-y border-stoneBorder">
+      <section className="py-14 sm:py-20 bg-cloudPaper">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-pineInk mb-2">
-              Why trust this
-            </h2>
-            <p className="text-base text-pineMuted">
-              Proof matters more than a brand name. Here are the ground rules for every page on cloudpeak.in.
+          <div className="flex items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-umngotTeal mb-3">03, Proof</p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-pineInk leading-tight">
+                Why trust this
+              </h2>
+              <p className="text-base sm:text-lg text-pineMuted mt-3">
+                Proof matters more than a brand name. Here are the ground rules for every page on cloudpeak.in.
+              </p>
+            </div>
+            <p className="hidden md:block font-display text-7xl font-bold text-stoneBorder select-none" aria-hidden="true">
+              00
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-cloudPaper border border-stoneBorder rounded-lg p-6">
+            <div className="bg-mistSurface border border-stoneBorder rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg transition-transform duration-300">
               <h3 className="text-base font-bold text-umngotTealDark mb-2">
                 Zero commission
               </h3>
@@ -353,7 +340,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="bg-cloudPaper border border-stoneBorder rounded-lg p-6">
+            <div className="bg-mistSurface border border-stoneBorder rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg transition-transform duration-300">
               <h3 className="text-base font-bold text-umngotTealDark mb-2">
                 Verified, or marked
               </h3>
@@ -362,7 +349,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="bg-cloudPaper border border-stoneBorder rounded-lg p-6">
+            <div className="bg-mistSurface border border-stoneBorder rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg transition-transform duration-300">
               <h3 className="text-base font-bold text-umngotTealDark mb-2">
                 Cloudpeak, explained
               </h3>
@@ -375,9 +362,10 @@ export default function Home() {
       </section>
 
       {/* Plain Honest FAQ */}
-      <section className="py-12 sm:py-16 bg-cloudPaper">
+      <section className="py-14 sm:py-20 bg-mistSurface border-t border-stoneBorder">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-pineInk mb-6">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-umngotTeal mb-3">04, Questions</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-pineInk mb-8">
             Quick questions
           </h2>
 
@@ -385,7 +373,7 @@ export default function Home() {
             {faqs.map((item) => (
               <div
                 key={item.q}
-                className="bg-mistSurface border border-stoneBorder rounded-lg p-5 sm:p-6"
+                className="bg-cloudPaper border border-stoneBorder rounded-lg p-5 sm:p-6"
               >
                 <h3 className="text-lg font-bold text-pineInk mb-2">{item.q}</h3>
                 <p className="text-base text-pineMuted leading-relaxed">{item.a}</p>
