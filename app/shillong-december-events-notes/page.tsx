@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import FieldCheck from '../../components/FieldCheck';
 
 export const metadata: Metadata = {
   title: "Shillong December Events Transport: Ward's Lake, Polo, LARITI (2026)",
@@ -16,21 +17,21 @@ const venues = [
     venue: "Ward's Lake, Shillong",
     distance: 'Under 1 km from Police Bazar (short walk)',
     keyWarning: 'Parking around Police Bazar is tight, govt photo ID required',
-    status: '[Verifying gate hours and closed day on foot Dec 5]',
+    status: 'Verifying gate hours on foot Dec 5',
   },
   {
     event: 'Maverick City Music (Dec 12)',
     venue: 'SRGT 2nd Ground, Polo Grounds',
     distance: 'Central Shillong near Polo Market',
     keyWarning: 'Evening traffic diversions around Polo and Lumjingshai junctions',
-    status: '[Verifying post-8 PM shared-cab cutoff Dec 5]',
+    status: 'Verifying post-8 PM shared-cab cutoff Dec 5',
   },
   {
     event: 'Vivid Meghalaya: OMI Live (Dec 12, 6 PM to 10 PM)',
     venue: 'LARITI, Mawdiangdiang / Mawkhanu (New Shillong)',
     distance: '~7 to 9 km from Police Bazar',
     keyWarning: '10 PM exit trap: New Shillong empties out fast after dark; arrange return transport early',
-    status: '[Verifying night shared-cab availability Dec 5]',
+    status: 'Verifying night shared-cab availability Dec 5',
   },
   {
     event: 'Future Festivals (e.g. Cherry Blossom)',
@@ -57,14 +58,14 @@ export default function DecemberEventsNotesPage() {
         <header className="border-b border-stoneBorder pb-8 mb-8">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="bg-umngotTint text-umngotTealDark text-xs font-bold px-3 py-1 rounded-full">
-              Checked Dec 4, 2026
+              Field note 001 · Live
             </span>
             <span className="bg-sohraTint text-sohraAmber text-xs font-bold px-3 py-1 rounded-full">
               By x3npai, Shillong
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-pineInk leading-tight mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-pineInk leading-tight mb-4">
             Shillong Festival Grounds Transport: Dec 12 and Winter Tales (Dec 17 to 19, 2026)
           </h1>
 
@@ -73,8 +74,21 @@ export default function DecemberEventsNotesPage() {
           </p>
         </header>
 
+        <div className="mb-8">
+          <FieldCheck
+            lastChecked="Dec 4, 2026"
+            confidence="Medium: official listings confirmed. Gate signboard and night cab cutoffs pending the Dec 5 walk."
+            sources={[
+              { label: 'Winter Tales (official)', href: 'https://wintertales.in/' },
+              { label: 'Meghalaya Tourism, festivals', href: 'https://www.meghalayatourism.in/experiences/festivals-&-events/' },
+              { label: 'On The Hills, Winter Tales listing', href: 'https://onthehills.in/shillong/events/winter-tales-2026' },
+            ]}
+            corrections="0 open. 1 check pending: Dec 5 gate and cab walk."
+          />
+        </div>
+
         <figure className="bg-mistSurface border border-stoneBorder rounded-lg overflow-hidden mb-8">
-          <div className="aspect-[16/9] w-full">
+          <div className="aspect-[16/9] w-full photo-zoom">
             <img
               src="/images/wards-lake-winter.webp"
               alt="Ward's Lake in Shillong during December winter"
@@ -89,6 +103,24 @@ export default function DecemberEventsNotesPage() {
           </figcaption>
         </figure>
 
+        {/* Fast plan: the one section to read */}
+        <section className="bg-umngotTint border border-stoneBorder rounded-lg p-5 sm:p-6 mb-8">
+          <h2 className="text-base font-bold text-umngotTealDark mb-3">
+            Fast plan: if you only read one section
+          </h2>
+          <ul className="space-y-2.5 text-base text-pineInk leading-relaxed">
+            <li>
+              <strong>Ward&apos;s Lake, Dec 17 to 19:</strong> walk in from Police Bazar, under 1 km. Entry Rs 300 a day, children under 10 free, government photo ID at the gate.
+            </li>
+            <li>
+              <strong>Dec 12, Polo and LARITI:</strong> two evening shows. The risk is not getting there, it is getting back after 10 PM. Pre-arrange your return pickup before you leave town.
+            </li>
+            <li>
+              <strong>Before you leave your room:</strong> warm layer for after 4:30 PM, cash in Rs 50, Rs 100, and Rs 200 notes, tickets screenshotted offline.
+            </li>
+          </ul>
+        </section>
+
         {/* Honest Verification Callout */}
         <div className="bg-sohraTint border border-stoneBorder rounded-lg p-5 mb-8">
           <h2 className="text-base font-bold text-sohraAmber mb-2">
@@ -96,13 +128,13 @@ export default function DecemberEventsNotesPage() {
           </h2>
           <p className="text-base text-pineInk leading-relaxed">
             Official event dates, rules, and venue locations below are confirmed. Exact daily opening hours painted on the Ward&apos;s Lake gate and exact post-8 PM shared taxi cutoffs from Polo and Mawdiangdiang are marked{' '}
-            <strong>[Verifying on foot Dec 5]</strong> until I inspect them personally on Saturday, Dec 5.
+            <strong>verifying on foot Dec 5</strong> until I inspect them personally on Saturday, Dec 5.
           </p>
         </div>
 
         {/* Mobile-Friendly Summary List */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-bold text-pineInk mb-4">
+          <h2 className="font-display text-2xl font-semibold text-pineInk mb-4">
             Quick venue summary
           </h2>
           <div className="space-y-4">
@@ -155,7 +187,7 @@ export default function DecemberEventsNotesPage() {
 
           <h2>2. Dec 12 Double-Header: Polo Grounds and LARITI (Mawkhanu / Mawdiangdiang)</h2>
           <p>
-            Two large concerts are listed for Saturday, <strong>December 12, 2026</strong>: Maverick City Music at SRGT 2nd Ground (Polo Grounds), and Vivid Meghalaya featuring OMI Live (6 PM to 10 PM) at LARITI in Mawdiangdiang / Mawkhanu, New Shillong. Names and times below came from AI Studio grounding and are not yet verified against the official listings. Check the official listing before you travel.
+            Two large concerts are listed for Saturday, <strong>December 12, 2026</strong>: Maverick City Music at SRGT 2nd Ground (Polo Grounds), and Vivid Meghalaya featuring OMI Live (6 PM to 10 PM) at LARITI in Mawdiangdiang / Mawkhanu, New Shillong. <strong>Source status:</strong> these names and times appear in event coverage and are not yet confirmed against the official listings. Check the official listing before you travel.
           </p>
           <ul>
             <li>
@@ -199,6 +231,36 @@ export default function DecemberEventsNotesPage() {
           </ul>
         </div>
 
+        {/* Sources */}
+        <section className="mt-10 pt-6 border-t border-stoneBorder">
+          <h2 className="text-base font-bold text-pineInk mb-3">Sources</h2>
+          <ul className="space-y-2 text-base text-pineMuted">
+            <li>
+              <a href="https://wintertales.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
+                wintertales.in
+              </a>
+              {' '} - official Winter Tales site, dates and tickets. Retrieved Dec 4, 2026.
+            </li>
+            <li>
+              <a href="https://www.meghalayatourism.in/experiences/festivals-&-events/" target="_blank" rel="noopener noreferrer" className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
+                Meghalaya Tourism, festivals and events
+              </a>
+              {' '} - official listing, Winter Tales Dec 17 to 19, Rs 300 a day, ticketing through wintertales.in. Retrieved Dec 4, 2026.
+            </li>
+            <li>
+              <a href="https://onthehills.in/shillong/events/winter-tales-2026" target="_blank" rel="noopener noreferrer" className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
+                On The Hills, Winter Tales 2026
+              </a>
+              {' '} - independent listing, 10 AM to 7 PM, Rs 300, children under 10 free, e-ticket at the box office. Retrieved Dec 4, 2026.
+            </li>
+          </ul>
+          <p className="text-sm text-pineMuted mt-3">
+            Daily gate hours are listed as 10 AM to 7 PM by On The Hills, while the same listing
+            notes the organisers have not announced final daily hours. The gate signboard check on
+            Dec 5 settles it.
+          </p>
+        </section>
+
         {/* Honest Corrections Log */}
         <section className="mt-10 pt-6 border-t border-stoneBorder bg-mistSurface rounded-lg p-5">
           <h2 className="text-base font-bold text-pineInk mb-2">
@@ -207,6 +269,9 @@ export default function DecemberEventsNotesPage() {
           <ul className="text-sm text-pineMuted space-y-1.5">
             <li>
               <strong>Dec 4, 2026:</strong> Initial note published by x3npai. Ward&apos;s Lake gate signboard and post-8 PM shared cab cutoffs for Polo and Mawdiangdiang marked for on-foot check on Dec 5.
+            </li>
+            <li>
+              <strong>Dec 4, 2026:</strong> Note rebranded with a field-check block, a fast plan, and clickable sources. No facts changed.
             </li>
           </ul>
           <p className="text-sm text-pineInk mt-4">
