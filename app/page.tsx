@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import HeroShowcase from '../components/HeroShowcase';
 import MarqueeStrip from '../components/MarqueeStrip';
-import Mountain3D from '../components/Mountain3D';
 
 export const metadata: Metadata = {
   title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
@@ -186,29 +185,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3D Land Section */}
+      {/* Land Section: static photo, no 3D model */}
       <section className="py-14 sm:py-20 bg-cloudPaper">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-umngotTeal mb-3">01, The land</p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-pineInk leading-tight">
-                The hills, in 3D.
+                The hills, as they are.
               </h2>
               <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-3">
-                Drag the range. Dawki river valley, Sohra plateau, Laitlum ridge, built as a low-poly
-                model that runs on your device. Nothing you do here leaves your phone.
+                Clear winter water on the Umngot River in Dawki. Dawki river valley, Sohra plateau,
+                Laitlum ridge, three places this hub covers, photographed, not rendered.
               </p>
             </div>
             <p className="hidden md:block font-display text-7xl font-bold text-stoneBorder select-none" aria-hidden="true">
-              3D
+              01
             </p>
           </div>
-          <Mountain3D />
-          <p className="text-xs text-pineMuted mt-4">
-            On a slow phone, or without WebGL, the model shows the Dawki photo instead. The film above
-            only plays on a wide screen with a good connection, otherwise the photo loads.
-          </p>
+          <figure className="rounded-xl overflow-hidden border border-stoneBorder">
+            <img
+              src="/images/dawki-umngot-hero.webp"
+              alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
+              className="w-full h-[420px] md:h-[520px] object-cover"
+            />
+            <figcaption className="bg-mistSurface px-4 py-3 text-sm text-pineMuted">
+              Umngot River, Dawki. Photo: ANKAN via Wikimedia Commons (CC BY-SA 4.0). The river runs
+              clearest November to February, best light 10:30 AM to 1:30 PM.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
