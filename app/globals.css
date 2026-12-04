@@ -4,86 +4,104 @@
 
 @layer base {
   html {
+    font-size: 16px;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    body.custom-cursor-active {
-      cursor: none;
-    }
+  body {
+    background-color: #FBFBF9;
+    color: #15221E;
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
 
-    body.custom-cursor-active a,
-    body.custom-cursor-active button,
-    body.custom-cursor-active [role="button"] {
-      cursor: none;
-    }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0F6B5C;
+    outline-offset: 2px;
   }
 }
 
-@layer components {
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
+.font-display {
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
 
-  .scroll-reveal.revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Keep scroll-reveal harmless and visible immediately on 2G/slow JS */
+.scroll-reveal {
+  opacity: 1;
+  transform: none;
+}
 
-  .font-display {
-    font-family: var(--font-bebas), Impact, sans-serif;
-    letter-spacing: 0.04em;
-  }
+.prose-policy,
+.prose-guide {
+  color: #15221E;
+  font-size: 1rem;
+  line-height: 1.75;
+}
 
-  .prose-policy h2 {
-    @apply font-display text-2xl md:text-3xl text-midnightNavy uppercase tracking-wide mt-10 mb-4;
-  }
+.prose-policy h2,
+.prose-guide h2 {
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #15221E;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
 
-  .prose-policy h3 {
-    @apply font-bold text-sm uppercase tracking-widest text-summitGoldDark mt-6 mb-2;
-  }
+.prose-policy h3,
+.prose-guide h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0A4E43;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
 
-  .prose-policy p {
-    @apply text-sm text-midnightNavy/75 leading-relaxed;
-  }
+.prose-policy p,
+.prose-guide p {
+  margin-bottom: 1rem;
+  color: #243731;
+}
 
-  .prose-policy ul,
-  .prose-policy ol {
-    @apply text-sm text-midnightNavy/75 leading-relaxed pl-5 space-y-2;
-  }
+.prose-policy ul,
+.prose-guide ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #243731;
+}
 
-  .prose-policy ul {
-    @apply list-disc;
-  }
+.prose-policy li,
+.prose-guide li {
+  margin-bottom: 0.5rem;
+}
 
-  .prose-policy ol {
-    @apply list-decimal;
-  }
+.field-input {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #DDD7CC;
+  border-radius: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  color: #15221E;
+  transition: border-color 150ms ease;
+}
 
-  .prose-policy a {
-    @apply text-summitGoldDark font-semibold hover:underline;
-  }
+.field-input::placeholder {
+  color: #42524C;
+  opacity: 0.75;
+}
 
-  .prose-policy strong {
-    @apply text-midnightNavy font-bold;
-  }
-
-  .prose-policy li strong {
-    @apply text-midnightNavy;
-  }
-
-  .field-label {
-    @apply block text-xs font-bold uppercase tracking-widest text-midnightNavy/60 mb-2;
-  }
-
-  .field-input {
-    @apply w-full border border-borderGray px-4 py-3 text-sm outline-none focus:border-summitGold transition-colors bg-storeWhite;
-  }
-
-  .admin-section-title {
-    @apply text-xs font-bold uppercase tracking-widest text-summitGoldDark border-b border-borderGray pb-2;
-  }
+.field-input:focus {
+  outline: none;
+  border-color: #0F6B5C;
 }
