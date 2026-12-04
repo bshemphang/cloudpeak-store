@@ -1,5 +1,5 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Newsreader, Inter, IBM_Plex_Mono } from 'next/font/google'
 import { CartProvider } from '../context/CartContext'
 import { AuthProvider as OriginalAuthProvider } from '../context/AuthContext'
 import { SITE } from '../lib/site'
@@ -9,21 +9,32 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-newsreader',
+  style: ['normal', 'italic'],
+  weight: ['400', '500', '600', '700'],
+})
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-plex-mono',
+  weight: ['400', '500', '600'],
+})
+
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
 
 export const metadata = {
   metadataBase: new URL('https://cloudpeak.in'),
-  title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
-  description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
+  title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+  description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
   icons: {
     icon: '/images/square-image.png',
     apple: '/images/square-image.png',
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || 'YOUR_GSC_VERIFICATION_KEY_HERE',
-  },
+  verification: gscVerification ? { google: gscVerification } : undefined,
   openGraph: {
-    title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
-    description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
     url: 'https://cloudpeak.in',
     siteName: 'Cloudpeak',
     images: [
@@ -39,8 +50,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
-    description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
     images: ['https://cloudpeak.in/images/dawki-umngot-hero.webp'],
   },
 }
@@ -49,8 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plexMono.variable} scroll-smooth`} data-scroll-behavior="smooth">
       <body className="bg-storeWhite text-midnightNavy font-sans antialiased min-h-screen flex flex-col">
+        <div className="scroll-progress" aria-hidden="true" />
         {/* Google Analytics 4 Script */}
         {gaId && (
           <>
