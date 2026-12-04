@@ -28,13 +28,14 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
       <footer className="bg-mistSurface border-t border-stoneBorder text-pineInk mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Column 1: Author and Zero-Commission Stance */}
+            {/* Column 1: Author and Independent Stance */}
             <div>
               <h2 className="font-display text-xl font-bold text-pineInk mb-3">
                 Cloudpeak Shillong
               </h2>
               <p className="text-base text-pineMuted leading-relaxed mb-4">
-                Street-checked anti-scam and DIY local notes for Shillong and Meghalaya, written by x3npai, a local resident. Zero tour agencies, zero cab commissions, zero paid links right now.
+                Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked
+                guides, no tour agencies, no cab commissions, no paid links right now.
               </p>
               <p className="text-sm font-semibold text-pineInk">
                 Corrections or questions:{' '}
@@ -79,7 +80,7 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
               </ul>
             </div>
 
-            {/* Column 3: Transparency and Archive */}
+            {/* Column 3: Transparency and Legal */}
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-3">
                 Site Notes &amp; Legal
@@ -91,30 +92,25 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
                   </Link>
                 </li>
                 <li>
-                  <Link href="/return-policy" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    Return Policy
-                  </Link>
-                </li>
-                <li>
                   <Link href="/terms-and-conditions" className="text-pineMuted hover:text-umngotTeal transition-colors">
                     Terms &amp; Conditions
                   </Link>
                 </li>
                 <li>
-                  <Link href="/shop" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    Archived Apparel Shop (Unused Test)
-                  </Link>
+                  <a href="mailto:cloudpeakindia@gmail.com?subject=Correction%20on%20Cloudpeak" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Report an error
+                  </a>
                 </li>
               </ul>
               <p className="text-xs text-pineMuted leading-relaxed mt-4">
-                No free shipping or promo banners: this site currently publishes free informational notes only.
+                Free notes. No shop, no commissions, no paid links right now.
               </p>
             </div>
           </div>
 
           <div className="border-t border-stoneBorder mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-pineMuted">
             <p>
-              Author: x3npai, Shillong, Meghalaya. Contact: {SITE.email}
+              Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E. Contact: {SITE.email}
             </p>
             <p>
               Reference images: Wikimedia Commons (CC BY-SA 4.0 / CC BY 2.0), stored locally and compressed for 2G loading.
