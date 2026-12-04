@@ -1,27 +1,13 @@
-const announcements = [
-  'WINTER TALES DEC 17 TO 19, WARD\'S LAKE',
-  'DEC 12 POLO AND LARITI, PLAN YOUR NIGHT RETURN',
-  'SHILLONG SUNSET ABOUT 4:30 PM IN WINTER',
-  'CASH IN RS 50, RS 100 AND RS 200 NOTES',
-  'CHECKED ON FOOT IN SHILLONG, NOT COPIED FROM AGENCIES',
-];
-
 export default function AnnouncementBar() {
-  const content = announcements.map((text) => (
-    <span key={text} className="flex items-center gap-3 shrink-0">
-      <span className="text-summitGold">◆</span>
-      <span>{text}</span>
-    </span>
-  ));
-
   return (
-    <div className="w-full bg-midnightNavyDark text-summitGold overflow-hidden py-2.5 border-b border-summitGold/20">
-      <div className="flex animate-marquee whitespace-nowrap">
-        {[0, 1].map((group) => (
-          <div key={group} className="flex items-center gap-10 px-5 shrink-0">
-            {content}
-          </div>
-        ))}
+    <div className="bg-sohraTint border-b border-stoneBorder text-pineInk">
+      <div className="max-w-6xl mx-auto px-4 py-2 text-center text-sm font-medium leading-snug">
+        <span className="inline-block font-bold text-sohraAmber uppercase tracking-wide text-xs mr-2">
+          Shillong Field Status (Dec 4, 2026):
+        </span>
+        <span>
+          Winter Tales Dec 17 to 19 at Ward&apos;s Lake. Dawki clearest Nov to Feb. Winter sunset ~4:30 PM. Carry Rs 50, Rs 100, and Rs 200 cash notes.
+        </span>
       </div>
     </div>
   );
