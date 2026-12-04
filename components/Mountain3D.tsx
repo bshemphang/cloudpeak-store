@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const THREE_CDNS = [
+  '/js/three.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js',
 ];
