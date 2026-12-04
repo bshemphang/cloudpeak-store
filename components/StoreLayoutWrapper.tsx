@@ -2,12 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import AnnouncementBar from './AnnouncementBar';
 import Navbar from './Navbar';
 import CartSidebar from './CartSidebar';
-import AnnouncementBar from './AnnouncementBar';
-import CustomCursor from './CustomCursor';
-import Newsletter from './Newsletter';
-import Logo from './Logo';
 import { SITE } from '../lib/site';
 
 export default function StoreLayoutWrapper({ children }: { children: React.ReactNode }) {
@@ -19,60 +16,112 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
   }
 
   return (
-    <>
-      <CustomCursor />
-      <header>
-        <AnnouncementBar />
-        <Navbar />
-      </header>
+    <div className="min-h-screen flex flex-col bg-cloudPaper text-pineInk">
+      <AnnouncementBar />
+      <Navbar />
       <CartSidebar />
 
-      <main className="flex-grow">
+      <main id="main-content" className="flex-1">
         {children}
       </main>
 
-      <footer className="mt-auto">
-        <Newsletter />
-
-        <div className="bg-midnightNavy text-storeWhite py-16 md:py-20 px-4">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
-            <div className="space-y-6">
-              <Logo variant="footer" />
-              <p className="text-storeWhite/50 text-sm leading-relaxed font-medium">
-                Shillong, Meghalaya, India<br />{SITE.email}
+      <footer className="bg-mistSurface border-t border-stoneBorder text-pineInk mt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Column 1: Author and Zero-Commission Stance */}
+            <div>
+              <h2 className="font-display text-xl font-bold text-pineInk mb-3">
+                Cloudpeak Shillong
+              </h2>
+              <p className="text-base text-pineMuted leading-relaxed mb-4">
+                Street-checked anti-scam and DIY local notes for Shillong and Meghalaya, written by x3npai, a local resident. Zero tour agencies, zero cab commissions, zero paid links right now.
+              </p>
+              <p className="text-sm font-semibold text-pineInk">
+                Corrections or questions:{' '}
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark"
+                >
+                  {SITE.email}
+                </a>
               </p>
             </div>
+
+            {/* Column 2: Hub Navigation */}
             <div>
-              <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Main Menu</h4>
-              <ul className="space-y-4 text-sm text-storeWhite/60 font-medium">
-                <li><Link href="/" className="hover:text-summitGold transition-colors">Home</Link></li>
-                <li><Link href="/shillong-december-events-notes" className="hover:text-summitGold transition-colors">December Events Notes</Link></li>
-                <li><Link href="/about" className="hover:text-summitGold transition-colors">Our Story</Link></li>
-                <li><Link href="/shop" className="hover:text-summitGold transition-colors">Shop All</Link></li>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-3">
+                Local Hub
+              </h3>
+              <ul className="space-y-2.5 text-base">
+                <li>
+                  <Link href="/" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    All Notes &amp; Roadmap
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/shillong-december-events-notes"
+                    className="text-pineMuted hover:text-umngotTeal transition-colors"
+                  >
+                    December Events Notes (Dec 12 &amp; 17 to 19)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    About x3npai &amp; Verification Rules
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Report a Wrong Price or Timing
+                  </Link>
+                </li>
               </ul>
             </div>
+
+            {/* Column 3: Transparency and Archive */}
             <div>
-              <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Policies</h4>
-              <ul className="space-y-4 text-sm text-storeWhite/60 font-medium">
-                <li><Link href="/privacy-policy" className="hover:text-summitGold transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/return-policy" className="hover:text-summitGold transition-colors">Return Policy</Link></li>
-                <li><Link href="/terms-and-conditions" className="hover:text-summitGold transition-colors">Terms &amp; Conditions</Link></li>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-3">
+                Site Notes &amp; Legal
+              </h3>
+              <ul className="space-y-2.5 text-base">
+                <li>
+                  <Link href="/privacy-policy" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/return-policy" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Return Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms-and-conditions" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shop" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    Archived Apparel Shop (Unused Test)
+                  </Link>
+                </li>
               </ul>
-            </div>
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-widest mb-6 text-summitGold">Contact</h4>
-              <div className="flex flex-col space-y-4 text-sm text-storeWhite/60 font-medium">
-                <a href={`mailto:${SITE.email}`} className="hover:text-summitGold transition-colors">{SITE.email}</a>
-                <p className="text-storeWhite/40 text-xs leading-relaxed">Written anonymously from Shillong by x3npai. Questions or corrections welcome.</p>
-              </div>
+              <p className="text-xs text-pineMuted leading-relaxed mt-4">
+                No free shipping or promo banners: this site currently publishes free informational notes only.
+              </p>
             </div>
           </div>
-          <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-summitGold/20 flex flex-col md:flex-row justify-between items-center text-xs text-storeWhite/40 uppercase tracking-widest font-bold">
-            <p>&copy; {new Date().getFullYear()} Cloudpeak. All rights reserved.</p>
-            <p className="mt-4 md:mt-0 text-summitGold/60">INR (₹) | India</p>
+
+          <div className="border-t border-stoneBorder mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-pineMuted">
+            <p>
+              Author: x3npai, Shillong, Meghalaya. Contact: {SITE.email}
+            </p>
+            <p>
+              Reference images: Wikimedia Commons (CC BY-SA 4.0 / CC BY 2.0), stored locally and compressed for 2G loading.
+            </p>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
