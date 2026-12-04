@@ -8,7 +8,7 @@ import Logo from './Logo';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/shop', label: 'Shop' },
+  { href: '/shillong-december-events-notes', label: 'Dec Events' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
