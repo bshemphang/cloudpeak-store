@@ -2,28 +2,45 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const THREE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js';
+const THREE_CDNS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js',
+];
 
-function loadThree(): Promise<any> {
-  if (typeof window === 'undefined') return Promise.reject(new Error('no window'));
+function loadThreeFrom(src: string): Promise<any> {
   const w = window as any;
   if (w.THREE) return Promise.resolve(w.THREE);
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = THREE_CDN;
+    script.src = src;
     script.async = true;
-    const timer = setTimeout(() => reject(new Error('three load timeout')), 6000);
+    const timer = setTimeout(() => reject(new Error('three load timeout: ' + src)), 20000);
     script.onload = () => {
       clearTimeout(timer);
       if ((window as any).THREE) resolve((window as any).THREE);
-      else reject(new Error('three missing after load'));
+      else reject(new Error('three missing after load: ' + src));
     };
     script.onerror = () => {
       clearTimeout(timer);
-      reject(new Error('three load failed'));
+      reject(new Error('three load failed: ' + src));
     };
     document.head.appendChild(script);
   });
+}
+
+async function loadThree(): Promise<any> {
+  if (typeof window === 'undefined') throw new Error('no window');
+  const w = window as any;
+  if (w.THREE) return w.THREE;
+  let lastError: Error | null = null;
+  for (const src of THREE_CDNS) {
+    try {
+      return await loadThreeFrom(src);
+    } catch (e) {
+      lastError = e as Error;
+    }
+  }
+  throw lastError || new Error('three failed on all CDNs');
 }
 
 function ridgeHeight(x: number, z: number): number {
@@ -39,13 +56,26 @@ function ridgeHeight(x: number, z: number): number {
 export default function Mountain3D() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [failedReason, setFailedReason] = useState('');
   const [ready, setReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     let raf = 0;
     let renderer: any;
     let cleanup: (() => void) | null = null;
+    setFailed(false);
+    setFailedReason('');
+    setReady(false);
+
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (!gl) {
+      setFailed(true);
+      setFailedReason('This browser has no WebGL, so the 3D model cannot start here.');
+      return;
+    }
 
     loadThree()
       .then((THREE) => {
@@ -198,8 +228,11 @@ export default function Mountain3D() {
           if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
         };
       })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
+      .catch((e: Error) => {
+        if (!cancelled) {
+          setFailed(true);
+          setFailedReason('The 3D model library did not load: ' + (e?.message || 'unknown error'));
+        }
       });
 
     return () => {
@@ -207,7 +240,7 @@ export default function Mountain3D() {
       cancelAnimationFrame(raf);
       if (cleanup) cleanup();
     };
-  }, []);
+  }, [attempt]);
 
   if (failed) {
     return (
@@ -217,9 +250,18 @@ export default function Mountain3D() {
           alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
           className="w-full h-full object-cover"
         />
-        <p className="absolute bottom-0 left-0 right-0 bg-pineInk/80 text-cloudPaper text-sm px-4 py-3">
-          3D needs WebGL and a network connection for the model library, so here is the Dawki photo instead.
-        </p>
+        <div className="absolute bottom-0 left-0 right-0 bg-pineInk/85 text-cloudPaper px-4 py-4">
+          <p className="text-sm">
+            {failedReason || '3D needs WebGL and a network connection for the model library, so here is the Dawki photo instead.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => setAttempt((a) => a + 1)}
+            className="mt-3 inline-flex items-center bg-umngotTeal text-white text-sm font-semibold px-4 py-2.5 rounded-md hover:bg-umngotTealDark transition-colors"
+          >
+            Retry the 3D hills
+          </button>
+        </div>
       </div>
     );
   }
