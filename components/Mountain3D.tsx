@@ -125,11 +125,11 @@ export default function Mountain3D() {
           pPos[i * 3 + 2] = (Math.random() - 0.5) * 18;
         }
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const mist = new THREE.Points(
+        const mistPoints = new THREE.Points(
           pGeo,
           new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.7 })
         );
-        group.add(mist);
+        group.add(mistPoints);
 
         let targetRotY = 0;
         let rotY = 0;
@@ -177,7 +177,7 @@ export default function Mountain3D() {
           if (autoSpin) targetRotY += 0.0012;
           rotY += (targetRotY - rotY) * 0.06;
           group.rotation.y = rotY;
-          mist.position.y = Math.sin(t * 0.25) * 0.3;
+          mistPoints.position.y = Math.sin(t * 0.25) * 0.3;
           markers.forEach((m, i) => {
             const s = 1 + Math.sin(t * 2 + i * 2.1) * 0.25;
             m.scale.set(s, s, s);
