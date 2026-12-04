@@ -4,9 +4,9 @@ import ScrollReveal from '../../components/ScrollReveal';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Our Story | Cloudpeak',
-  description: 'Cloudpeak is a movement at the intersection of streetwear and premium e-commerce. Curated for you.',
-  keywords: ['Cloudpeak story', 'streetwear brand', 'clothing India'],
+  title: 'Our Story | Cloudpeak Shillong',
+  description: 'Cloudpeak started as an unfinished apparel test. Now it hosts straight, street-checked Shillong local notes by x3npai, a local in Shillong.',
+  keywords: ['Cloudpeak story', 'Shillong local notes', 'x3npai'],
 };
 
 export default function About() {
@@ -18,7 +18,7 @@ export default function About() {
           Our Story.
         </h1>
         <p className="text-summitGold/60 font-bold tracking-[0.3em] uppercase text-xs">
-          Globally Minded ◆ India Born
+          By x3npai, Shillong resident
         </p>
       </section>
 
@@ -29,36 +29,36 @@ export default function About() {
           <div className="bg-cardGray p-6 md:p-16 text-left border border-borderGray">
 
             <p className="font-display text-2xl md:text-5xl text-midnightNavy uppercase tracking-wide leading-snug mb-8">
-              Cloudpeak is a movement at the intersection of streetwear and premium e-commerce.
+              Cloudpeak started as an unfinished apparel test. Now it hosts straight Shillong local notes.
             </p>
 
             <div className="space-y-6 text-sm text-midnightNavy/70 font-medium leading-relaxed">
               <p>
-                We design and curate premium collections, ensuring our rigorous commitment to quality remains our northern star. We believe in providing premium apparel that speaks to the bold and the visionary.
+                I live in Shillong. I watched visitors get the wrong advice again and again: closed on Sunday, no cash at the gate, a sunset that ends the day at 4:30 PM, and a night cab that never came. The agencies selling those trips do not live here. I do.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8 border-y border-borderGray my-8">
                 <div>
-                  <h3 className="font-bold text-summitGoldDark uppercase tracking-widest text-xs mb-3">Our Mission</h3>
-                  <p>To curate and deliver high-grade streetwear and lifestyle pieces that empower you to express your unique style with confidence.</p>
+                  <h3 className="font-bold text-summitGoldDark uppercase tracking-widest text-xs mb-3">Zero commission</h3>
+                  <p>I do not own cabs, represent drivers, take hotel commissions, or run a shop network. There are no affiliate links or paid products on this site right now.</p>
                 </div>
                 <div>
-                  <h3 className="font-bold text-summitGoldDark uppercase tracking-widest text-xs mb-3">Our Vision</h3>
-                  <p>Combining premium fabrics with clean designs, ensuring every drop represents peak aesthetic expression and durability.</p>
+                  <h3 className="font-bold text-summitGoldDark uppercase tracking-widest text-xs mb-3">Verified, or marked</h3>
+                  <p>Every guide carries a Last checked date. What I have not checked on foot is labelled unverified, not guessed, and fixed in the corrections log when I do check it.</p>
                 </div>
               </div>
 
               <p>
-                We don&apos;t follow trends; we curate them. Welcome to the peak.
+                I stay anonymous as x3npai, so my personal name, face, and personal email stay off the internet. Contact is cloudpeakindia@gmail.com. If a timing or fare on this site is wrong, tell me and I will update it.
               </p>
             </div>
 
             <div className="mt-12">
               <Link
-                href="/contact"
+                href="/shillong-december-events-notes"
                 className="inline-block border-2 border-midnightNavy text-midnightNavy font-bold uppercase tracking-widest text-xs px-10 py-4 hover:bg-midnightNavy hover:text-summitGold transition-colors"
               >
-                Connect With Us
+                Read the December Events Note
               </Link>
             </div>
 
