@@ -1,5 +1,5 @@
 import './globals.css'
-import { Inter, Bebas_Neue } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { CartProvider } from '../context/CartContext'
 import { AuthProvider as OriginalAuthProvider } from '../context/AuthContext'
 import { SITE } from '../lib/site'
@@ -9,12 +9,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const bebasNeue = Bebas_Neue({ weight: '400', subsets: ['latin'], variable: '--font-bebas' })
 
 export const metadata = {
   metadataBase: new URL('https://cloudpeak.in'),
-  title: 'Cloudpeak | Premier Streetwear Drops',
-  description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
+  title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
+  description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
   icons: {
     icon: '/images/square-image.png',
     apple: '/images/square-image.png',
@@ -23,16 +22,16 @@ export const metadata = {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || 'YOUR_GSC_VERIFICATION_KEY_HERE',
   },
   openGraph: {
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
+    title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
+    description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
     url: 'https://cloudpeak.in',
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/square-image.png',
+        url: 'https://cloudpeak.in/images/dawki-umngot-hero.webp',
         width: 1200,
-        height: 630,
-        alt: 'Cloudpeak Streetwear',
+        height: 800,
+        alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
       },
     ],
     locale: 'en_IN',
@@ -40,9 +39,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
-    images: ['https://cloudpeak.in/images/square-image.png'],
+    title: 'Cloudpeak Shillong | Anti-Scam and DIY Local Notes',
+    description: 'Straight, street-checked notes for DIY travellers visiting Shillong and Meghalaya, by x3npai, a local in Shillong.',
+    images: ['https://cloudpeak.in/images/dawki-umngot-hero.webp'],
   },
 }
 
@@ -50,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${inter.variable} ${bebasNeue.variable} scroll-smooth`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} scroll-smooth`} data-scroll-behavior="smooth">
       <body className="bg-storeWhite text-midnightNavy font-sans antialiased min-h-screen flex flex-col">
         {/* Google Analytics 4 Script */}
         {gaId && (
