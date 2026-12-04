@@ -1,31 +1,56 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import SoundToggle from './SoundToggle';
 
 export default function HeroShowcase() {
-  const [showVideo, setShowVideo] = useState(false);
+  const [wide, setWide] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 768px)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const conn = (navigator as any).connection;
-    const saveData = conn?.saveData === true;
-    const slow = conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g';
-    setShowVideo(wide && !reduced && !saveData && !slow);
+    setWide(window.matchMedia('(min-width: 768px)').matches);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (!reduced) {
+      v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  }, [wide, reduced]);
+
+  const toggleFilm = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().then(() => setPlaying(true)).catch(() => undefined);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
 
   return (
     <section className="relative bg-pineInk text-cloudPaper overflow-hidden">
       {/* Background film or photo */}
       <div className="absolute inset-0">
-        {showVideo ? (
+        {wide ? (
           <video
+            ref={videoRef}
             className="w-full h-full object-cover"
             src="/videos/dawki-river-hero.mp4"
             poster="/images/dawki-umngot-hero.webp"
-            autoPlay
             muted
             loop
             playsInline
@@ -58,8 +83,19 @@ export default function HeroShowcase() {
           <p className="animate-fade-up text-xs md:text-sm font-bold uppercase tracking-[0.25em] text-summitGoldLight">
             By x3npai, Shillong resident, updated Dec 4, 2026
           </p>
-          <div className="animate-fade-up hidden sm:block" style={{ animationDelay: '0.15s' }}>
+          <div className="animate-fade-up hidden sm:flex flex-col items-end gap-2" style={{ animationDelay: '0.15s' }}>
             <SoundToggle />
+            {wide && (
+              <button
+                type="button"
+                onClick={toggleFilm}
+                aria-pressed={playing}
+                className="inline-flex items-center gap-2 bg-cloudPaper/10 hover:bg-cloudPaper/20 border border-cloudPaper/40 text-cloudPaper text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-full backdrop-blur-sm transition-colors"
+              >
+                <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-current" />
+                {playing ? 'Pause the film' : 'Play the film'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -99,8 +135,19 @@ export default function HeroShowcase() {
           </a>
         </div>
 
-        <div className="sm:hidden mt-6">
+        <div className="sm:hidden mt-6 flex flex-col items-start gap-2">
           <SoundToggle />
+          {wide && (
+            <button
+              type="button"
+              onClick={toggleFilm}
+              aria-pressed={playing}
+              className="inline-flex items-center gap-2 bg-cloudPaper/10 hover:bg-cloudPaper/20 border border-cloudPaper/40 text-cloudPaper text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-full backdrop-blur-sm transition-colors"
+            >
+              <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-current" />
+              {playing ? 'Pause the film' : 'Play the film'}
+            </button>
+          )}
         </div>
 
         <dl
