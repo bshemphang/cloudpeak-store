@@ -8,7 +8,7 @@ import FieldLog from '../components/FieldLog';
 import LiveNote from '../components/LiveNote';
 import RouteLine from '../components/RouteLine';
 import SunsetWidget from '../components/SunsetWidget';
-import LandSection from '../components/LandSection';
+import StoryChapters from '../components/StoryChapters';
 import NotesRoadmap from '../components/NotesRoadmap';
 import FaqSection from '../components/FaqSection';
 
@@ -42,10 +42,10 @@ export const metadata: Metadata = {
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/dawki-hero-2000.webp',
-        width: 2000,
-        height: 1500,
-        alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
+        url: 'https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp',
+        width: 2400,
+        height: 1350,
+        alt: 'Laitlum Canyon, Meghalaya, dry grass hilltop with a viewpoint path above a hazy valley',
       },
     ],
     locale: 'en_IN',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
     description:
       'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
-    images: ['https://cloudpeak.in/images/dawki-hero-2000.webp'],
+    images: ['https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp'],
   },
 };
 
@@ -69,7 +69,7 @@ export default function Home() {
         '@id': 'https://cloudpeak.in/#organization',
         name: 'Cloudpeak',
         url: 'https://cloudpeak.in',
-        logo: 'https://cloudpeak.in/images/dawki-hero-2000.webp',
+        logo: 'https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp',
         email: 'cloudpeakindia@gmail.com',
         address: {
           '@type': 'PostalAddress',
@@ -119,11 +119,11 @@ export default function Home() {
         </div>
       </section>
 
+      <StoryChapters />
+
       <Destinations />
 
       <Practical />
-
-      <LandSection />
 
       {/* Plan your trip: photographic route journey, then the sunset panel */}
       <section id="plan" className="py-16 sm:py-24 bg-cloudPaper">
