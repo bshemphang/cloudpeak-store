@@ -4,7 +4,7 @@ import FieldCheck from '../../components/FieldCheck';
 import ArticleToc from '../../components/ArticleToc';
 
 export const metadata: Metadata = {
-  title: "Shillong December Events Transport: Ward's Lake, Polo, LARITI (2026)",
+  title: "Shillong Festival Grounds Transport: Dec 12 and Winter Tales (Dec 17 to 19, 2026)",
   description:
     "Street-checked transport, walk, exit, and night return notes for Winter Tales Dec 17 to 19 at Ward's Lake, Dec 12 at Polo and LARITI Mawkhanu, and Madan Kurkalang Bhoirymbong, by x3npai.",
   alternates: {
