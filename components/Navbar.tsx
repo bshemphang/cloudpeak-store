@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE } from '../lib/site';
@@ -17,6 +17,22 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Mobile menu: Escape closes, focus goes to Close on open and back to Menu on close.
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeButtonRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      menuButtonRef.current?.focus();
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -103,6 +119,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             type="button"
+            ref={menuButtonRef}
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
@@ -130,6 +147,7 @@ export default function Navbar() {
             <span className="font-display text-xl font-semibold">Cloudpeak</span>
             <button
               type="button"
+              ref={closeButtonRef}
               onClick={() => setMenuOpen(false)}
               className="inline-flex items-center justify-center px-4 py-2 border border-cloudPaper/60 rounded-full text-sm font-semibold"
             >
