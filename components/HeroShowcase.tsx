@@ -48,25 +48,25 @@ export default function HeroShowcase() {
   };
 
   return (
-    <section className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[clamp(640px,88svh,900px)]">
+    <section className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[clamp(640px,92svh,980px)]">
       {/* Background film or photo, bottom gradient only so the photo breathes */}
       <div className="absolute inset-0">
         {wide ? (
           <video
             ref={videoRef}
             className="w-full h-full object-cover"
-            poster="/images/dawki-umngot-hero.webp"
+            poster="/images/dawki-hero-2000.webp"
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
           >
-            <source src="/videos/dawki-river-hero.mp4" type="video/mp4" />
-            <source src="/videos/dawki-river-hero.webm" type="video/webm" />
+            <source src="/videos/meghalaya-film.mp4" type="video/mp4" />
+            <source src="/videos/meghalaya-film.webm" type="video/webm" />
           </video>
         ) : (
           <img
-            src="/images/dawki-hero-mobile.webp"
+            src="/images/dawki-hero-mobile-2000.webp"
             alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
             className="w-full h-full object-cover"
             fetchPriority="high"
@@ -75,28 +75,27 @@ export default function HeroShowcase() {
         <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/25 to-transparent" />
       </div>
 
-      {/* Content, anchored to the lower third */}
+      {/* Content, anchored to the lower third, with negative space above */}
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pt-40 pb-10 sm:pb-14">
         <p className="animate-fade-up eyebrow text-cloudPaper/70">
           Independent Meghalaya Travel Notes
         </p>
 
         <h1
-          className="animate-fade-up h-display max-w-4xl mt-8"
+          className="animate-fade-up h-display max-w-4xl mt-8 uppercase"
           style={{ animationDelay: '0.1s' }}
         >
           Meghalaya,
           <br />
-          <span className="italic">without the guesswork.</span>
+          without the guesswork.
         </h1>
 
         <p
           className="animate-fade-up text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-2xl mt-6"
           style={{ animationDelay: '0.2s' }}
         >
-          Local travel knowledge for the roads, trails and realities beyond the postcard.
-          Practical guides for Shillong, Sohra, Dawki and the places in between. Transport,
-          timing, closures, cash, network and the details that can change a trip.
+          Local notes from Shillong. Practical guides for the roads, trails and realities
+          beyond the postcard.
         </p>
 
         <p
@@ -114,13 +113,13 @@ export default function HeroShowcase() {
             href="#destinations"
             className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-7 py-4 rounded-full hover:bg-umngotTealDark transition-colors"
           >
-            Explore travel guides
+            Explore Meghalaya.
           </Link>
           <a
             href="#field-log"
             className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-7 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
           >
-            Latest field notes
+            Read the latest field notes.
           </a>
         </div>
 
@@ -150,7 +149,7 @@ export default function HeroShowcase() {
 
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pb-5 flex items-end justify-between gap-4">
         <p className="text-[11px] text-cloudPaper/50">
-          Film: hilook production via Pexels, free licence. Photo: ANKAN via Wikimedia Commons (CC BY-SA 4.0).
+          Film: five Meghalaya clips via Pexels, see video sources. Photo: ANKAN via Wikimedia Commons (CC BY-SA 4.0).
         </p>
         <a href="#field-status" className="hidden sm:flex flex-col items-center gap-2 text-cloudPaper/70 hover:text-cloudPaper transition-colors" aria-label="Scroll to explore">
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase">Scroll</span>

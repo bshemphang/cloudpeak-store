@@ -8,16 +8,16 @@ import SearchOverlay from './SearchOverlay';
 
 type MenuId = 'explore' | 'plan' | 'fieldlog' | null;
 
-const menus: { id: Exclude<MenuId, null>; label: string; links: { label: string; href: string }[] }[] = [
+const menus: { id: Exclude<MenuId, null>; label: string; links: { label: string; href: string; img?: string; imgAlt?: string }[] }[] = [
   {
     id: 'explore',
     label: 'Explore',
     links: [
-      { label: 'Shillong', href: '/destinations/shillong' },
-      { label: 'Sohra', href: '/destinations/sohra' },
-      { label: 'Dawki', href: '/destinations/dawki' },
-      { label: 'Nongriat', href: '/destinations/nongriat' },
-      { label: 'Laitlum', href: '/destinations/laitlum' },
+      { label: 'Shillong', href: '/destinations/shillong', img: '/images/shillong-main.webp', imgAlt: 'Shillong city seen from Don Bosco Museum' },
+      { label: 'Sohra', href: '/destinations/sohra', img: '/images/sohra-main.webp', imgAlt: 'Nohkalikai Falls near Sohra' },
+      { label: 'Dawki', href: '/destinations/dawki', img: '/images/dawki-boats.webp', imgAlt: 'Wooden boats on the Umngot River at Dawki' },
+      { label: 'Nongriat', href: '/destinations/nongriat', img: '/images/nongriat-main.webp', imgAlt: 'Double Decker Living Root Bridge at Nongriat' },
+      { label: 'Laitlum', href: '/destinations/laitlum', img: '/images/laitlum-main.webp', imgAlt: 'Layered ridges seen from the Laitlum viewpoint' },
     ],
   },
   {
@@ -170,15 +170,25 @@ export default function Navbar() {
                   </svg>
                 </button>
                 {openMenu === menu.id && (
-                  <div className="absolute top-full left-0 mt-1 w-64 bg-cloudPaper border border-stoneBorder rounded-lg shadow-lg py-2 text-pineInk">
+                  <div className={`absolute top-full left-0 mt-1 ${menu.id === 'explore' ? 'w-80' : 'w-64'} bg-cloudPaper border border-stoneBorder rounded-lg shadow-lg py-2 text-pineInk`}>
                     {menu.links.map((link) => (
                       <Link
                         key={link.href + link.label}
                         href={link.href}
                         onClick={() => setOpenMenu(null)}
-                        className="block px-4 py-2.5 text-sm font-semibold hover:bg-mistSurface hover:text-umngotTealDark transition-colors"
+                        className="flex items-center gap-3 px-3 py-2 text-sm font-semibold hover:bg-mistSurface hover:text-umngotTealDark transition-colors"
                       >
-                        {link.label}
+                        {link.img && (
+                          <img
+                            src={link.img}
+                            alt=""
+                            width={64}
+                            height={48}
+                            loading="lazy"
+                            className="w-16 h-12 object-cover rounded shrink-0"
+                          />
+                        )}
+                        <span className={link.img ? '' : 'px-1 py-0.5'}>{link.label}</span>
                       </Link>
                     ))}
                   </div>

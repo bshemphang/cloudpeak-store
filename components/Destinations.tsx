@@ -12,32 +12,31 @@ type Destination = {
   categories: string;
   status: string;
   statusKind: 'live' | 'coming' | 'pending';
-  large?: boolean;
 };
 
-const DESTINATIONS: Destination[] = [
-  {
-    name: 'Shillong',
-    href: '/destinations/shillong',
-    img: '/images/shillong-main.webp',
-    imgAlt: 'Shillong city seen from Don Bosco Museum, houses spread across forested hills under a clear sky',
-    imgWidth: 900,
-    imgHeight: 675,
-    credit: 'PHOTO: ANKAN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-    desc: 'The base for the hub: markets, shared cabs, Sunday closures, and night returns.',
-    categories: 'Getting around · Knowing what is open',
-    status: '1 live note',
-    statusKind: 'live',
-    large: true,
-  },
+const SHILLONG: Destination = {
+  name: 'Shillong',
+  href: '/destinations/shillong',
+  img: '/images/shillong-peak-panorama.webp',
+  imgAlt: 'The whole of Shillong seen from Shillong Peak under dramatic clouds',
+  imgWidth: 1200,
+  imgHeight: 800,
+  credit: 'PHOTO: DEBANUTOSH, WIKIMEDIA COMMONS (CC0)',
+  desc: 'The base for the hub: markets, shared cabs, Sunday closures, and night returns. Everything on this site is checked from Police Bazar outward.',
+  categories: 'Getting around · Knowing what is open',
+  status: '1 live note',
+  statusKind: 'live',
+};
+
+const FEATURES: Destination[] = [
   {
     name: 'Sohra',
     href: '/destinations/sohra',
-    img: '/images/sohra-main.webp',
-    imgAlt: 'Nohkalikai Falls plunging down a forested cliff into a blue pool near Sohra',
-    imgWidth: 700,
-    imgHeight: 525,
-    credit: 'PHOTO: ANKAN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+    img: '/images/sohra-plains-view.webp',
+    imgAlt: 'Southward view from the Cherrapunji escarpment over the Bangladesh plains',
+    imgWidth: 1200,
+    imgHeight: 1200,
+    credit: 'PHOTO: NOMRATASAHA, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
     desc: 'Waterfall and root-bridge country. Thin falls in winter, dry trails, leave early.',
     categories: 'Routes · Trail preparation',
     status: 'Coming Dec 7',
@@ -46,25 +45,28 @@ const DESTINATIONS: Destination[] = [
   {
     name: 'Dawki',
     href: '/destinations/dawki',
-    img: '/images/dawki-boats.webp',
-    imgAlt: 'Wooden boats moored on the clear green Umngot River at Dawki, with boats carrying passengers',
-    imgWidth: 1000,
-    imgHeight: 671,
-    credit: 'PHOTO: MADHUMITA DAS, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+    img: '/images/dawki-bridge.webp',
+    imgAlt: 'Suspension bridge over the clear green Umngot River at Dawki',
+    imgWidth: 1200,
+    imgHeight: 900,
+    credit: 'PHOTO: ANKAN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
     desc: 'Umngot river, clearest Nov to Feb, best light 10:30 AM to 1:30 PM.',
     categories: 'Routes · Cash and network',
     status: 'Coming Dec 7',
     statusKind: 'coming',
   },
+];
+
+const SPLITS: Destination[] = [
   {
     name: 'Nongriat',
     href: '/destinations/nongriat',
-    img: '/images/nongriat-main.webp',
-    imgAlt: 'The Double Decker Living Root Bridge at Nongriat, two tiers of woven roots spanning a forest stream',
-    imgWidth: 700,
-    imgHeight: 466,
-    credit: 'PHOTO: CHIRANJEEB BAUL, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-    desc: 'Double Decker Living Root Bridge. A full day down and back up.',
+    img: '/images/nongriat-bridge-2.webp',
+    imgAlt: 'Front view of both tiers of the Double Decker Living Root Bridge at Nongriat',
+    imgWidth: 1200,
+    imgHeight: 540,
+    credit: 'PHOTO: GANESH MOHAN T, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+    desc: 'Double Decker Living Root Bridge. A full day down and back up, and the climb back is the real work.',
     categories: 'Trail preparation · Routes',
     status: 'Coming Dec 7',
     statusKind: 'coming',
@@ -72,11 +74,11 @@ const DESTINATIONS: Destination[] = [
   {
     name: 'Laitlum',
     href: '/destinations/laitlum',
-    img: '/images/laitlum-main.webp',
-    imgAlt: 'Layered green ridges and the deep valley seen from the Laitlum viewpoint',
-    imgWidth: 1000,
-    imgHeight: 750,
-    credit: 'PHOTO: ANKAN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+    img: '/images/laitlum-panorama.webp',
+    imgAlt: 'Wide canyon panorama from the Laitlum viewpoint, visitors at the ridge',
+    imgWidth: 1800,
+    imgHeight: 656,
+    credit: 'PHOTO: JYOTIPN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
     desc: 'Canyon ridge. No field check yet, everything pending a first visit.',
     categories: 'Routes · Trails',
     status: 'Not yet checked',
@@ -87,8 +89,16 @@ const DESTINATIONS: Destination[] = [
 const statusStyles: Record<Destination['statusKind'], string> = {
   live: 'bg-umngotTint text-umngotTealDark',
   coming: 'bg-sohraTint text-sohraAmber',
-  pending: 'bg-mistSurface border border-stoneBorder text-pineMuted',
+  pending: 'bg-cloudPaper/90 text-pineMuted',
 };
+
+function Arrow() {
+  return (
+    <svg width="16" height="12" viewBox="0 0 14 10" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+      <path d="M1 5h11M9 1l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Destinations() {
   return (
@@ -103,46 +113,132 @@ export default function Destinations() {
           has actually been checked, so Laitlum stays listed as pending, not covered.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-          {DESTINATIONS.map((d) => (
+        {/* Featured Shillong: large photograph, editorial text alongside */}
+        <Link href={SHILLONG.href} className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mt-12 items-end">
+          <figure className="lg:col-span-8 relative">
+            <div className="photo-zoom overflow-hidden">
+              <img
+                src={SHILLONG.img}
+                alt={SHILLONG.imgAlt}
+                width={SHILLONG.imgWidth}
+                height={SHILLONG.imgHeight}
+                loading="lazy"
+                className="w-full aspect-[3/2] object-cover"
+              />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deepForest/85 via-deepForest/30 to-transparent px-5 sm:px-7 pt-16 pb-5">
+              <div className="flex items-end justify-between gap-4">
+                <h3 className="font-display text-4xl sm:text-5xl font-semibold text-cloudPaper leading-none">
+                  {SHILLONG.name}
+                </h3>
+                <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded ${statusStyles[SHILLONG.statusKind]}`}>
+                  {SHILLONG.status}
+                </span>
+              </div>
+            </div>
+          </figure>
+          <div className="lg:col-span-4 lg:pb-1">
+            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-umngotTeal font-semibold">
+              The base · East Khasi Hills
+            </p>
+            <p className="text-lg text-pineMuted leading-relaxed mt-3">{SHILLONG.desc}</p>
+            <p className="font-mono text-[11px] tracking-wide text-pineMuted mt-4">
+              {SHILLONG.categories.toUpperCase()}
+            </p>
+            <p className="text-sm font-bold text-umngotTeal mt-5 inline-flex items-center gap-2">
+              Open the guide <Arrow />
+            </p>
+            <p className="font-mono text-[10px] tracking-wide text-pineMuted/70 mt-5 leading-relaxed">
+              {SHILLONG.credit}
+            </p>
+          </div>
+        </Link>
+
+        {/* Two photographic features, no card shells */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 mt-14 sm:mt-20">
+          {FEATURES.map((d) => (
+            <Link key={d.href} href={d.href} className="group block">
+              <figure className="relative">
+                <div className="photo-zoom overflow-hidden">
+                  <img
+                    src={d.img}
+                    alt={d.imgAlt}
+                    width={d.imgWidth}
+                    height={d.imgHeight}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deepForest/85 via-deepForest/30 to-transparent px-5 pt-14 pb-4">
+                  <div className="flex items-end justify-between gap-4">
+                    <h3 className="font-display text-3xl sm:text-4xl font-semibold text-cloudPaper leading-none">
+                      {d.name}
+                    </h3>
+                    <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded ${statusStyles[d.statusKind]}`}>
+                      {d.status}
+                    </span>
+                  </div>
+                </div>
+              </figure>
+              <p className="text-base text-pineMuted leading-relaxed mt-4 max-w-measure">{d.desc}</p>
+              <p className="font-mono text-[11px] tracking-wide text-pineMuted mt-3">
+                {d.categories.toUpperCase()}
+              </p>
+              <p className="text-sm font-bold text-umngotTeal mt-3 inline-flex items-center gap-2">
+                Open the guide <Arrow />
+              </p>
+              <p className="font-mono text-[10px] tracking-wide text-pineMuted/70 mt-3 leading-relaxed">
+                {d.credit}
+              </p>
+            </Link>
+          ))}
+        </div>
+
+        {/* Two alternating horizontal splits */}
+        <div className="mt-14 sm:mt-20 space-y-14 sm:space-y-20">
+          {SPLITS.map((d, i) => (
             <Link
               key={d.href}
               href={d.href}
-              className={`group block bg-mistSurface border border-stoneBorder rounded-xl overflow-hidden hover:border-umngotTeal transition-colors ${
-                d.large ? 'md:col-span-2' : ''
+              className={`group grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 items-center ${
+                i % 2 === 1 ? '' : ''
               }`}
             >
-              <div className={`photo-zoom overflow-hidden ${d.large ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-                <img
-                  src={d.img}
-                  alt={d.imgAlt}
-                  width={d.imgWidth}
-                  height={d.imgHeight}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-display text-2xl font-semibold text-pineInk group-hover:text-umngotTeal transition-colors">
-                    {d.name}
-                  </h3>
-                  <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded ${statusStyles[d.statusKind]}`}>
-                    {d.status}
-                  </span>
+              <figure className={`relative ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+                <div className="photo-zoom overflow-hidden">
+                  <img
+                    src={d.img}
+                    alt={d.imgAlt}
+                    width={d.imgWidth}
+                    height={d.imgHeight}
+                    loading="lazy"
+                    className="w-full aspect-[16/9] object-cover"
+                  />
                 </div>
-                <p className="text-base text-pineMuted leading-relaxed mt-2">{d.desc}</p>
-                <p className="font-mono text-[11px] tracking-wide text-pineMuted mt-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deepForest/85 via-deepForest/30 to-transparent px-5 pt-12 pb-4">
+                  <div className="flex items-end justify-between gap-4">
+                    <h3 className="font-display text-3xl sm:text-4xl font-semibold text-cloudPaper leading-none">
+                      {d.name}
+                    </h3>
+                    <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded ${statusStyles[d.statusKind]}`}>
+                      {d.status}
+                    </span>
+                  </div>
+                </div>
+              </figure>
+              <div className={i % 2 === 1 ? 'md:order-1' : ''}>
+                <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-umngotTeal font-semibold">
+                  {i === 0 ? 'Valley below Sohra' : 'Canyon ridge · East of Shillong'}
+                </p>
+                <p className="text-lg text-pineMuted leading-relaxed mt-3">{d.desc}</p>
+                <p className="font-mono text-[11px] tracking-wide text-pineMuted mt-4">
                   {d.categories.toUpperCase()}
                 </p>
-                <p className="font-mono text-[10px] tracking-wide text-pineMuted/70 mt-3 leading-relaxed">
-                  {d.credit}
+                <p className="text-sm font-bold text-umngotTeal mt-5 inline-flex items-center gap-2">
+                  Open the guide <Arrow />
                 </p>
-                <p className="text-sm font-bold text-umngotTeal mt-4 inline-flex items-center gap-1.5">
-                  Open the guide
-                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                    <path d="M1 5h11M9 1l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                <p className="font-mono text-[10px] tracking-wide text-pineMuted/70 mt-5 leading-relaxed">
+                  {d.credit}
                 </p>
               </div>
             </Link>
