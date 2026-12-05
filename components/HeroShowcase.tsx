@@ -1,78 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import SoundToggle from './SoundToggle';
 
 export default function HeroShowcase() {
-  const [wide, setWide] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const mqWide = window.matchMedia('(min-width: 768px)');
-    const updateWide = () => setWide(mqWide.matches);
-    updateWide();
-    mqWide.addEventListener('change', updateWide);
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => {
-      mqWide.removeEventListener('change', updateWide);
-      mq.removeEventListener('change', onChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (!reduced) {
-      v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  }, [wide, reduced]);
-
-  const toggleFilm = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().then(() => setPlaying(true)).catch(() => undefined);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
-
   return (
-    <section className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[clamp(640px,92svh,980px)]">
-      {/* Background film or photo, bottom gradient only so the photo breathes */}
+    <section className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[clamp(640px,90svh,980px)]">
+      {/* Photographic hero: Laitlum Canyon, Medhi jyoti, CC BY 4.0.
+          The photo is dry-season Laitlum with a large sky band, so the frame
+          is anchored low to keep the ridge, the viewpoint path, and the
+          valley in view. The slow Ken Burns drift runs on desktop only. */}
       <div className="absolute inset-0">
-        {wide ? (
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover"
-            poster="/images/dawki-hero-2000.webp"
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          >
-            <source src="/videos/meghalaya-film.mp4" type="video/mp4" />
-            <source src="/videos/meghalaya-film.webm" type="video/webm" />
-          </video>
-        ) : (
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/media/hero/laitlum-canyon-hero.webp" />
           <img
-            src="/images/dawki-hero-mobile-2000.webp"
-            alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
-            className="w-full h-full object-cover"
+            src="/media/hero/laitlum-canyon-hero-mobile.webp"
+            alt="Dry grass hilltop at Laitlum Canyon with a fenced viewpoint path descending toward a hazy valley"
+            className="hero-kenburns w-full h-full object-cover"
+            style={{ objectPosition: 'center 62%' }}
             fetchPriority="high"
           />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/25 to-transparent" />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/20 to-transparent" />
       </div>
 
       {/* Content, anchored to the lower third, with negative space above */}
@@ -110,7 +58,7 @@ export default function HeroShowcase() {
           style={{ animationDelay: '0.3s' }}
         >
           <Link
-            href="#destinations"
+            href="#chapters"
             className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-7 py-4 rounded-full hover:bg-umngotTealDark transition-colors"
           >
             Explore Meghalaya.
@@ -119,24 +67,8 @@ export default function HeroShowcase() {
             href="#field-log"
             className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-7 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
           >
-            Read the latest field notes.
+            Latest field notes.
           </a>
-        </div>
-
-        {/* One controls row for film and sound, same instance on every width. */}
-        <div className="animate-fade-up flex flex-wrap items-center gap-2 mt-6" style={{ animationDelay: '0.35s' }}>
-          <SoundToggle />
-          {wide && (
-            <button
-              type="button"
-              onClick={toggleFilm}
-              aria-pressed={playing}
-              className="inline-flex items-center gap-2 bg-cloudPaper/10 hover:bg-cloudPaper/20 border border-cloudPaper/40 text-cloudPaper text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-full backdrop-blur-sm transition-colors"
-            >
-              <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-current" />
-              {playing ? 'Pause the film' : 'Play the film'}
-            </button>
-          )}
         </div>
 
         <p
@@ -149,7 +81,7 @@ export default function HeroShowcase() {
 
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pb-5 flex items-end justify-between gap-4">
         <p className="text-[11px] text-cloudPaper/50">
-          Film: five Meghalaya clips via Pexels, see video sources. Photo: ANKAN via Wikimedia Commons (CC BY-SA 4.0).
+          Photo: Medhi jyoti via Wikimedia Commons (CC BY 4.0). Full credits on the image credits page.
         </p>
         <a href="#field-status" className="hidden sm:flex flex-col items-center gap-2 text-cloudPaper/70 hover:text-cloudPaper transition-colors" aria-label="Scroll to explore">
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase">Scroll</span>
