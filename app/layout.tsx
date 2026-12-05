@@ -1,5 +1,5 @@
 import './globals.css'
-import { Inter, Bebas_Neue } from 'next/font/google'
+import { Newsreader, Inter, IBM_Plex_Mono } from 'next/font/google'
 import { CartProvider } from '../context/CartContext'
 import { AuthProvider as OriginalAuthProvider } from '../context/AuthContext'
 import { SITE } from '../lib/site'
@@ -9,30 +9,41 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const bebasNeue = Bebas_Neue({ weight: '400', subsets: ['latin'], variable: '--font-bebas' })
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-newsreader',
+  style: ['normal', 'italic'],
+  // 500 is unused: every Newsreader use on the site is 400, 600, or 700.
+  weight: ['400', '600', '700'],
+})
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-plex-mono',
+  weight: ['400', '500', '600'],
+})
+
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
 
 export const metadata = {
   metadataBase: new URL('https://cloudpeak.in'),
-  title: 'Cloudpeak | Premier Streetwear Drops',
-  description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
+  title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+  description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
   icons: {
     icon: '/images/square-image.png',
     apple: '/images/square-image.png',
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || 'YOUR_GSC_VERIFICATION_KEY_HERE',
-  },
+  verification: gscVerification ? { google: gscVerification } : undefined,
   openGraph: {
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
     url: 'https://cloudpeak.in',
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/square-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Cloudpeak Streetwear',
+        url: 'https://cloudpeak.in/images/dawki-hero-2000.webp',
+        width: 2000,
+        height: 1500,
+        alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
       },
     ],
     locale: 'en_IN',
@@ -40,9 +51,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
-    images: ['https://cloudpeak.in/images/square-image.png'],
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
+    images: ['https://cloudpeak.in/images/dawki-hero-2000.webp'],
   },
 }
 
@@ -50,8 +61,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${inter.variable} ${bebasNeue.variable} scroll-smooth`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <body className="bg-storeWhite text-midnightNavy font-sans antialiased min-h-screen flex flex-col">
+        <div className="scroll-progress" aria-hidden="true" />
         {/* Google Analytics 4 Script */}
         {gaId && (
           <>
