@@ -132,9 +132,9 @@ export function ChapterRail({
   active: string;
 }) {
   return (
-    <div className="pointer-events-none absolute inset-y-0 right-4 hidden xl:block" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-y-0 right-4 hidden lg:block" aria-hidden="true">
       <div className="sticky top-1/2 -translate-y-1/2 pointer-events-auto flex flex-col items-center">
-        <span className="absolute top-2 bottom-2 w-px bg-pineInk/15" aria-hidden="true" />
+        <span className="absolute top-2 bottom-2 w-px bg-pineInk/30" aria-hidden="true" />
         {chapters.map((c) => (
           <a
             key={c.id}
@@ -144,10 +144,10 @@ export function ChapterRail({
             title={c.label}
           >
             <span
-              className={`block h-2.5 w-2.5 rounded-full border transition-colors ${
+              className={`block h-3 w-3 rounded-full border transition-colors ${
                 active === c.id
                   ? 'border-umngotTeal bg-umngotTeal'
-                  : 'border-pineInk/40 bg-cloudPaper group-hover:border-umngotTeal'
+                  : 'border-pineInk/60 bg-cloudPaper group-hover:border-umngotTeal'
               }`}
             />
             <span
