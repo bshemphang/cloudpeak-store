@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
-import FieldCheck from '../../components/FieldCheck';
 import ArticleToc from '../../components/ArticleToc';
 
 export const metadata: Metadata = {
@@ -48,12 +47,12 @@ export default function DecemberEventsNotesPage() {
     <article className="bg-cloudPaper text-pineInk py-10 sm:py-14">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-6">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-umngotTeal hover:text-umngotTealDark underline underline-offset-2"
-          >
-            Back to all notes
-          </Link>
+          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-pineMuted">
+            <Link href="/" className="hover:text-umngotTealDark underline underline-offset-4">Home</Link>
+            {' '} / {' '}
+            <Link href="/#field-log" className="hover:text-umngotTealDark underline underline-offset-4">Field notes</Link>
+            {' '} / Shillong
+          </p>
         </div>
 
         <header className="border-b border-stoneBorder pb-8 mb-8">
@@ -80,40 +79,38 @@ export default function DecemberEventsNotesPage() {
         </header>
       </div>
 
+      {/* Large feature photograph, before the verification summary */}
+      <figure className="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
+        <div className="aspect-[16/9] w-full photo-zoom overflow-hidden">
+          <img
+            src="/images/wards-lake-winter.webp"
+            alt="Ward's Lake in Shillong during December winter"
+            width={800}
+            height={450}
+            fetchPriority="high"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption className="px-1 py-2.5 text-xs text-pineMuted">
+          Ward&apos;s Lake, Shillong (venue for Winter Tales Dec 17 to 19, 2026). Photo: P.Varun Teja via Wikimedia Commons (CC BY-SA 4.0). Replacing with Dec 5 gate photo after weekend check.
+        </figcaption>
+      </figure>
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,740px)_220px] lg:gap-10 lg:justify-center">
         <div className="min-w-0">
           <div className="mb-8 lg:hidden">
             <ArticleToc />
           </div>
 
-          <div className="mb-8">
-            <FieldCheck
-              lastChecked="Dec 4, 2026"
-              confidence="Medium: official listings confirmed. Gate signboard and night cab cutoffs pending the Dec 5 walk."
-              sources={[
-                { label: 'Winter Tales (official)', href: 'https://wintertales.in/' },
-                { label: 'Meghalaya Tourism, festivals', href: 'https://www.meghalayatourism.in/experiences/festivals-&-events/' },
-                { label: 'On The Hills, Winter Tales listing', href: 'https://onthehills.in/shillong/events/winter-tales-2026' },
-              ]}
-              corrections="0 open. 1 check pending: Dec 5 gate and cab walk."
-            />
+          {/* Compact verification summary */}
+          <div className="mb-8 border-y border-stoneBorder py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-pineMuted leading-relaxed">
+            <span><strong className="text-pineInk">Checked Dec 4, 2026.</strong> Official listings confirmed.</span>
+            <span>Gate signboard and night cab cutoffs pending the Dec 5 walk.</span>
+            <span>0 open corrections, 1 check pending.</span>
+            <Link href="/editorial-policy" className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
+              How checking works
+            </Link>
           </div>
-
-          <figure className="bg-mistSurface border border-stoneBorder rounded-lg overflow-hidden mb-8">
-            <div className="aspect-[16/9] w-full photo-zoom">
-              <img
-                src="/images/wards-lake-winter.webp"
-                alt="Ward's Lake in Shillong during December winter"
-                width={800}
-                height={450}
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <figcaption className="px-4 py-2.5 text-xs text-pineMuted border-t border-stoneBorder">
-              Ward&apos;s Lake, Shillong (venue for Winter Tales Dec 17 to 19, 2026). Photo: P.Varun Teja via Wikimedia Commons (CC BY-SA 4.0). Replacing with Dec 5 gate photo after weekend check.
-            </figcaption>
-          </figure>
 
           {/* Fast plan: the one section to read */}
           <section id="fast-plan" className="bg-umngotTint border border-stoneBorder rounded-lg p-5 sm:p-6 mb-8 scroll-mt-24">
