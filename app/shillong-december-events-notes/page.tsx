@@ -176,7 +176,7 @@ export default function DecemberEventsNotesPage() {
           <div className="prose-guide">
             <h2 id="ward-lake" className="scroll-mt-24">1. Winter Tales 2026 at Ward&apos;s Lake (Dec 17 to 19)</h2>
             <p>
-              Winter Tales runs across three days, <strong>December 17, 18, and 19, 2026</strong> at Ward&apos;s Lake in central Shillong. Entry is Rs 300 per day, and children under 10 enter free.
+              Winter Tales runs across three days, <strong>December 17, 18, and 19, 2026</strong>{' '}at Ward&apos;s Lake in central Shillong. Entry is Rs 300 per day, and children under 10 enter free.
             </p>
             <ul>
               <li>
