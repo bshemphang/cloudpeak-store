@@ -69,6 +69,9 @@ export default function About() {
             </h2>
             <ul className="space-y-2">
               <li>
+                <strong className="text-pineInk">Dec 5, 2026:</strong> engineering pass: dead styles and colour tokens removed, homepage split into sections, mobile menu closes with Escape, one sound toggle, Newsreader trimmed to the weights actually used.
+              </li>
+              <li>
                 <strong className="text-pineInk">Dec 4, 2026:</strong> site rebranded as a cinematic field journal: Newsreader display type, mono field metadata, a living trail line, and a sunset and cost widget. The broken 3D hills section was cut and replaced with a static photo.
               </li>
               <li>
