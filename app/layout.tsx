@@ -40,9 +40,9 @@ export const metadata = {
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/dawki-umngot-hero.webp',
-        width: 800,
-        height: 600,
+        url: 'https://cloudpeak.in/images/dawki-hero-2000.webp',
+        width: 2000,
+        height: 1500,
         alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
       },
     ],
@@ -53,7 +53,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
     description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
-    images: ['https://cloudpeak.in/images/dawki-umngot-hero.webp'],
+    images: ['https://cloudpeak.in/images/dawki-hero-2000.webp'],
   },
 }
 
