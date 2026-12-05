@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ChapterVideo } from '../../../components/ChapterBits';
 
 type Photo = {
   img: string;
@@ -9,6 +10,13 @@ type Photo = {
   height: number;
   credit: string;
   caption: string;
+};
+
+type Film = {
+  mp4: string;
+  webm: string;
+  label: string;
+  credit: React.ReactNode;
 };
 
 type PlanningItem = {
@@ -28,6 +36,7 @@ type Destination = {
   overview: string[];
   expect: string;
   experience: Photo[];
+  film?: Film;
   planning: PlanningItem[];
   categories: string[];
   relatedLive: { label: string; href: string } | null;
@@ -60,12 +69,12 @@ const DESTINATIONS: Record<string, Destination> = {
       'A small hill city where the practical questions are transport, closures, and night returns. Dec 12 brings two evening events, at Polo Grounds and at LARITI in Mawdiangdiang, about 7 to 9 km out. Both are listed in event coverage but not confirmed against official listings, so they are marked verifying, and the risk on Dec 12 is the return after 10 PM, not getting there. Winter sunset is about 4:30 PM, and the temperature drops fast after it, so carry a warm layer and cash in Rs 50, Rs 100, and Rs 200 notes.',
     experience: [
       {
-        img: '/images/shillong-police-bazar.webp',
-        alt: 'Police Bazar street in Shillong, shops and people on a busy road',
-        width: 900,
-        height: 1200,
+        img: '/media/documentary/police-bazar-road.webp',
+        alt: 'Police Bazar Road in Shillong on a clear morning, shops and signs on both sides, people walking down the street',
+        width: 1600,
+        height: 2134,
         credit: 'PHOTO: ANKAN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-        caption: 'Police Bazar, the corner everything is planned from.',
+        caption: 'Police Bazar Road in the morning.',
       },
       {
         img: '/images/wards-lake-winter.webp',
@@ -74,6 +83,14 @@ const DESTINATIONS: Record<string, Destination> = {
         height: 523,
         credit: 'PHOTO: P.VARUN TEJA, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
         caption: 'Ward’s Lake, venue for Winter Tales Dec 17 to 19.',
+      },
+      {
+        img: '/media/documentary/shillong-night.webp',
+        alt: 'Shillong at night, house lights spread across dark hills',
+        width: 1600,
+        height: 902,
+        credit: 'PHOTO: PRABHAT114, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+        caption: 'Shillong after dark.',
       },
     ],
     planning: [
@@ -99,12 +116,12 @@ const DESTINATIONS: Record<string, Destination> = {
     name: 'Sohra',
     region: 'East Khasi Hills',
     hero: {
-      img: '/images/sohra-road.webp',
-      alt: 'Winding Cherrapunji road with viewpoint steps and a deep valley near Sohra',
-      width: 1200,
-      height: 900,
-      credit: 'PHOTO: JANENDER SINGH, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-      caption: 'The winding road out of Sohra, above the valley.',
+      img: '/media/destinations/nohkalikai-falls.webp',
+      alt: 'Nohkalikai Falls plunging down a forested cliff into a pool, mist over the gorge',
+      width: 1600,
+      height: 1066,
+      credit: 'PHOTO: RUPAK SARKAR, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+      caption: 'Nohkalikai Falls, thin in winter, not monsoon thunder.',
     },
     status: 'Coming Dec 7',
     statusKind: 'coming',
@@ -157,12 +174,12 @@ const DESTINATIONS: Record<string, Destination> = {
     name: 'Dawki',
     region: 'West Jaintia Hills',
     hero: {
-      img: '/images/dawki-boats-aerial.webp',
-      alt: 'Colourful boats seen from above on the emerald Umngot River at Dawki',
-      width: 1200,
-      height: 830,
-      credit: 'PHOTO: JYOTISHKARDEY, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-      caption: 'Boats on the Umngot, seen from above.',
+      img: '/media/destinations/umngot-river.webp',
+      alt: 'A wooden boat with three people on the clear green Umngot River at Dawki, a suspension bridge spanning the forested gorge behind',
+      width: 1600,
+      height: 1066,
+      credit: 'PHOTO: VIKRAMJIT KAKATI, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+      caption: 'The Umngot at Dawki, clearest November to February.',
     },
     status: 'Coming Dec 7',
     statusKind: 'coming',
@@ -175,6 +192,14 @@ const DESTINATIONS: Record<string, Destination> = {
     expect:
       'Clear winter water and a small riverside settlement, not a resort town. Plan around the light window and the daylight left for the return, and carry cash in small notes.',
     experience: [
+      {
+        img: '/images/dawki-boats-aerial.webp',
+        alt: 'Colourful boats seen from above on the emerald Umngot River at Dawki',
+        width: 1200,
+        height: 830,
+        credit: 'PHOTO: JYOTISHKARDEY, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+        caption: 'Boats on the Umngot, seen from above.',
+      },
       {
         img: '/images/dawki-umngot-hero.webp',
         alt: 'Clear water of the Umngot River at Dawki over smooth stones, forested bank and tents',
@@ -192,6 +217,20 @@ const DESTINATIONS: Record<string, Destination> = {
         caption: 'Wooden boats moored on the clear green river.',
       },
     ],
+    film: {
+      mp4: '/media/video/dawki-boating.mp4',
+      webm: '/media/video/dawki-boating.webm',
+      label: 'Boating at Dawki',
+      credit: (
+        <>
+          Sunitasaikia via{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Boating_@_Dawki,_Shillong.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-umngotTeal">
+            Wikimedia Commons
+          </a>{' '}
+          (CC BY 4.0). Rescaled to 960x540, no audio. Boat-level footage of the Umngot gorge, Dawki only.
+        </>
+      ),
+    },
     planning: [
       { label: 'Getting there', text: 'Dawki sits low, at about 100 m, on the Umngot river near the Bangladesh border.' },
       { label: 'Time to allow', text: 'Best light 10:30 AM to 1:30 PM. Plan around the light window and the daylight left for the return.' },
@@ -249,6 +288,14 @@ const DESTINATIONS: Record<string, Destination> = {
         credit: 'PHOTO: WANN MAJAW, WIKIMEDIA COMMONS (CC0)',
         caption: 'A different living root bridge, the Umkar bridge near Shillong, not Nongriat.',
       },
+      {
+        img: '/media/trails/living-root-bridge.webp',
+        alt: 'A living root bridge of woven tree roots with stone steps leading up through forest, a woman in a sari standing at the side',
+        width: 1600,
+        height: 1066,
+        credit: 'PHOTO: HARSH25THAKKAR, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
+        caption: 'A living root bridge on the trail to Nongriat. A single-tier bridge, not the Double Decker.',
+      },
     ],
     planning: [
       { label: 'Getting there', text: 'The visit is a walk down into the valley and a climb back out, a full-day commitment in winter daylight.' },
@@ -273,12 +320,12 @@ const DESTINATIONS: Record<string, Destination> = {
     name: 'Laitlum',
     region: 'East Khasi Hills',
     hero: {
-      img: '/images/laitlum-ridge-2.webp',
-      alt: 'Two people at the railing over a cloud-filled valley at Laitlum',
-      width: 1200,
-      height: 887,
-      credit: 'PHOTO: JYOTIPN, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
-      caption: 'Laitlum ridge, in cloud.',
+      img: '/media/hero/laitlum-canyon-hero.webp',
+      alt: 'Dry grass hilltop at Laitlum Canyon with a fenced viewpoint path descending toward a hazy valley',
+      width: 2400,
+      height: 1350,
+      credit: 'PHOTO: MEDHI JYOTI, WIKIMEDIA COMMONS (CC BY 4.0)',
+      caption: 'Laitlum Canyon, dry season, from the viewpoint.',
     },
     status: 'Not yet checked',
     statusKind: 'pending',
@@ -441,6 +488,21 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           ))}
         </div>
       </section>
+
+      {/* C2. Film, where one exists for this destination */}
+      {d.film && (
+        <section className="max-w-wide mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+          <p className="eyebrow text-umngotTeal mb-3">On the river</p>
+          <h2 className="h-section text-pineInk">Boating at Dawki.</h2>
+          <ChapterVideo
+            mp4={d.film.mp4}
+            webm={d.film.webm}
+            label={d.film.label}
+            credit={d.film.credit}
+            className="max-w-5xl mt-8"
+          />
+        </section>
+      )}
 
       {/* D. Planning information */}
       <section className="max-w-wide mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
