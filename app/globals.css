@@ -4,86 +4,312 @@
 
 @layer base {
   html {
+    font-size: 16px;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    body.custom-cursor-active {
-      cursor: none;
-    }
+  body {
+    background-color: #FBFBF9;
+    color: #15221E;
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
 
-    body.custom-cursor-active a,
-    body.custom-cursor-active button,
-    body.custom-cursor-active [role="button"] {
-      cursor: none;
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0F6B5C;
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid editorial type scale. Headings size with clamp(), not breakpoints. */
+.font-display {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+.h-display {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.h-section {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 2.5vw + 0.75rem, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+/* Micro eyebrow label: 11px, wide tracking, mono. Used for field metadata. */
+.eyebrow {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.prose-policy,
+.prose-guide {
+  color: #15221E;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.prose-policy h2,
+.prose-guide h2 {
+  font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #15221E;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.prose-policy h3,
+.prose-guide h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0A4E43;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-policy p,
+.prose-guide p {
+  margin-bottom: 1rem;
+  color: #243731;
+}
+
+.prose-policy ul,
+.prose-guide ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #243731;
+}
+
+.prose-policy li,
+.prose-guide li {
+  margin-bottom: 0.5rem;
+}
+
+.field-input {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #DDD7CC;
+  border-radius: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  color: #15221E;
+  transition: border-color 150ms ease;
+}
+
+.field-input::placeholder {
+  color: #42524C;
+  opacity: 0.75;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #0F6B5C;
+}
+
+/* Hero entrance: ends visible, never hides content when JS or CSS fails */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Reading progress hairline. Pure CSS scroll-driven animation, guarded so
+   older browsers simply show no bar instead of breaking. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #0F6B5C;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scrollProgress linear both;
+    animation-timeline: scroll();
+  }
+  @keyframes scrollProgress {
+    to {
+      transform: scaleX(1);
     }
   }
 }
 
-@layer components {
-  .scroll-reveal {
+/* Gentle scroll reveals. Default state is fully visible; the animation only
+   applies in browsers that support scroll-driven animations. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: riseIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Living trail line: draws down as the section enters view, fully drawn
+   on browsers without scroll-driven animation support. */
+.trail-draw {
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  .trail-draw {
+    animation: drawLine linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  @keyframes drawLine {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* Photo hover: only the image inside scales, the frame stays fixed.
+   Zero layout shift. */
+.photo-zoom {
+  overflow: hidden;
+}
+
+.photo-zoom img {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* Whisper-quiet topographic contour watermark behind section headers. */
+.contour-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%2315221E' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M-20 100 C 80 60, 160 140, 260 100 S 420 120, 440 90'/%3E%3Cpath d='M-20 180 C 80 140, 160 220, 260 180 S 420 200, 440 170'/%3E%3Cpath d='M-20 260 C 80 220, 160 300, 260 260 S 420 280, 440 250'/%3E%3Cpath d='M-20 340 C 80 300, 160 380, 260 340 S 420 360, 440 330'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 400px 400px;
+}
+
+/* Hero photograph: slow Ken Burns drift on desktop only, off under reduced motion. */
+@media (min-width: 768px) {
+  .hero-kenburns {
+    animation: heroDrift 32s ease-in-out infinite alternate;
+  }
+  @keyframes heroDrift {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* Scroll cue line under the hero. */
+@keyframes cueDrop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: cueDrop 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Atlas selected-node pulse ring. Subtle, and off under reduced motion. */
+.atlas-ring {
+  animation: atlasPulse 2.4s ease-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes atlasPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  70% {
     opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(1.6);
   }
-
-  .scroll-reveal.revealed {
-    opacity: 1;
-    transform: translateY(0);
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
   }
+}
 
-  .font-display {
-    font-family: var(--font-bebas), Impact, sans-serif;
-    letter-spacing: 0.04em;
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
   }
-
-  .prose-policy h2 {
-    @apply font-display text-2xl md:text-3xl text-midnightNavy uppercase tracking-wide mt-10 mb-4;
+  .hero-kenburns {
+    animation: none;
   }
-
-  .prose-policy h3 {
-    @apply font-bold text-sm uppercase tracking-widest text-summitGoldDark mt-6 mb-2;
+  .scroll-cue-line {
+    animation: none;
   }
-
-  .prose-policy p {
-    @apply text-sm text-midnightNavy/75 leading-relaxed;
+  .atlas-ring {
+    animation: none;
   }
-
-  .prose-policy ul,
-  .prose-policy ol {
-    @apply text-sm text-midnightNavy/75 leading-relaxed pl-5 space-y-2;
+  .reveal,
+  .trail-draw {
+    animation: none;
   }
-
-  .prose-policy ul {
-    @apply list-disc;
-  }
-
-  .prose-policy ol {
-    @apply list-decimal;
-  }
-
-  .prose-policy a {
-    @apply text-summitGoldDark font-semibold hover:underline;
-  }
-
-  .prose-policy strong {
-    @apply text-midnightNavy font-bold;
-  }
-
-  .prose-policy li strong {
-    @apply text-midnightNavy;
-  }
-
-  .field-label {
-    @apply block text-xs font-bold uppercase tracking-widest text-midnightNavy/60 mb-2;
-  }
-
-  .field-input {
-    @apply w-full border border-borderGray px-4 py-3 text-sm outline-none focus:border-summitGold transition-colors bg-storeWhite;
-  }
-
-  .admin-section-title {
-    @apply text-xs font-bold uppercase tracking-widest text-summitGoldDark border-b border-borderGray pb-2;
+  html {
+    scroll-behavior: auto;
   }
 }

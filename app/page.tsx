@@ -1,29 +1,51 @@
 import Link from 'next/link';
-import TrendingGrid from '../components/TrendingGrid';
-import MountainRidgeDivider from '../components/MountainRidgeDivider';
-import ScrollReveal from '../components/ScrollReveal';
-import SafeImage from '../components/SafeImage';
-import { categoryImages } from '../lib/images';
 import { Metadata } from 'next';
+import dynamic from 'next/dynamic';
+import HeroShowcase from '../components/HeroShowcase';
+import Destinations from '../components/Destinations';
+import Practical from '../components/Practical';
+import FieldLog from '../components/FieldLog';
+import LiveNote from '../components/LiveNote';
+import RouteLine from '../components/RouteLine';
+import SunsetWidget from '../components/SunsetWidget';
+import StoryChapters from '../components/StoryChapters';
+import NotesRoadmap from '../components/NotesRoadmap';
+import FaqSection from '../components/FaqSection';
+
+// The Atlas is interactive and below the fold, so it loads lazily.
+const FieldAtlas = dynamic(() => import('../components/FieldAtlas'), {
+  loading: () => <p className="text-base text-pineMuted">Loading the atlas...</p>,
+});
 
 export const metadata: Metadata = {
-  title: 'Cloudpeak | Premier Streetwear Drops',
-  description: 'Shop exclusive premium streetwear, footwear, and apparel collections. Young, Rich, Visionary.',
-  keywords: ['Cloudpeak', 'streetwear India', 'exclusive footwear India', 'streetwear drops', 'cloudpeak.in'],
+  title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+  description:
+    'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
+  keywords: [
+    'Shillong travel guide',
+    'Meghalaya travel',
+    'Winter Tales Shillong',
+    'Dawki',
+    'Sohra',
+    'Mawlynnong',
+    'Shillong Sunday open',
+    'cloudpeak',
+  ],
   alternates: {
     canonical: 'https://cloudpeak.in',
   },
   openGraph: {
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description:
+      'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
     url: 'https://cloudpeak.in',
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/square-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Cloudpeak Streetwear',
+        url: 'https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp',
+        width: 2400,
+        height: 1350,
+        alt: 'Laitlum Canyon, Meghalaya, dry grass hilltop with a viewpoint path above a hazy valley',
       },
     ],
     locale: 'en_IN',
@@ -31,208 +53,185 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cloudpeak | Premier Streetwear Drops',
-    description: 'Shop exclusive premium streetwear, footwear, and apparel collections.',
-    images: ['https://cloudpeak.in/images/square-image.png'],
+    title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
+    description:
+      'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
+    images: ['https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp'],
   },
 };
 
 export default function Home() {
-  const collectionCategories = [
-    { title: "Men's Collection", img: categoryImages.men, category: 'Men' },
-    { title: "Women's Collection", img: categoryImages.women, category: 'Women' },
-    { title: "Kids' Collection", img: categoryImages.kids, category: 'Kids' },
-  ];
-
   const organizationSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
+    '@context': 'https://schema.org',
+    '@graph': [
       {
-        "@type": "Organization",
-        "@id": "https://cloudpeak.in/#organization",
-        "name": "Cloudpeak",
-        "url": "https://cloudpeak.in",
-        "logo": "https://cloudpeak.in/images/square-image.png",
-        "email": "cloudpeakindia@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "India",
-          "addressRegion": "India",
-          "addressCountry": "IN"
-        }
+        '@type': 'Organization',
+        '@id': 'https://cloudpeak.in/#organization',
+        name: 'Cloudpeak',
+        url: 'https://cloudpeak.in',
+        logo: 'https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp',
+        email: 'cloudpeakindia@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Shillong',
+          addressRegion: 'Meghalaya',
+          addressCountry: 'IN',
+        },
       },
       {
-        "@type": "WebSite",
-        "@id": "https://cloudpeak.in/#website",
-        "url": "https://cloudpeak.in",
-        "name": "Cloudpeak",
-        "publisher": {
-          "@id": "https://cloudpeak.in/#organization"
+        '@type': 'WebSite',
+        '@id': 'https://cloudpeak.in/#website',
+        url: 'https://cloudpeak.in',
+        name: 'Cloudpeak Shillong',
+        publisher: {
+          '@id': 'https://cloudpeak.in/#organization',
         },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://cloudpeak.in/shop?search={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      }
-    ]
+      },
+    ],
   };
 
   return (
-    <div className="bg-storeWhite min-h-screen">
+    <div className="bg-cloudPaper text-pineInk">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      <section className="relative w-full h-[75vh] md:h-[85vh] overflow-hidden bg-midnightNavy">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster={categoryImages.hero}
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-        >
-          <source src="/hero.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-midnightNavy/70 via-midnightNavy/30 to-midnightNavy" />
+      <HeroShowcase />
 
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-4">
-          <p className="text-summitGold tracking-[0.3em] uppercase text-xs md:text-sm font-bold mb-4 drop-shadow-md">
-            Young — Rich — Visionary
-          </p>
-          <h1 className="font-display text-7xl sm:text-8xl md:text-[12rem] text-storeWhite leading-none tracking-wide drop-shadow-2xl">
-            2026
-          </h1>
-          <p className="text-storeWhite/80 mt-6 font-medium tracking-widest uppercase text-xs md:text-sm mb-10 max-w-xl mx-auto">
-            India&apos;s Premier Hub for Streetwear and Exclusive Footwear.
-          </p>
+      {/* Field status strip */}
+      <section id="field-status" className="bg-sohraTint border-b border-stoneBorder py-5 px-4 sm:px-6">
+        <div className="max-w-wide mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <p className="eyebrow text-sohraAmber mb-1">
+              Field status · Verified Dec 4, 2026
+            </p>
+            <p className="text-base text-pineInk font-medium leading-relaxed">
+              Winter Tales starts Dec 17 at Ward&apos;s Lake. Dawki river is clearest Nov to Feb. Winter sunset is about 4:30 PM. Carry cash in Rs 50, Rs 100, and Rs 200 notes.
+            </p>
+          </div>
           <Link
-            href="/shop"
-            className="bg-summitGold text-midnightNavy px-8 md:px-10 py-3 md:py-4 text-xs font-black uppercase tracking-widest hover:bg-summitGoldLight transition-colors shadow-xl"
+            href="/shillong-december-events-notes"
+            className="shrink-0 text-sm font-bold text-umngotTealDark underline underline-offset-4 hover:text-umngotTeal"
           >
-            Enter The Shop
+            Check Dec 12 &amp; 17 rules
           </Link>
         </div>
       </section>
 
-      <MountainRidgeDivider />
+      <StoryChapters />
 
-      <ScrollReveal>
-        <div className="py-10 md:py-12 bg-storeWhite">
-          <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            {[
-              { icon: '📦', title: 'Free Shipping', desc: 'Pan-India delivery included.' },
-              { icon: '↩', title: 'Free Returns', desc: '15-day hassle-free returns.' },
-              { icon: '💬', title: 'Support Online', desc: '24/7 dedicated service.' },
-            ].map((item) => (
-              <div key={item.title}>
-                <div className="text-2xl mb-2">{item.icon}</div>
-                <h4 className="font-display text-lg text-midnightNavy uppercase tracking-widest mb-1">{item.title}</h4>
-                <p className="text-[10px] text-midnightNavy/60 uppercase font-bold tracking-wider">{item.desc}</p>
-              </div>
-            ))}
+      <Destinations />
+
+      <Practical />
+
+      {/* Plan your trip: photographic route journey, then the sunset panel */}
+      <section id="plan" className="py-16 sm:py-24 bg-cloudPaper">
+        <div className="max-w-wide mx-auto px-4 sm:px-6">
+          <p className="eyebrow text-umngotTeal mb-3">Plan your trip</p>
+          <h2 className="h-section text-pineInk max-w-3xl">
+            One road down the hills, four elevations.
+          </h2>
+          <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
+            The route is the plan. Each stop changes what you carry, when you leave, and how you
+            get back.
+          </p>
+          <div className="mt-10">
+            <RouteLine />
+          </div>
+          <div className="mt-12">
+            <SunsetWidget />
           </div>
         </div>
-      </ScrollReveal>
+      </section>
 
-      <MountainRidgeDivider flip />
+      <FieldLog />
 
-      <ScrollReveal>
-        <section className="py-4 bg-midnightNavy">
-          <div className="max-w-[1600px] mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4 h-auto md:h-[600px]">
-            {/* Men (Left Column, Full Height) */}
-            <div className="relative bg-midnightNavyLight group overflow-hidden flex items-center justify-center min-h-[350px] md:min-h-full">
-              <SafeImage
-                src={collectionCategories[0].img}
-                alt={collectionCategories[0].title}
-                priority
-                className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-midnightNavy/40 group-hover:bg-midnightNavy/60 transition-colors duration-500" />
-              <div className="relative z-10 text-center">
-                <h2 className="font-display text-4xl md:text-6xl text-summitGold uppercase tracking-widest mb-4 drop-shadow-lg">
-                  {collectionCategories[0].title}
-                </h2>
-                <Link
-                  href={`/shop?category=${collectionCategories[0].category}`}
-                  className="bg-summitGold text-midnightNavy px-8 py-3 text-xs font-bold uppercase hover:bg-summitGoldLight transition-colors shadow-lg"
+      <LiveNote />
+
+      {/* The Meghalaya Field Atlas */}
+      <section id="atlas" className="py-16 sm:py-24 bg-mistSurface border-y border-stoneBorder scroll-mt-20">
+        <div className="max-w-wide mx-auto px-4 sm:px-6">
+          <p className="eyebrow text-umngotTeal mb-3">The Meghalaya Field Atlas</p>
+          <h2 className="h-section text-pineInk max-w-3xl">
+            One map, five places, no guessing.
+          </h2>
+          <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
+            An illustrated overview of the five destinations. Select a place to see what is known
+            about it, what is still pending, and which guide covers it.
+          </p>
+          <div className="mt-10">
+            <FieldAtlas />
+          </div>
+        </div>
+      </section>
+
+      <NotesRoadmap />
+
+      {/* Method and proof, dark forest editorial trust section */}
+      <section id="method" className="py-16 sm:py-24 bg-deepForest text-cloudPaper">
+        <div className="max-w-wide mx-auto px-4 sm:px-6">
+          <p className="eyebrow text-cloudPaper/60 mb-3">About and editorial trust</p>
+          <h2 className="h-section max-w-3xl">
+            Private author. Public evidence.
+          </h2>
+          <p className="text-base sm:text-lg text-cloudPaper/80 leading-relaxed mt-4 max-w-measure">
+            Cloudpeak is published from Shillong by x3npai. Judge these notes by the sources,
+            check dates, what was inspected and what is still uncertain, not by a brand name.
+          </p>
+          <Link
+            href="/editorial-policy"
+            className="inline-flex items-center gap-1.5 text-base font-bold text-cloudPaper hover:text-white underline underline-offset-4 decoration-cloudPaper/40 mt-4"
+          >
+            Read the editorial policy
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M1 5h11M9 1l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+            <div className="border-t border-cloudPaper/20 pt-6">
+              <h3 className="text-base font-bold mb-2">
+                How a place gets checked
+              </h3>
+              <p className="text-base text-cloudPaper/75 leading-relaxed">
+                Official listings first, then a walk with a phone camera. Verified means I saw it.
+                Observed means a listed source says it. Unverified means neither yet, and it is
+                labelled that way.
+              </p>
+            </div>
+
+            <div className="border-t border-cloudPaper/20 pt-6">
+              <h3 className="text-base font-bold mb-2">
+                Independent recommendations
+              </h3>
+              <p className="text-base text-cloudPaper/75 leading-relaxed">
+                I do not own cabs, represent drivers, take hotel commissions, or run a shop
+                network. No affiliate links or paid products live right now. When they arrive,
+                they will be labelled as paid, and a guide stays useful with the links removed.
+              </p>
+            </div>
+
+            <div className="border-t border-cloudPaper/20 pt-6">
+              <h3 className="text-base font-bold mb-2">
+                Corrections, in public
+              </h3>
+              <p className="text-base text-cloudPaper/75 leading-relaxed">
+                Every live note carries a corrections log. If a timing or fare is wrong, email{' '}
+                <a
+                  href="mailto:cloudpeakindia@gmail.com"
+                  className="font-semibold text-cloudPaper underline underline-offset-2 hover:text-white"
                 >
-                  See Collection
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column (Women & Kids Split Vertically) */}
-            <div className="grid grid-rows-2 gap-4">
-              {/* Women */}
-              <div className="relative bg-midnightNavyLight group overflow-hidden flex items-center justify-center min-h-[220px]">
-                <SafeImage
-                  src={collectionCategories[1].img}
-                  alt={collectionCategories[1].title}
-                  priority
-                  className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-midnightNavy/40 group-hover:bg-midnightNavy/60 transition-colors duration-500" />
-                <div className="relative z-10 text-center">
-                  <h2 className="font-display text-3xl text-summitGold uppercase tracking-widest mb-4 drop-shadow-lg">
-                    {collectionCategories[1].title}
-                  </h2>
-                  <Link
-                    href={`/shop?category=${collectionCategories[1].category}`}
-                    className="bg-summitGold text-midnightNavy px-6 py-2.5 text-xs font-bold uppercase hover:bg-summitGoldLight transition-colors shadow-lg"
-                  >
-                    See Collection
-                  </Link>
-                </div>
-              </div>
-
-              {/* Kids */}
-              <div className="relative bg-midnightNavyLight group overflow-hidden flex items-center justify-center min-h-[220px]">
-                <SafeImage
-                  src={collectionCategories[2].img}
-                  alt={collectionCategories[2].title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-midnightNavy/40 group-hover:bg-midnightNavy/60 transition-colors duration-500" />
-                <div className="relative z-10 text-center">
-                  <h2 className="font-display text-3xl text-summitGold uppercase tracking-widest mb-4 drop-shadow-lg">
-                    {collectionCategories[2].title}
-                  </h2>
-                  <Link
-                    href={`/shop?category=${collectionCategories[2].category}`}
-                    className="bg-summitGold text-midnightNavy px-6 py-2.5 text-xs font-bold uppercase hover:bg-summitGoldLight transition-colors shadow-lg"
-                  >
-                    See Collection
-                  </Link>
-                </div>
-              </div>
+                  cloudpeakindia@gmail.com
+                </a>{' '}
+                and it gets fixed and logged.
+              </p>
             </div>
           </div>
-        </section>
-      </ScrollReveal>
-
-      <MountainRidgeDivider />
-
-      <div className="w-full bg-midnightNavy text-summitGold overflow-hidden py-4 my-0">
-        <div className="flex animate-marquee whitespace-nowrap">
-          {[0, 1].map((group) => (
-            <div key={group} className="flex items-center gap-8 px-4 shrink-0">
-              {[...Array(5)].map((_, i) => (
-                <span key={i} className="font-display tracking-[0.2em] uppercase text-lg md:text-xl shrink-0">
-                  PREMIUM STREETWEAR ◆ BREAK THE MOLD ◆ CLOUDPEAK ◆
-                </span>
-              ))}
-            </div>
-          ))}
         </div>
-      </div>
+      </section>
 
-      <MountainRidgeDivider flip />
-
-      <TrendingGrid />
-
+      <FaqSection />
     </div>
   );
 }
