@@ -231,6 +231,21 @@
   background-size: 400px 400px;
 }
 
+/* Hero photograph: slow Ken Burns drift on desktop only, off under reduced motion. */
+@media (min-width: 768px) {
+  .hero-kenburns {
+    animation: heroDrift 32s ease-in-out infinite alternate;
+  }
+  @keyframes heroDrift {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+}
+
 /* Scroll cue line under the hero. */
 @keyframes cueDrop {
   0% {
@@ -279,6 +294,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
+    animation: none;
+  }
+  .hero-kenburns {
     animation: none;
   }
   .scroll-cue-line {
