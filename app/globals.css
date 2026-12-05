@@ -59,12 +59,6 @@
   text-transform: uppercase;
 }
 
-/* Keep scroll-reveal harmless and visible immediately on 2G/slow JS */
-.scroll-reveal {
-  opacity: 1;
-  transform: none;
-}
-
 .prose-policy,
 .prose-guide {
   color: #15221E;
