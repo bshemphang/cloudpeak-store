@@ -29,6 +29,7 @@ export default function SoundToggle() {
   };
 
   const start = () => {
+    if (ctxRef.current) return;
     const AC = window.AudioContext || (window as any).webkitAudioContext;
     if (!AC) return;
     const ctx = new AC();
