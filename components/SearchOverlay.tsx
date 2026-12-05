@@ -12,6 +12,8 @@ const INDEX: { title: string; kind: string; href: string; blurb: string }[] = [
   { title: 'Nongriat', kind: 'Destination', href: '/destinations/nongriat', blurb: 'Double Decker Living Root Bridge, valley walk and steep return climb.' },
   { title: 'Laitlum', kind: 'Destination', href: '/destinations/laitlum', blurb: 'Canyon ridge, pending a first field check.' },
   { title: 'Field Log', kind: 'Section', href: '/#field-log', blurb: 'What has changed on the ground: checks, updates, corrections.' },
+  { title: 'The journey in six chapters', kind: 'Section', href: '/#chapters', blurb: 'Land, water, forest, trail, city, waterfalls, with their photographs and films.' },
+  { title: 'Image credits', kind: 'Page', href: '/image-credits', blurb: 'Every photograph and video on Cloudpeak, with creator and licence.' },
   { title: 'Plan your trip', kind: 'Section', href: '/#plan', blurb: 'One road down the hills, four elevations, and the sunset widget.' },
   { title: 'All notes', kind: 'Section', href: '/#the-notes', blurb: 'Live notes and the coming roadmap.' },
   { title: 'About x3npai', kind: 'Page', href: '/about', blurb: 'Private identity, public evidence, and how a place gets checked.' },
