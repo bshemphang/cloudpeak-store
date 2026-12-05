@@ -11,12 +11,18 @@ export default function HeroShowcase() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    setWide(window.matchMedia('(min-width: 768px)').matches);
+    const mqWide = window.matchMedia('(min-width: 768px)');
+    const updateWide = () => setWide(mqWide.matches);
+    updateWide();
+    mqWide.addEventListener('change', updateWide);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    return () => {
+      mqWide.removeEventListener('change', updateWide);
+      mq.removeEventListener('change', onChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -69,25 +75,9 @@ export default function HeroShowcase() {
 
       {/* Content, anchored to the lower third */}
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pt-40 pb-10 sm:pb-14">
-        <div className="flex items-start justify-between gap-4">
-          <p className="animate-fade-up eyebrow text-cloudPaper/70">
-            By x3npai · Shillong resident · Updated Dec 4, 2026
-          </p>
-          <div className="animate-fade-up hidden sm:flex flex-col items-end gap-2" style={{ animationDelay: '0.15s' }}>
-            <SoundToggle />
-            {wide && (
-              <button
-                type="button"
-                onClick={toggleFilm}
-                aria-pressed={playing}
-                className="inline-flex items-center gap-2 bg-cloudPaper/10 hover:bg-cloudPaper/20 border border-cloudPaper/40 text-cloudPaper text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-full backdrop-blur-sm transition-colors"
-              >
-                <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-current" />
-                {playing ? 'Pause the film' : 'Play the film'}
-              </button>
-            )}
-          </div>
-        </div>
+        <p className="animate-fade-up eyebrow text-cloudPaper/70">
+          By x3npai · Shillong resident · Updated Dec 4, 2026
+        </p>
 
         <h1
           className="animate-fade-up h-display max-w-4xl mt-8"
@@ -124,8 +114,20 @@ export default function HeroShowcase() {
           </a>
         </div>
 
-        <div className="sm:hidden mt-6 flex flex-col items-start gap-2">
+        {/* One controls row for film and sound, same instance on every width. */}
+        <div className="animate-fade-up flex flex-wrap items-center gap-2 mt-6" style={{ animationDelay: '0.35s' }}>
           <SoundToggle />
+          {wide && (
+            <button
+              type="button"
+              onClick={toggleFilm}
+              aria-pressed={playing}
+              className="inline-flex items-center gap-2 bg-cloudPaper/10 hover:bg-cloudPaper/20 border border-cloudPaper/40 text-cloudPaper text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-full backdrop-blur-sm transition-colors"
+            >
+              <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-current" />
+              {playing ? 'Pause the film' : 'Play the film'}
+            </button>
+          )}
         </div>
 
         <dl
