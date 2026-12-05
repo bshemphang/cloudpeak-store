@@ -6,6 +6,29 @@ import Navbar from './Navbar';
 import CartSidebar from './CartSidebar';
 import { SITE } from '../lib/site';
 
+const exploreLinks = [
+  { label: 'Shillong', href: '/destinations/shillong' },
+  { label: 'Sohra', href: '/destinations/sohra' },
+  { label: 'Dawki', href: '/destinations/dawki' },
+  { label: 'Nongriat', href: '/destinations/nongriat' },
+  { label: 'Laitlum', href: '/destinations/laitlum' },
+];
+
+const guideLinks = [
+  { label: 'December Events Notes', href: '/shillong-december-events-notes' },
+  { label: 'Plan your trip', href: '/#plan' },
+  { label: 'Field Log', href: '/#field-log' },
+  { label: 'All notes and roadmap', href: '/#the-notes' },
+  { label: 'About x3npai', href: '/about' },
+  { label: 'Editorial policy', href: '/editorial-policy' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms and Conditions', href: '/terms-and-conditions' },
+  { label: 'Affiliate disclosure', href: '/editorial-policy#affiliate' },
+];
+
 export default function StoreLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
@@ -28,19 +51,19 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
       </main>
 
       <footer className="bg-mistSurface border-t border-stoneBorder text-pineInk mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Column 1: Author and Independent Stance */}
+        <div className="max-w-wide mx-auto px-4 sm:px-6 py-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
-              <h2 className="font-display text-xl font-bold text-pineInk mb-3">
-                Cloudpeak Shillong
+              <h2 className="font-display text-2xl font-semibold text-pineInk">
+                Cloudpeak
               </h2>
-              <p className="text-base text-pineMuted leading-relaxed mb-4">
-                Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked
-                guides, no tour agencies, no cab commissions, no paid links right now.
+              <p className="font-display text-lg text-pineInk mt-3">
+                Explore better. Prepare smarter.
               </p>
-              <p className="text-sm font-semibold text-pineInk">
-                Corrections or questions:{' '}
+              <p className="text-base text-pineMuted leading-relaxed mt-2">
+                Independent Meghalaya travel notes from Shillong.
+              </p>
+              <p className="text-sm font-semibold text-pineInk mt-4">
                 <a
                   href={`mailto:${SITE.email}`}
                   className="text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark"
@@ -50,54 +73,48 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
               </p>
             </div>
 
-            {/* Column 2: Hub Navigation */}
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-3">
-                Local Hub
+              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
+                Explore
               </h3>
               <ul className="space-y-2.5 text-base">
-                <li>
-                  <Link href="/" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    All Notes &amp; Roadmap
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/shillong-december-events-notes"
-                    className="text-pineMuted hover:text-umngotTeal transition-colors"
-                  >
-                    December Events Notes (Dec 12 &amp; 17 to 19)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    About x3npai &amp; Verification Rules
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    Report a Wrong Price or Timing
-                  </Link>
-                </li>
+                {exploreLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 3: Transparency and Legal */}
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-3">
-                Site Notes &amp; Legal
+              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
+                Practical guides
               </h3>
               <ul className="space-y-2.5 text-base">
-                <li>
-                  <Link href="/privacy-policy" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/terms-and-conditions" className="text-pineMuted hover:text-umngotTeal transition-colors">
-                    Terms &amp; Conditions
-                  </Link>
-                </li>
+                {guideLinks.map((link) => (
+                  <li key={link.href + link.label}>
+                    <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
+                Site notes and legal
+              </h3>
+              <ul className="space-y-2.5 text-base">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <a href="mailto:cloudpeakindia@gmail.com?subject=Correction%20on%20Cloudpeak" className="text-pineMuted hover:text-umngotTeal transition-colors">
                     Report an error
@@ -105,14 +122,14 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
                 </li>
               </ul>
               <p className="text-xs text-pineMuted leading-relaxed mt-4">
-                Free notes. No shop, no commissions, no paid links right now.
+                Free notes. No affiliate links or paid products live right now.
               </p>
             </div>
           </div>
 
-          <div className="border-t border-stoneBorder mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-pineMuted">
+          <div className="border-t border-stoneBorder mt-12 pt-6 flex flex-col gap-2 text-xs text-pineMuted">
             <p>
-              Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E. Contact: {SITE.email}
+              © 2026 Cloudpeak. Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E. Contact: {SITE.email}
             </p>
             <p>
               Reference images: Wikimedia Commons (CC BY-SA 4.0 / CC BY 2.0), stored locally and compressed for 2G loading.

@@ -55,16 +55,18 @@ export default function HeroShowcase() {
           <video
             ref={videoRef}
             className="w-full h-full object-cover"
-            src="/videos/dawki-river-hero.mp4"
             poster="/images/dawki-umngot-hero.webp"
             muted
             loop
             playsInline
             preload="auto"
-          />
+          >
+            <source src="/videos/dawki-river-hero.mp4" type="video/mp4" />
+            <source src="/videos/dawki-river-hero.webm" type="video/webm" />
+          </video>
         ) : (
           <img
-            src="/images/dawki-umngot-hero.webp"
+            src="/images/dawki-hero-mobile.webp"
             alt="Clear winter water on the Umngot River in Dawki, Meghalaya"
             className="w-full h-full object-cover"
             fetchPriority="high"
@@ -76,24 +78,32 @@ export default function HeroShowcase() {
       {/* Content, anchored to the lower third */}
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pt-40 pb-10 sm:pb-14">
         <p className="animate-fade-up eyebrow text-cloudPaper/70">
-          By x3npai · Shillong resident · Updated Dec 4, 2026
+          Independent Meghalaya Travel Notes
         </p>
 
         <h1
           className="animate-fade-up h-display max-w-4xl mt-8"
           style={{ animationDelay: '0.1s' }}
         >
-          Shillong,
+          Meghalaya,
           <br />
-          checked <span className="italic">on foot.</span>
+          <span className="italic">without the guesswork.</span>
         </h1>
 
         <p
           className="animate-fade-up text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-2xl mt-6"
           style={{ animationDelay: '0.2s' }}
         >
-          Street-checked notes for DIY travellers: Sunday closures, shared-cab norms, cash rules,
-          and event-night transport. No tour-agency spin, no commissions, nothing guessed.
+          Local travel knowledge for the roads, trails and realities beyond the postcard.
+          Practical guides for Shillong, Sohra, Dawki and the places in between. Transport,
+          timing, closures, cash, network and the details that can change a trip.
+        </p>
+
+        <p
+          className="animate-fade-up font-mono text-[12px] tracking-wide text-cloudPaper/70 mt-5"
+          style={{ animationDelay: '0.25s' }}
+        >
+          Published from Shillong by x3npai.
         </p>
 
         <div
@@ -101,16 +111,16 @@ export default function HeroShowcase() {
           style={{ animationDelay: '0.3s' }}
         >
           <Link
-            href="/shillong-december-events-notes"
+            href="#destinations"
             className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-7 py-4 rounded-full hover:bg-umngotTealDark transition-colors"
           >
-            Read the December Events Note
+            Explore travel guides
           </Link>
           <a
-            href="#the-notes"
+            href="#field-log"
             className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-7 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
           >
-            See all live notes
+            Latest field notes
           </a>
         </div>
 
@@ -130,27 +140,12 @@ export default function HeroShowcase() {
           )}
         </div>
 
-        <dl
-          className="animate-fade-up grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-6 border-t border-cloudPaper/25"
+        <p
+          className="animate-fade-up font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/60 mt-10"
           style={{ animationDelay: '0.4s' }}
         >
-          <div>
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-cloudPaper/60">Winter Tales</dt>
-            <dd className="font-display text-2xl md:text-3xl font-semibold mt-1">Dec 17 to 19</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-cloudPaper/60">Entry</dt>
-            <dd className="font-display text-2xl md:text-3xl font-semibold mt-1">Rs 300 a day</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-cloudPaper/60">Winter sunset</dt>
-            <dd className="font-display text-2xl md:text-3xl font-semibold mt-1">About 4:30 PM</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-cloudPaper/60">Commissions</dt>
-            <dd className="font-display text-2xl md:text-3xl font-semibold mt-1">Zero</dd>
-          </div>
-        </dl>
+          Local perspective. Clear evidence. Honest uncertainty.
+        </p>
       </div>
 
       <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pb-5 flex items-end justify-between gap-4">

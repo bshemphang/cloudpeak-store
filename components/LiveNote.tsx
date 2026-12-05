@@ -22,7 +22,7 @@ export default function LiveNote() {
   return (
     <section id="live-note" className="py-16 sm:py-24 bg-cloudPaper">
       <div className="max-w-wide mx-auto px-4 sm:px-6">
-        <p className="eyebrow text-umngotTeal mb-3">Field note 001 · Live</p>
+        <p className="eyebrow text-umngotTeal mb-3">Beyond the postcard · Field note 001 · Live</p>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-3">
             <h2 className="h-section text-pineInk">
