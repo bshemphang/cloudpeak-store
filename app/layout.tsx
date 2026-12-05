@@ -40,10 +40,10 @@ export const metadata = {
     siteName: 'Cloudpeak',
     images: [
       {
-        url: 'https://cloudpeak.in/images/dawki-hero-2000.webp',
-        width: 2000,
-        height: 1500,
-        alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
+        url: 'https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp',
+        width: 2400,
+        height: 1350,
+        alt: 'Laitlum Canyon, Meghalaya, dry grass hilltop with a viewpoint path above a hazy valley',
       },
     ],
     locale: 'en_IN',
@@ -53,7 +53,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
     description: 'Independent Meghalaya travel notes by x3npai, a local in Shillong. Street-checked Sunday closures, shared-cab norms, cash rules, and event-night transport.',
-    images: ['https://cloudpeak.in/images/dawki-hero-2000.webp'],
+    images: ['https://cloudpeak.in/media/hero/laitlum-canyon-hero.webp'],
   },
 }
 
