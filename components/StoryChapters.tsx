@@ -382,7 +382,7 @@ export default function StoryChapters() {
                 <ChapterVideo
                   mp4="/media/video/shillong-vertical.mp4"
                   webm="/media/video/shillong-vertical.webm"
-                  label="Beauty of Shillong"
+                  label="A quiet river"
                   portrait
                   fill
                   showCaption={false}
