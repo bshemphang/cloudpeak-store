@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Our Story | Cloudpeak Shillong',
-  description: 'Cloudpeak started as an unfinished apparel test. Now it hosts straight, street-checked Shillong local notes by x3npai, a local in Shillong.',
+  description: 'Independent, street-checked Shillong local notes by x3npai, a local in Shillong.',
   keywords: ['Cloudpeak story', 'Shillong local notes', 'x3npai'],
 };
 
@@ -25,7 +25,7 @@ export default function About() {
         <div className="bg-mistSurface p-6 sm:p-10 text-left border border-stoneBorder rounded-lg">
 
           <p className="font-display text-2xl sm:text-3xl font-semibold text-pineInk leading-snug mb-8">
-            Cloudpeak started as an unfinished apparel test. Now it hosts straight Shillong local notes.
+            Independent Meghalaya travel notes, checked on foot in Shillong.
           </p>
 
           <div className="space-y-6 text-base text-pineMuted leading-relaxed">
