@@ -84,52 +84,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
 
-        {/* Client Error Monitoring Telemetry script */}
-        <Script id="client-error-monitor" strategy="afterInteractive">
-          {`
-            window.addEventListener('error', function(event) {
-              if (!event.message) return;
-              
-              fetch('/api/logs', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  level: 'ERROR',
-                  message: event.message,
-                  meta: {
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    stack: event.error ? event.error.stack : null,
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                  }
-                })
-              }).catch(function(err) {
-                console.warn('Failed to send error log to telemetry API:', err);
-              });
-            });
-
-            window.addEventListener('unhandledrejection', function(event) {
-              fetch('/api/logs', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  level: 'ERROR',
-                  message: 'Unhandled Promise Rejection: ' + String(event.reason),
-                  meta: {
-                    reason: String(event.reason),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                  }
-                })
-              }).catch(function(err) {
-                console.warn('Failed to send error log to telemetry API:', err);
-              });
-            });
-          `}
-        </Script>
-
         <OriginalAuthProvider>
           <CartProvider>
             <StoreLayoutWrapper>
