@@ -13,7 +13,8 @@ const newsreader = Newsreader({
   subsets: ['latin'],
   variable: '--font-newsreader',
   style: ['normal', 'italic'],
-  weight: ['400', '500', '600', '700'],
+  // 500 is unused: every Newsreader use on the site is 400, 600, or 700.
+  weight: ['400', '600', '700'],
 })
 const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
@@ -40,8 +41,8 @@ export const metadata = {
     images: [
       {
         url: 'https://cloudpeak.in/images/dawki-umngot-hero.webp',
-        width: 1200,
-        height: 800,
+        width: 800,
+        height: 600,
         alt: 'Umngot River in Dawki, Meghalaya during clear winter season',
       },
     ],
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plexMono.variable} scroll-smooth`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <body className="bg-storeWhite text-midnightNavy font-sans antialiased min-h-screen flex flex-col">
         <div className="scroll-progress" aria-hidden="true" />
         {/* Google Analytics 4 Script */}
