@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/return-policy',
     '/terms-and-conditions',
     '/editorial-policy',
+    '/image-credits',
     '/destinations/shillong',
     '/destinations/sohra',
     '/destinations/dawki',
