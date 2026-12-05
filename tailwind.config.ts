@@ -4,7 +4,6 @@ const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
@@ -13,8 +12,6 @@ const config: Config = {
         // Amber is a functional signal only: warnings, dates, last-checked stamps.
         cloudPaper: '#FBFBF9',
         mistSurface: '#F2EFE9',
-        mist: '#E8EEEA',
-        warmStone: '#E8E1D5',
         stoneBorder: '#DDD7CC',
         pineInk: '#15221E',
         pineMuted: '#42524C',
@@ -24,8 +21,6 @@ const config: Config = {
         umngotTint: '#E6F2EF',
         sohraAmber: '#8F530B',
         sohraTint: '#FDF5E6',
-        cautionClay: '#9B2C2C',
-        cautionTint: '#FDECEC',
 
         // Safe light aliases so untouched routes (/privacy-policy, /terms-and-conditions, /shop) stay readable
         storeWhite: '#FBFBF9',
