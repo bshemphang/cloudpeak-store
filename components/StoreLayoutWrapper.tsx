@@ -27,6 +27,7 @@ const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms and Conditions', href: '/terms-and-conditions' },
   { label: 'Affiliate disclosure', href: '/editorial-policy#affiliate' },
+  { label: 'Image credits', href: '/image-credits' },
 ];
 
 export default function StoreLayoutWrapper({ children }: { children: React.ReactNode }) {
@@ -132,7 +133,7 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
               © 2026 Cloudpeak. Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E. Contact: {SITE.email}
             </p>
             <p>
-              Reference images: Wikimedia Commons (CC BY-SA 4.0 / CC BY 2.0), stored locally and compressed for 2G loading.
+              Reference images: Wikimedia Commons (CC BY-SA 4.0, CC BY 4.0, and public domain), stored locally and compressed. Full credits on the image credits page.
             </p>
           </div>
         </div>
