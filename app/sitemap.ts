@@ -14,6 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy-policy',
     '/return-policy',
     '/terms-and-conditions',
+    '/editorial-policy',
+    '/destinations/shillong',
+    '/destinations/sohra',
+    '/destinations/dawki',
+    '/destinations/nongriat',
+    '/destinations/laitlum',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

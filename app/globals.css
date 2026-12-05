@@ -36,7 +36,7 @@
 
 .h-display {
   font-family: var(--font-newsreader), Georgia, Cambria, 'Times New Roman', serif;
-  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-weight: 600;

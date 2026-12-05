@@ -1,11 +1,20 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import HeroShowcase from '../components/HeroShowcase';
+import Destinations from '../components/Destinations';
+import Practical from '../components/Practical';
+import FieldLog from '../components/FieldLog';
 import LiveNote from '../components/LiveNote';
 import RouteLine from '../components/RouteLine';
 import SunsetWidget from '../components/SunsetWidget';
 import NotesRoadmap from '../components/NotesRoadmap';
 import FaqSection from '../components/FaqSection';
+
+// The Atlas is interactive and below the fold, so it loads lazily.
+const FieldAtlas = dynamic(() => import('../components/FieldAtlas'), {
+  loading: () => <p className="text-base text-pineMuted">Loading the atlas...</p>,
+});
 
 export const metadata: Metadata = {
   title: 'Cloudpeak Shillong | Meghalaya, without the guesswork',
@@ -109,10 +118,16 @@ export default function Home() {
         </div>
       </section>
 
+      <Destinations />
+
+      <Practical />
+
+      <FieldLog />
+
       <LiveNote />
 
       {/* The land: static photo, no 3D model */}
-      <section className="py-16 sm:py-24 bg-mistSurface border-y border-stoneBorder contour-bg">
+      <section id="land" className="py-16 sm:py-24 bg-mistSurface border-y border-stoneBorder contour-bg">
         <div className="max-w-wide mx-auto px-4 sm:px-6">
           <p className="eyebrow text-umngotTeal mb-3">The land</p>
           <h2 className="h-section text-pineInk max-w-3xl">
@@ -156,19 +171,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The Meghalaya Field Atlas */}
+      <section id="atlas" className="py-16 sm:py-24 bg-mistSurface border-y border-stoneBorder scroll-mt-20">
+        <div className="max-w-wide mx-auto px-4 sm:px-6">
+          <p className="eyebrow text-umngotTeal mb-3">The Meghalaya Field Atlas</p>
+          <h2 className="h-section text-pineInk max-w-3xl">
+            One map, five places, no guessing.
+          </h2>
+          <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
+            An illustrated overview of the five destinations. Select a place to see what is known
+            about it, what is still pending, and which guide covers it.
+          </p>
+          <div className="mt-10">
+            <FieldAtlas />
+          </div>
+        </div>
+      </section>
+
       <NotesRoadmap />
 
       {/* Method and proof */}
       <section id="method" className="py-16 sm:py-24 bg-cloudPaper">
         <div className="max-w-wide mx-auto px-4 sm:px-6">
-          <p className="eyebrow text-umngotTeal mb-3">Method and proof</p>
+          <p className="eyebrow text-umngotTeal mb-3">About and editorial trust</p>
           <h2 className="h-section text-pineInk max-w-3xl">
-            Private identity. Public evidence.
+            Private author. Public evidence.
           </h2>
           <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
-            Proof matters more than a brand name. Here are the ground rules for every page on
-            cloudpeak.in.
+            Cloudpeak is published from Shillong by x3npai. Judge these notes by the sources,
+            check dates, what was inspected and what is still uncertain, not by a brand name.
           </p>
+          <Link
+            href="/editorial-policy"
+            className="inline-flex items-center gap-1.5 text-base font-bold text-umngotTeal hover:text-umngotTealDark mt-4"
+          >
+            Read the editorial policy
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M1 5h11M9 1l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             <div className="bg-mistSurface border border-stoneBorder rounded-lg p-6">
