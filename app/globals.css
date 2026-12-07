@@ -357,3 +357,12 @@ html.lenis body {
     transition: none;
   }
 }
+
+/* Menu links column scrolls without a visible gutter. */
+.menu-scroll {
+  scrollbar-width: none;
+}
+
+.menu-scroll::-webkit-scrollbar {
+  display: none;
+}
