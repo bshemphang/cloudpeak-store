@@ -133,11 +133,11 @@ export default function Home() {
       <Practical />
 
       {/* Plan your trip: photographic route journey, then the sunset panel */}
-      <section id="plan" className="py-16 sm:py-24 bg-cloudPaper">
-        <div className="max-w-wide mx-auto px-4 sm:px-6">
+      <section id="plan" className="py-20 sm:py-32 bg-cloudPaper">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
           <p className="eyebrow text-umngotTeal mb-3">Plan your trip</p>
-          <h2 className="h-section text-pineInk max-w-3xl">
-            One road down the hills, four elevations.
+          <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.6rem,6vw,5.5rem)] max-w-4xl">
+            One road down the hills, <span className="italic font-medium">four elevations.</span>
           </h2>
           <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
             The route is the plan. Each stop changes what you carry, when you leave, and how you
@@ -157,11 +157,11 @@ export default function Home() {
       <LiveNote />
 
       {/* The Meghalaya Field Atlas */}
-      <section id="atlas" className="py-16 sm:py-24 bg-mistSurface border-y border-stoneBorder scroll-mt-20">
-        <div className="max-w-wide mx-auto px-4 sm:px-6">
+      <section id="atlas" className="py-20 sm:py-32 bg-mistSurface scroll-mt-20">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
           <p className="eyebrow text-umngotTeal mb-3">The Meghalaya Field Atlas</p>
-          <h2 className="h-section text-pineInk max-w-3xl">
-            One map, five places, no guessing.
+          <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.6rem,6vw,5.5rem)] max-w-4xl">
+            One map, five places, <span className="italic font-medium">no guessing.</span>
           </h2>
           <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
             An illustrated overview of the five destinations. Select a place to see what is known
@@ -176,11 +176,12 @@ export default function Home() {
       <NotesRoadmap />
 
       {/* Method and proof, dark forest editorial trust section */}
-      <section id="method" className="py-16 sm:py-24 bg-deepForest text-cloudPaper">
-        <div className="max-w-wide mx-auto px-4 sm:px-6">
+      <section id="method" className="py-20 sm:py-32 bg-deepForest text-cloudPaper">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
           <p className="eyebrow text-cloudPaper/60 mb-3">About and editorial trust</p>
-          <h2 className="h-section max-w-3xl">
-            Private author. Public evidence.
+          <img src="/images/logo-mark-white.png" alt="" aria-hidden="true" className="w-24 h-auto mb-8" loading="lazy" />
+          <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-[clamp(2.6rem,6vw,5.5rem)] max-w-4xl">
+            Private author. <span className="italic font-medium">Public evidence.</span>
           </h2>
           <p className="text-base sm:text-lg text-cloudPaper/80 leading-relaxed mt-4 max-w-measure">
             Cloudpeak is published from Shillong by x3npai. Judge these notes by the sources,
