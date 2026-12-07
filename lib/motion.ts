@@ -25,3 +25,21 @@ export const DUR = {
   panel: 0.75,
   image: 1.2,
 } as const;
+
+// Draw an SVG path with scroll. Uses the real measured length, because
+// normalized pathLength dash values do not scrub reliably across browsers.
+export function drawThread(
+  path: SVGPathElement,
+  trigger: Element,
+  start: string,
+  end: string,
+) {
+  const len = path.getTotalLength();
+  path.style.strokeDasharray = String(len);
+  path.style.strokeDashoffset = String(len);
+  return gsap.to(path, {
+    strokeDashoffset: 0,
+    ease: 'none',
+    scrollTrigger: { trigger, start, end, scrub: 0.4 },
+  });
+}
