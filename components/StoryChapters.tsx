@@ -69,7 +69,7 @@ export default function StoryChapters() {
 
       {/* River thread: a margin line that fills with scroll, tip dot
           tracking the reader. Behind content, never over text or photos. */}
-      <div aria-hidden="true" className="absolute left-3 sm:left-5 top-0 bottom-0 w-[2px] bg-umngotTeal/15 z-[1] pointer-events-none">
+      <div data-thread-rail aria-hidden="true" className="absolute left-3 sm:left-5 top-0 bottom-0 w-[2px] bg-umngotTeal/15 z-[1] pointer-events-none">
         <div data-thread-fill className="absolute inset-0 bg-umngotTeal/70 origin-top" />
         <div data-thread-dot className="absolute -left-[3px] -top-[4px] w-2 h-2 rounded-full bg-umngotTeal" />
       </div>

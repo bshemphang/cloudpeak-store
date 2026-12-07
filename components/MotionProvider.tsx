@@ -76,7 +76,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.4 },
+            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 0%', scrub: 0.4 },
           },
         );
         const img = el.querySelector('img');
@@ -87,7 +87,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
             {
               scale: 1,
               ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 0.4 },
+              scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 0%', scrub: 0.4 },
             },
           );
         }
