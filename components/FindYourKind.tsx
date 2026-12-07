@@ -266,6 +266,7 @@ export default function FindYourKind() {
 
   return (
     <section id="find-your-kind" className="relative bg-deepForest text-cloudPaper py-20 sm:py-32 pb-32 sm:pb-40 overflow-hidden scroll-mt-20">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FBFBF9] to-transparent pointer-events-none" />
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <p data-reveal="rise" className="eyebrow text-cloudPaper/60">
           Find your kind of Meghalaya

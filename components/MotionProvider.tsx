@@ -62,29 +62,36 @@ export default function MotionProvider({ children }: { children: React.ReactNode
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
         gsap.from(el, {
-          y: 36,
+          y: 28,
           opacity: 0,
-          duration: 0.9,
+          duration: 1.05,
           ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]').forEach((el) => {
         gsap.from(el, {
-          clipPath: 'inset(12% 6% 12% 6%)',
-          duration: 1.2,
+          clipPath: 'inset(0% 0% 100% 0%)',
+          duration: 1.25,
           ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
         });
         const img = el.querySelector('img');
         if (img) {
           gsap.from(img, {
-            scale: 1.12,
+            scale: 1.08,
             duration: 1.4,
             ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
           });
         }
+      });
+      gsap.utils.toArray<SVGPathElement>('[data-thread]').forEach((el) => {
+        gsap.fromTo(el, { strokeDashoffset: 1 }, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: el.closest('section') || el, start: 'top 85%', end: 'top 25%', scrub: 0.4 },
+        });
       });
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
         const amount = Number(el.dataset.parallax || 8);

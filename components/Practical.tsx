@@ -65,6 +65,7 @@ function Arrow() {
 export default function Practical() {
   return (
     <section id="practical" className="relative py-20 sm:py-32 pb-32 sm:pb-40 bg-deepForest text-cloudPaper scroll-mt-20 overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FBFBF9] to-transparent pointer-events-none" />
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">

@@ -38,9 +38,9 @@ export default function StoryChapters() {
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 75%',
-            end: 'bottom 55%',
-            scrub: 0.6,
+            start: 'top 65%',
+            end: 'bottom 65%',
+            scrub: 0.4,
           },
         },
       );
@@ -56,17 +56,17 @@ export default function StoryChapters() {
           in chapter 04, this line is never presented as an exact road. */}
       <svg
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full z-10 pointer-events-none"
+        className="absolute inset-0 w-full h-full z-[1] pointer-events-none"
         viewBox="0 0 100 1000"
         preserveAspectRatio="none"
         fill="none"
       >
         <path
           data-river-thread
-          d="M 14 0 C 42 55, 80 85, 86 155 C 92 225, 32 255, 18 330 C 5 402, 55 448, 79 518 C 96 572, 40 638, 20 708 C 3 768, 46 838, 71 908 C 84 945, 62 978, 50 1000"
-          stroke="#178775"
-          strokeOpacity="0.45"
-          strokeWidth="1.25"
+          d="M 6 0 C 6 90, 94 130, 94 220 C 94 310, 6 350, 6 440 C 6 530, 94 570, 94 660 C 94 750, 6 790, 6 880 C 6 945, 50 972, 50 1000"
+          stroke="#0F6B5C"
+          strokeOpacity="0.5"
+          strokeWidth="1.5"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           pathLength={1}

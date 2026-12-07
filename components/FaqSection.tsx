@@ -17,7 +17,8 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section className="py-20 sm:py-32 bg-mistSurface">
+    <section className="relative py-20 sm:py-32 bg-mistSurface overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0B211B] to-transparent pointer-events-none" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <p className="eyebrow text-umngotTeal mb-3">Questions</p>
         <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)] mb-12">

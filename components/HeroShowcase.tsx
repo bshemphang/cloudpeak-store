@@ -112,21 +112,21 @@ export default function HeroShowcase() {
           {/* First stroke of the river thread, leaving the primary button */}
           <svg
             aria-hidden="true"
-            className="hidden lg:block absolute left-[104px] top-full mt-1 w-[360px] h-[110px] overflow-visible pointer-events-none"
-            viewBox="0 0 360 110"
+            className="hidden lg:block absolute left-[104px] top-full mt-1 w-[360px] h-[190px] overflow-visible pointer-events-none"
+            viewBox="0 0 360 190"
             fill="none"
           >
             <path
               data-hero-thread
-              d="M0 0 C 40 34, 110 52, 185 68 C 245 80, 305 92, 358 108"
-              stroke="#E8EEEA"
-              strokeOpacity="0.65"
+              d="M0 0 C 40 44, 110 74, 185 104 C 245 126, 305 152, 358 188"
+              stroke="#7FD1BE"
+              strokeOpacity="0.85"
               strokeWidth="1.25"
               strokeLinecap="round"
               pathLength={1}
               strokeDasharray={1}
             />
-            <circle cx="0" cy="0" r="3" fill="#E8EEEA" fillOpacity="0.9" />
+            <circle cx="0" cy="0" r="3" fill="#7FD1BE" fillOpacity="0.9" />
           </svg>
         </div>
       </div>
