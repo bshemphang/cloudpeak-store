@@ -99,7 +99,22 @@ export default function Navbar() {
   const closingRef = useRef(false);
 
   const overHero = !scrolled && pathname === '/';
-  const lightText = overHero || open;
+  const lightText = overHero;
+  const toneText = open
+    ? 'text-cloudPaper lg:text-pineInk'
+    : lightText
+      ? 'text-cloudPaper'
+      : 'text-pineInk';
+  const toneMuted = open
+    ? 'text-cloudPaper/70 lg:text-pineMuted'
+    : lightText
+      ? 'text-cloudPaper/70'
+      : 'text-pineMuted';
+  const toneButton = open
+    ? 'border-cloudPaper/50 text-cloudPaper hover:bg-cloudPaper/10 lg:border-stoneBorder lg:text-pineInk lg:hover:border-umngotTeal lg:hover:text-umngotTeal lg:hover:bg-transparent'
+    : lightText
+      ? 'border-cloudPaper/50 text-cloudPaper hover:bg-cloudPaper/10'
+      : 'border-stoneBorder text-pineInk hover:border-umngotTeal hover:text-umngotTeal';
 
   useEffect(() => {
     setOpen(false);
@@ -215,9 +230,7 @@ export default function Navbar() {
     }
   }, [preview, open]);
 
-  const itemClass = `nav-item text-[12px] font-semibold tracking-[0.18em] uppercase py-2 transition-colors ${
-    lightText ? 'text-cloudPaper/90 hover:text-cloudPaper' : 'text-pineInk hover:text-umngotTeal'
-  }`;
+  const itemClass = `nav-item text-[12px] font-semibold tracking-[0.18em] uppercase py-2 transition-colors ${toneText} hover:text-umngotTeal`;
 
   return (
     <>
@@ -225,19 +238,27 @@ export default function Navbar() {
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-expoOut ${
           hidden && !open ? '-translate-y-full' : 'translate-y-0'
         } ${
-          open || overHero
-            ? 'bg-transparent text-cloudPaper'
-            : 'bg-cloudPaper/95 backdrop-blur-sm border-b border-stoneBorder text-pineInk'
+          open
+            ? 'bg-deepForest lg:bg-transparent text-cloudPaper lg:text-pineInk'
+            : overHero
+              ? 'bg-transparent text-cloudPaper'
+              : 'bg-cloudPaper/95 backdrop-blur-sm border-b border-stoneBorder text-pineInk'
         }`}
       >
+        {overHero && !open && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[160px] bg-gradient-to-b from-deepForest/45 via-deepForest/15 to-transparent pointer-events-none"
+          />
+        )}
         <nav
           aria-label="Primary navigation"
           className="relative max-w-[1600px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-4"
         >
           {/* Live detail, the masthead's small print */}
           <div className="hidden xl:flex items-center gap-2.5 w-[240px] shrink-0" aria-hidden="true">
-            <span className={`w-1.5 h-1.5 rounded-full ${lightText ? 'bg-cloudPaper' : 'bg-umngotTeal'}`} />
-            <span className={`font-mono text-[11px] tracking-[0.14em] uppercase ${lightText ? 'text-cloudPaper/80' : 'text-pineMuted'}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${open ? 'bg-umngotTeal' : lightText ? 'bg-cloudPaper' : 'bg-umngotTeal'}`} />
+            <span className={`font-mono text-[11px] tracking-[0.14em] uppercase ${toneMuted}`}>
               Now in Shillong{time ? ` · ${time}` : ''}
             </span>
           </div>
@@ -269,9 +290,7 @@ export default function Navbar() {
               Cloudpeak
             </span>
             <span
-              className={`block font-mono text-[9px] tracking-[0.34em] uppercase mt-1 ${
-                lightText ? 'text-cloudPaper/70' : 'text-pineMuted'
-              }`}
+              className={`block font-mono text-[9px] tracking-[0.34em] uppercase mt-1 ${toneMuted}`}
             >
               Meghalaya field notes
             </span>
@@ -302,11 +321,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search Cloudpeak"
-              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
-                lightText
-                  ? 'border-cloudPaper/50 text-cloudPaper hover:bg-cloudPaper/10'
-                  : 'border-stoneBorder text-pineInk hover:border-umngotTeal hover:text-umngotTeal'
-              }`}
+              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${toneButton}`}
             >
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
@@ -320,11 +335,7 @@ export default function Navbar() {
               aria-haspopup="dialog"
               aria-controls="site-menu"
               onClick={(e) => (open ? closeMenu() : openMenu('explore', e.currentTarget))}
-              className={`inline-flex items-center gap-2.5 px-4 h-10 rounded-full border text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors ${
-                lightText
-                  ? 'border-cloudPaper/50 text-cloudPaper hover:bg-cloudPaper/10'
-                  : 'border-stoneBorder text-pineInk hover:border-umngotTeal hover:text-umngotTeal'
-              }`}
+              className={`inline-flex items-center gap-2.5 px-4 h-10 rounded-full border text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors ${toneButton}`}
             >
               <span className="flex flex-col gap-[5px]" aria-hidden="true">
                 <span className={`block h-px w-5 bg-current transition-transform duration-300 ${open ? 'translate-y-[3px] rotate-45' : ''}`} />
@@ -351,7 +362,7 @@ export default function Navbar() {
             className="absolute inset-0 lg:inset-x-[3.5vw] lg:top-[92px] lg:bottom-[3.5vh] bg-deepForest text-cloudPaper overflow-hidden flex"
           >
             {/* Links column */}
-            <div className="flex-1 min-w-0 overflow-y-auto px-6 sm:px-10 lg:px-14 pt-24 lg:pt-12 pb-10 flex flex-col">
+            <div className="menu-scroll flex-1 min-w-0 overflow-y-auto px-6 sm:px-10 lg:px-14 pt-24 lg:pt-12 pb-10 flex flex-col">
               <p data-nav-rise className="eyebrow text-cloudPaper/50 mb-8">
                 Meghalaya, without the guesswork
               </p>
