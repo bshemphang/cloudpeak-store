@@ -45,7 +45,7 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
       <CartSidebar />
       {/* Fixed navbar sits over the full-bleed hero on the homepage. On every
           other page, hold 72px of space so page content starts below it. */}
-      {!isHome && <div className="h-[72px] shrink-0" aria-hidden="true" />}
+      {!isHome && <div className="h-[76px] shrink-0" aria-hidden="true" />}
 
       <main id="main-content" className="flex-1">
         {children}
