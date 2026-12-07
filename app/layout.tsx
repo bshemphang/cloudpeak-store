@@ -4,8 +4,6 @@ import { CartProvider } from '../context/CartContext'
 import { AuthProvider as OriginalAuthProvider } from '../context/AuthContext'
 import { SITE } from '../lib/site'
 import StoreLayoutWrapper from '../components/StoreLayoutWrapper'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -91,8 +89,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </StoreLayoutWrapper>
           </CartProvider>
         </OriginalAuthProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )
