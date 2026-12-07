@@ -4,6 +4,7 @@ import { CartProvider } from '../context/CartContext'
 import { AuthProvider as OriginalAuthProvider } from '../context/AuthContext'
 import { SITE } from '../lib/site'
 import StoreLayoutWrapper from '../components/StoreLayoutWrapper'
+import MotionProvider from '../components/MotionProvider'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -84,9 +85,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <OriginalAuthProvider>
           <CartProvider>
-            <StoreLayoutWrapper>
-              {children}
-            </StoreLayoutWrapper>
+            <MotionProvider>
+              <StoreLayoutWrapper>
+                {children}
+              </StoreLayoutWrapper>
+            </MotionProvider>
           </CartProvider>
         </OriginalAuthProvider>
       </body>
