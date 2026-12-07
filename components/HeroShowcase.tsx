@@ -109,16 +109,16 @@ export default function HeroShowcase() {
           >
             Latest field notes
           </a>
-          {/* First stroke of the river thread, leaving the button row */}
+          {/* First stroke of the river thread, leaving the primary button */}
           <svg
             aria-hidden="true"
-            className="hidden lg:block absolute left-[228px] top-1/2 w-[340px] h-[120px] overflow-visible pointer-events-none"
-            viewBox="0 0 340 120"
+            className="hidden lg:block absolute left-[104px] top-full mt-1 w-[360px] h-[110px] overflow-visible pointer-events-none"
+            viewBox="0 0 360 110"
             fill="none"
           >
             <path
               data-hero-thread
-              d="M0 0 C 90 6, 150 34, 205 66 C 245 90, 290 104, 338 118"
+              d="M0 0 C 40 34, 110 52, 185 68 C 245 80, 305 92, 358 108"
               stroke="#E8EEEA"
               strokeOpacity="0.65"
               strokeWidth="1.25"

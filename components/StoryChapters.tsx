@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import ParallaxImage from './ParallaxImage';
 import { ChapterVideo, ChapterRail, Credit } from './ChapterBits';
+import { gsap, prefersReducedMotion } from '../lib/motion';
 
 const CHAPTERS = [
   { id: 'chapter-land', num: '01', label: 'The land' },
@@ -32,6 +33,30 @@ function GuideLink({ href, children }: { href: string; children: React.ReactNode
 
 export default function StoryChapters() {
   const [active, setActive] = useState('chapter-land');
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // The living river thread: one authored path weaving through the chapters,
+  // drawn by scroll. Static and complete under reduced motion.
+  useEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-river-thread]',
+        { strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            end: 'bottom 55%',
+            scrub: 0.6,
+          },
+        },
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -50,14 +75,39 @@ export default function StoryChapters() {
   }, []);
 
   return (
-    <section id="chapters" className="relative scroll-mt-20">
+    <section id="chapters" ref={sectionRef} className="relative scroll-mt-20 overflow-hidden">
       <ChapterRail chapters={CHAPTERS} active={active} />
+
+      {/* River thread overlay. Decorative: the route order is stated in text
+          in chapter 04, this line is never presented as an exact road. */}
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full z-10 pointer-events-none"
+        viewBox="0 0 100 1000"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          data-river-thread
+          d="M 14 0 C 42 55, 80 85, 86 155 C 92 225, 32 255, 18 330 C 5 402, 55 448, 79 518 C 96 572, 40 638, 20 708 C 3 768, 46 838, 71 908 C 84 945, 62 978, 50 1000"
+          stroke="#178775"
+          strokeOpacity="0.45"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          pathLength={1}
+          strokeDasharray={1}
+        />
+      </svg>
 
       {/* Section header */}
       <div className="max-w-wide mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10">
-        <p className="eyebrow text-umngotTeal mb-3">The journey, in six chapters</p>
-        <h2 className="h-section text-pineInk max-w-3xl">Meghalaya, chapter by chapter.</h2>
-        <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
+        <p data-reveal="rise" className="eyebrow text-umngotTeal mb-3">The Meghalaya journey, in six chapters</p>
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.6rem,6vw,5.5rem)] max-w-4xl">
+          Follow the river <span className="italic font-medium">down the hills.</span>
+        </h2>
+        <p data-reveal="rise" className="text-base sm:text-lg text-pineMuted leading-relaxed mt-5 max-w-measure">
+          One thread runs through the chapters: Shillong to Sohra to Nongriat to Dawki.
           Each chapter is a place, with its own photograph and its own guide. Start anywhere.
         </p>
       </div>
