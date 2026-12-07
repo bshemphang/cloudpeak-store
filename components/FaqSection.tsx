@@ -17,20 +17,20 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section className="py-16 sm:py-24 bg-mistSurface border-t border-stoneBorder">
+    <section className="py-20 sm:py-32 bg-mistSurface">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <p className="eyebrow text-umngotTeal mb-3">Questions</p>
-        <h2 className="h-section text-pineInk mb-8">
-          Quick questions
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)] mb-12">
+          Quick <span className="italic font-medium">questions.</span>
         </h2>
 
-        <div className="space-y-4">
+        <div className="">
           {faqs.map((item) => (
             <div
               key={item.q}
-              className="bg-cloudPaper border border-stoneBorder rounded-lg p-5 sm:p-6"
+              className="border-t border-stoneBorder py-7"
             >
-              <h3 className="text-lg font-bold text-pineInk mb-2">{item.q}</h3>
+              <h3 className="font-display text-2xl font-semibold text-pineInk mb-2">{item.q}</h3>
               <p className="text-base text-pineMuted leading-relaxed">{item.a}</p>
             </div>
           ))}

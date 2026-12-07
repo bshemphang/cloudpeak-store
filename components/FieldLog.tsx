@@ -2,11 +2,11 @@ import Link from 'next/link';
 
 export default function FieldLog() {
   return (
-    <section id="field-log" className="py-16 sm:py-24 bg-cloudPaper scroll-mt-20">
-      <div className="max-w-wide mx-auto px-4 sm:px-6">
+    <section id="field-log" className="py-20 sm:py-32 bg-cloudPaper scroll-mt-20">
+      <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <p className="eyebrow text-umngotTeal mb-3">Shillong Field Log</p>
-        <h2 className="h-section text-pineInk max-w-3xl">
-          What has changed on the ground?
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.6rem,6vw,5.5rem)] max-w-4xl">
+          What has changed <span className="italic font-medium">on the ground?</span>
         </h2>
         <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
           Real checks only. A pending check is shown as pending, and nothing is published
@@ -16,7 +16,7 @@ export default function FieldLog() {
         {/* First live entry, with evidence photo */}
         <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mt-12 items-start">
           <figure className="lg:col-span-7">
-            <div className="photo-zoom overflow-hidden">
+            <div data-reveal="mask" className="overflow-hidden">
               <img
                 src="/images/shillong-city-2.webp"
                 alt="Shillong city at sunset, houses spread across the hills"
@@ -92,7 +92,7 @@ export default function FieldLog() {
           </div>
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-pineMuted/70 border border-dashed border-stoneBorder rounded-lg px-5 py-8 text-center leading-relaxed">
-              Evidence photo pending the Dec 5 walk
+              Evidence photo pending the walk
             </p>
           </div>
         </article>
