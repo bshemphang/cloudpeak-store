@@ -103,7 +103,10 @@ export default function Home() {
       <HeroShowcase />
 
       {/* Field status strip */}
-      <section id="field-status" className="bg-sohraTint border-b border-stoneBorder py-5 px-4 sm:px-6">
+      <section id="field-status" className="relative bg-sohraTint border-b border-stoneBorder py-5 px-4 sm:px-6 overflow-hidden">
+        <svg aria-hidden="true" className="hidden xl:block absolute top-0 left-[640px] w-[90px] h-full pointer-events-none" viewBox="0 0 90 100" preserveAspectRatio="none" fill="none">
+          <path data-thread d="M14 0 C 30 34, 58 62, 76 100" stroke="#0F6B5C" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
         <div className="max-w-wide mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <p className="eyebrow text-sohraAmber mb-1">
