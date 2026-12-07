@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ChapterVideo } from '../../../components/ChapterBits';
+import ArticleProgress from '../../../components/ArticleProgress';
 
 type Photo = {
   img: string;
@@ -97,14 +98,14 @@ const DESTINATIONS: Record<string, Destination> = {
       { label: 'Getting there', text: 'Walk in from Police Bazar, under 1 km. Parking around Police Bazar is tight and the roads jam easily after 3 PM.' },
       { label: 'Time to allow', text: 'Winter Tales runs Dec 17 to 19. Dec 12 brings two evening events. Winter sunset is about 4:30 PM.' },
       { label: 'What to carry', text: 'A warm layer for after 4:30 PM, cash in Rs 50, Rs 100, and Rs 200 notes, and a government photo ID with your e-ticket.' },
-      { label: 'What to check', text: 'Ward’s Lake gate signboard hours, pending the Dec 5 walk. Post-8 PM shared-cab cutoffs. The Shillong Peak closed day is conflicting, so it is never stated as fact here.' },
+      { label: 'What to check', text: 'Ward’s Lake gate signboard hours, pending the walk. Post-8 PM shared-cab cutoffs. The Shillong Peak closed day is conflicting, so it is never stated as fact here.' },
       { label: 'Transport', text: 'Shared cabs thin out after about 8 PM as a local pattern, not a timetable.' },
     ],
     categories: ['Getting around', 'Knowing what is open', 'Planning realistic routes', 'Cash and network'],
     relatedLive: { label: 'December Events Notes', href: '/shillong-december-events-notes' },
-    coming: 'Sunday Open Audit, coming Dec 8.',
+    coming: 'Sunday Open Audit, in preparation.',
     notChecked: [
-      'Ward’s Lake gate signboard hours, pending the Dec 5 walk.',
+      'Ward’s Lake gate signboard hours, pending the walk.',
       'Post-8 PM shared-cab cutoffs from Police Bazar toward Polo and Mawdiangdiang.',
       'Shillong Peak closed day: Wednesday per most sources, Sunday per one source, so it is never stated as fact here.',
       'Whether commercial private two-wheeler rental is actually banned. Reported banned, but Tour Meghalaya sells scooty rental at Rs 840 a day, so this is conflicting.',
@@ -123,8 +124,8 @@ const DESTINATIONS: Record<string, Destination> = {
       credit: 'PHOTO: RUPAK SARKAR, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
       caption: 'Nohkalikai Falls, thin in winter, not monsoon thunder.',
     },
-    status: 'Coming Dec 7',
-    statusKind: 'coming',
+    status: 'Guide live',
+    statusKind: 'live',
     lastChecked: 'Not yet field checked',
     intro: 'Waterfall and root-bridge country, on the southern edge of the Khasi plateau.',
     overview: [
@@ -160,7 +161,7 @@ const DESTINATIONS: Record<string, Destination> = {
     ],
     categories: ['Planning realistic routes', 'Preparing for trails', 'Getting around', 'Knowing what is open'],
     relatedLive: null,
-    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, coming Dec 7.',
+    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, in preparation.',
     notChecked: [
       'Waterfall flow on any given day.',
       'Road and trail conditions.',
@@ -181,8 +182,8 @@ const DESTINATIONS: Record<string, Destination> = {
       credit: 'PHOTO: VIKRAMJIT KAKATI, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
       caption: 'The Umngot at Dawki, clearest November to February.',
     },
-    status: 'Coming Dec 7',
-    statusKind: 'coming',
+    status: 'Guide live',
+    statusKind: 'live',
     lastChecked: 'Not yet field checked',
     intro: 'Clear winter water on the Umngot, near the Bangladesh border.',
     overview: [
@@ -240,7 +241,7 @@ const DESTINATIONS: Record<string, Destination> = {
     ],
     categories: ['Planning realistic routes', 'Getting around', 'Cash and network'],
     relatedLive: null,
-    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, coming Dec 7.',
+    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, in preparation.',
     notChecked: [
       'Actual boat price on the day. The Rs 500 to 800 figure is reported, not verified.',
       'Boat availability and commission practices at the ghat.',
@@ -261,8 +262,8 @@ const DESTINATIONS: Record<string, Destination> = {
       credit: 'PHOTO: CHIRANJEEB BAUL, WIKIMEDIA COMMONS (CC BY-SA 4.0)',
       caption: 'The Double Decker Living Root Bridge, two tiers of woven roots.',
     },
-    status: 'Coming Dec 7',
-    statusKind: 'coming',
+    status: 'Guide live',
+    statusKind: 'live',
     lastChecked: 'Not yet field checked',
     intro: 'The valley village below Sohra, home of the Double Decker Living Root Bridge.',
     overview: [
@@ -306,7 +307,7 @@ const DESTINATIONS: Record<string, Destination> = {
     ],
     categories: ['Preparing for trails', 'Planning realistic routes', 'Getting around', 'Cash and network'],
     relatedLive: null,
-    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, coming Dec 7, and Cash and Zero-Network Realities, coming Dec 9.',
+    coming: 'Winter Sohra, Dawki and Nongriat Timing Math, and Cash and Zero-Network Realities, both in preparation.',
     notChecked: [
       'Trail conditions on the day.',
       'Whether a local guide is required.',
@@ -402,6 +403,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
   return (
     <div className="bg-cloudPaper text-pineInk">
+      <ArticleProgress />
       {/* A. Large photographic hero */}
       <header className="relative bg-deepForest text-cloudPaper overflow-hidden">
         <div className="absolute inset-0">
@@ -411,16 +413,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             width={d.hero.width}
             height={d.hero.height}
             fetchPriority="high"
-            className="w-full h-full object-cover"
+            data-parallax="10" className="w-full h-[115%] object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/25 to-transparent" />
         </div>
-        <div className="relative max-w-wide mx-auto px-4 sm:px-6 pt-32 sm:pt-40 pb-10 sm:pb-14 min-h-[55svh] flex flex-col justify-end">
+        <div className="relative max-w-[1600px] mx-auto px-5 sm:px-8 pt-36 sm:pt-44 pb-12 sm:pb-16 min-h-[88svh] flex flex-col justify-end">
           <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/70">
-            <Link href="/#destinations" className="hover:text-cloudPaper underline underline-offset-4">Destinations</Link>
+            <Link href="/#discover" className="hover:text-cloudPaper underline underline-offset-4">Destinations</Link>
             {' '} / {d.region}
           </p>
-          <h1 className="font-display text-5xl sm:text-7xl font-semibold leading-none mt-4">
+          <h1 data-reveal="rise" className="font-display font-semibold leading-[0.95] mt-4 text-[clamp(4rem,12vw,11rem)]">
             {d.name}
           </h1>
           <p className="text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-2xl mt-4">
@@ -464,13 +466,13 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       </div>
 
       {/* C. Experience: large photographs */}
-      <section className="max-w-wide mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+      <section className="max-w-[1600px] mx-auto px-5 sm:px-8 pb-12 sm:pb-16">
         <p className="eyebrow text-umngotTeal mb-3">The place</p>
-        <h2 className="h-section text-pineInk">What it looks like.</h2>
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)]">What it <span className="italic font-medium">looks like.</span></h2>
         <div className={`grid grid-cols-1 ${d.experience.length > 1 ? 'md:grid-cols-2' : ''} gap-6 lg:gap-10 mt-8`}>
           {d.experience.map((p) => (
             <figure key={p.img}>
-              <div className="photo-zoom overflow-hidden">
+              <div data-reveal="mask" className="overflow-hidden">
                 <img
                   src={p.img}
                   alt={p.alt}
@@ -491,9 +493,9 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
       {/* C2. Film, where one exists for this destination */}
       {d.film && (
-        <section className="max-w-wide mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+        <section className="max-w-[1600px] mx-auto px-5 sm:px-8 pb-12 sm:pb-16">
           <p className="eyebrow text-umngotTeal mb-3">On the river</p>
-          <h2 className="h-section text-pineInk">Boating at Dawki.</h2>
+          <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)]">Boating <span className="italic font-medium">at Dawki.</span></h2>
           <ChapterVideo
             mp4={d.film.mp4}
             webm={d.film.webm}
@@ -505,9 +507,9 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       )}
 
       {/* D. Planning information */}
-      <section className="max-w-wide mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+      <section className="max-w-[1600px] mx-auto px-5 sm:px-8 pb-12 sm:pb-16">
         <p className="eyebrow text-umngotTeal mb-3">Planning</p>
-        <h2 className="h-section text-pineInk">Before you go.</h2>
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)]">Before <span className="italic font-medium">you go.</span></h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 mt-8">
           {d.planning.map((p) => (
             <div key={p.label} className="border-t border-stoneBorder pt-5">
@@ -526,7 +528,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       <section className="max-w-measure mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
         <div className="border-t border-stoneBorder pt-8">
           <p className="eyebrow text-umngotTeal mb-3">Field evidence</p>
-          <h2 className="h-section text-pineInk">What is actually checked.</h2>
+          <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)]">What is actually <span className="italic font-medium">checked.</span></h2>
           {d.relatedLive ? (
             <p className="text-base text-pineMuted leading-relaxed mt-4">
               <Link href={d.relatedLive.href} className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
@@ -556,13 +558,13 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       </section>
 
       {/* F. Related destination stories, photographic */}
-      <section className="max-w-wide mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+      <section className="max-w-[1600px] mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
         <p className="eyebrow text-umngotTeal mb-3">Keep exploring</p>
-        <h2 className="h-section text-pineInk">Other destinations.</h2>
+        <h2 data-reveal="rise" className="font-display font-semibold leading-[1.02] text-pineInk text-[clamp(2.4rem,5vw,4.5rem)]">Keep <span className="italic font-medium">exploring.</span></h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           {others.map((o) => (
             <Link key={o.slug} href={`/destinations/${o.slug}`} className="group block">
-              <div className="photo-zoom overflow-hidden relative">
+              <div data-reveal="mask" className="overflow-hidden relative">
                 <img
                   src={o.hero.img}
                   alt={o.hero.alt}
