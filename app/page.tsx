@@ -13,6 +13,7 @@ import SunsetWidget from '../components/SunsetWidget';
 import StoryChapters from '../components/StoryChapters';
 import NotesRoadmap from '../components/NotesRoadmap';
 import FaqSection from '../components/FaqSection';
+import ClosingJourney from '../components/ClosingJourney';
 
 // The Atlas is interactive and below the fold, so it loads lazily.
 const FieldAtlas = dynamic(() => import('../components/FieldAtlas'), {
@@ -238,6 +239,8 @@ export default function Home() {
       </section>
 
       <FaqSection />
+
+      <ClosingJourney />
     </div>
   );
 }

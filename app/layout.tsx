@@ -62,7 +62,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <body className="bg-storeWhite text-midnightNavy font-sans antialiased min-h-screen flex flex-col">
-        <div className="scroll-progress" aria-hidden="true" />
         {/* Google Analytics 4 Script */}
         {gaId && (
           <>
