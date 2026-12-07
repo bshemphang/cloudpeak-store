@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import HeroShowcase from '../components/HeroShowcase';
-import Destinations from '../components/Destinations';
+import Discover from '../components/Discover';
+import FindYourKind from '../components/FindYourKind';
 import Practical from '../components/Practical';
 import FieldLog from '../components/FieldLog';
 import LiveNote from '../components/LiveNote';
@@ -119,9 +120,11 @@ export default function Home() {
         </div>
       </section>
 
-      <StoryChapters />
+      <Discover />
 
-      <Destinations />
+      <FindYourKind />
+
+      <StoryChapters />
 
       <Practical />
 
