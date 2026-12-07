@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, prefersReducedMotion, drawThread } from '../lib/motion';
 
 declare global {
   interface Window {
@@ -72,9 +72,9 @@ export default function MotionProvider({ children }: { children: React.ReactNode
       gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]').forEach((el) => {
         gsap.from(el, {
           clipPath: 'inset(0% 0% 100% 0%)',
-          duration: 1.25,
+          duration: 1.45,
           ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         });
         const img = el.querySelector('img');
         if (img) {
@@ -82,16 +82,12 @@ export default function MotionProvider({ children }: { children: React.ReactNode
             scale: 1.08,
             duration: 1.4,
             ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           });
         }
       });
       gsap.utils.toArray<SVGPathElement>('[data-thread]').forEach((el) => {
-        gsap.fromTo(el, { strokeDashoffset: 1 }, {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: el.closest('section') || el, start: 'top 85%', end: 'top 25%', scrub: 0.4 },
-        });
+        drawThread(el, el.closest('section') || el, 'top 85%', 'top 25%');
       });
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
         const amount = Number(el.dataset.parallax || 8);

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ParallaxImage from './ParallaxImage';
 import { ChapterVideo, Credit } from './ChapterBits';
-import { gsap, prefersReducedMotion } from '../lib/motion';
+import { gsap, prefersReducedMotion, drawThread } from '../lib/motion';
 
 const ROUTE_STOPS = ['Shillong', 'Sohra', 'Nongriat', 'Dawki'];
 
@@ -30,20 +30,10 @@ export default function StoryChapters() {
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-river-thread]',
-        { strokeDashoffset: 1 },
-        {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 65%',
-            end: 'bottom 65%',
-            scrub: 0.4,
-          },
-        },
-      );
+      const path = sectionRef.current?.querySelector<SVGPathElement>('[data-river-thread]');
+      if (path && sectionRef.current) {
+        drawThread(path, sectionRef.current, 'top 65%', 'bottom 65%');
+      }
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -69,8 +59,6 @@ export default function StoryChapters() {
           strokeWidth="1.5"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
-          pathLength={1}
-          strokeDasharray={1}
         />
       </svg>
 

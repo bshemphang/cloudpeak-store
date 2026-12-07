@@ -16,12 +16,14 @@ export default function HeroShowcase() {
       tl.from('[data-hero-photo]', { scale: 1.14, duration: 2.4 }, 0)
         .from('[data-hero-line]', { yPercent: 115, duration: 1.15, stagger: 0.12 }, 0.25)
         .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.09 }, 0.7)
-        .fromTo(
-          '[data-hero-thread]',
-          { strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' },
-          1.0,
-        );
+        .add(() => {
+          const path = rootRef.current?.querySelector<SVGPathElement>('[data-hero-thread]');
+          if (path) {
+            const len = path.getTotalLength();
+            path.style.strokeDasharray = String(len);
+            gsap.fromTo(path, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' });
+          }
+        }, 1.0);
 
       gsap.to('[data-hero-photo]', {
         yPercent: 12,
@@ -123,8 +125,6 @@ export default function HeroShowcase() {
               strokeOpacity="0.85"
               strokeWidth="1.25"
               strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray={1}
             />
             <circle cx="0" cy="0" r="3" fill="#7FD1BE" fillOpacity="0.9" />
           </svg>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { gsap, prefersReducedMotion } from '../lib/motion';
+import { gsap, prefersReducedMotion, drawThread } from '../lib/motion';
 
 // Closing journey: the night photograph gives way to warm paper, the river
 // thread flows down through both, and the actual Cloudpeak line logo is
@@ -13,31 +13,10 @@ export default function ClosingJourney() {
   useEffect(() => {
     if (prefersReducedMotion() || !rootRef.current) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-closing-thread]',
-        { strokeDashoffset: 1 },
-        {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top 70%',
-            end: 'bottom 85%',
-            scrub: 0.6,
-          },
-        },
-      );
-      gsap.from('[data-closing-logo]', {
-        clipPath: 'inset(0 100% 0 0)',
-        opacity: 0.2,
-        duration: 1.6,
-        ease: 'power2.inOut',
-        scrollTrigger: {
-          trigger: '[data-closing-logo]',
-          start: 'top 82%',
-          once: true,
-        },
-      });
+      const path = rootRef.current?.querySelector<SVGPathElement>('[data-closing-thread]');
+      if (path && rootRef.current) {
+        drawThread(path, rootRef.current, 'top 70%', 'bottom 85%');
+      }
       gsap.to('[data-closing-photo]', {
         yPercent: 10,
         ease: 'none',
@@ -86,39 +65,24 @@ export default function ClosingJourney() {
       <div className="relative bg-cloudPaper text-pineInk">
         <svg
           aria-hidden="true"
-          className="absolute left-1/2 -translate-x-1/2 -top-[46svh] h-[calc(46svh+340px)] w-[min(720px,90vw)] pointer-events-none"
-          viewBox="0 0 720 700"
+          className="absolute left-1/2 -translate-x-1/2 -top-[46svh] h-[calc(46svh+210px)] w-[min(720px,90vw)] pointer-events-none"
+          viewBox="0 0 720 560"
           preserveAspectRatio="none"
           fill="none"
         >
           <path
             data-closing-thread
-            d="M 360 0 C 300 90, 470 150, 430 250 C 395 340, 270 380, 310 470 C 340 540, 360 600, 360 690"
+            d="M 360 0 C 300 80, 470 130, 430 220 C 395 300, 270 340, 310 420 C 340 480, 360 520, 360 550"
             stroke="#0F6B5C"
             strokeOpacity="0.55"
             strokeWidth="1.25"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            pathLength={1}
-            strokeDasharray={1}
           />
-          <circle cx="360" cy="690" r="3.5" fill="#0F6B5C" fillOpacity="0.8" />
+          <circle cx="360" cy="550" r="3.5" fill="#0F6B5C" fillOpacity="0.8" />
         </svg>
 
-        <div className="relative max-w-[1600px] mx-auto px-5 sm:px-8 pt-[340px] pb-24 sm:pb-32 flex flex-col items-center text-center">
-          <img
-            data-closing-logo
-            src="/images/logo-mark-navy.png"
-            alt="Cloudpeak logo, line drawn mountain peaks with a small cloud"
-            className="w-[min(420px,72vw)] h-auto"
-            loading="lazy"
-          />
-          <p className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold tracking-[0.14em] uppercase mt-6">
-            Cloudpeak
-          </p>
-          <p className="font-mono text-[11px] tracking-[0.3em] uppercase text-pineMuted mt-3">
-            Meghalaya, without the guesswork
-          </p>
+        <div className="relative max-w-[1600px] mx-auto px-5 sm:px-8 pt-[230px] pb-20 sm:pb-24 flex flex-col items-center text-center">
           <p data-reveal="rise" className="text-base sm:text-lg text-pineMuted leading-relaxed mt-8 max-w-measure">
             Independent Meghalaya travel notes from Shillong, published by x3npai. Street-checked
             closures, shared-cab norms, cash rules, and honest uncertainty, so the road ahead
