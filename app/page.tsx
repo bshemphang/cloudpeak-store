@@ -176,7 +176,9 @@ export default function Home() {
       <NotesRoadmap />
 
       {/* Method and proof, dark forest editorial trust section */}
-      <section id="method" className="py-20 sm:py-32 bg-deepForest text-cloudPaper">
+      <section id="method" className="relative py-20 sm:py-32 bg-deepForest text-cloudPaper overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#F2EFE9] to-transparent pointer-events-none" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#F2EFE9] to-transparent pointer-events-none" />
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
           <p className="eyebrow text-cloudPaper/60 mb-3">About and editorial trust</p>
           <img src="/images/logo-mark-white.png" alt="" aria-hidden="true" className="w-24 h-auto mb-8" loading="lazy" />

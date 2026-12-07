@@ -366,3 +366,9 @@ html.lenis body {
 .menu-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* River thread sits behind chapter content, never over text or photos. */
+#chapters > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
