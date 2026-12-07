@@ -55,6 +55,56 @@ export default function MotionProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     ScrollTrigger.refresh();
+
+    // Shared reveal language. Elements stay visible without JS or under
+    // reduced motion; initial states are set here, never in CSS.
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        });
+      });
+      gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]').forEach((el) => {
+        gsap.from(el, {
+          clipPath: 'inset(12% 6% 12% 6%)',
+          duration: 1.2,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        });
+        const img = el.querySelector('img');
+        if (img) {
+          gsap.from(img, {
+            scale: 1.12,
+            duration: 1.4,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          });
+        }
+      });
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        const amount = Number(el.dataset.parallax || 8);
+        gsap.fromTo(
+          el,
+          { yPercent: -amount / 2 },
+          {
+            yPercent: amount / 2,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          },
+        );
+      });
+    });
+    return () => ctx.revert();
   }, [pathname]);
 
   return <>{children}</>;

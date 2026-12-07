@@ -1,89 +1,149 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { gsap, prefersReducedMotion, EASE } from '../lib/motion';
 
+// Opening landscape. The river thread starts at the primary button and
+// leaves the frame downward; the journey section picks it up.
 export default function HeroShowcase() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !rootRef.current) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
+      tl.from('[data-hero-photo]', { scale: 1.14, duration: 2.4 }, 0)
+        .from('[data-hero-line]', { yPercent: 115, duration: 1.15, stagger: 0.12 }, 0.25)
+        .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.09 }, 0.7)
+        .fromTo(
+          '[data-hero-thread]',
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' },
+          1.0,
+        );
+
+      gsap.to('[data-hero-photo]', {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+      gsap.to('[data-hero-content]', {
+        yPercent: -8,
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[clamp(640px,90svh,980px)]">
-      {/* Photographic hero: Laitlum Canyon, Medhi jyoti, CC BY 4.0.
-          The photo is dry-season Laitlum with a large sky band, so the frame
-          is anchored low to keep the ridge, the viewpoint path, and the
-          valley in view. The slow Ken Burns drift runs on desktop only. */}
-      <div className="absolute inset-0">
+    <section
+      ref={rootRef}
+      className="relative bg-deepForest text-cloudPaper overflow-hidden flex flex-col justify-end min-h-[100svh]"
+    >
+      <div className="absolute inset-0 overflow-hidden">
         <picture>
           <source media="(min-width: 768px)" srcSet="/media/hero/laitlum-canyon-hero.webp" />
           <img
+            data-hero-photo
             src="/media/hero/laitlum-canyon-hero-mobile.webp"
             alt="Dry grass hilltop at Laitlum Canyon with a fenced viewpoint path descending toward a hazy valley"
-            className="hero-kenburns w-full h-full object-cover"
+            className="w-full h-[112%] object-cover will-change-transform"
             style={{ objectPosition: 'center 62%' }}
             fetchPriority="high"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/25 to-deepForest/10" />
       </div>
 
-      {/* Content, anchored to the lower third, with negative space above */}
-      <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pt-40 pb-10 sm:pb-14">
-        <p className="animate-fade-up eyebrow text-cloudPaper/70">
-          Independent Meghalaya Travel Notes
+      <div data-hero-content className="relative max-w-[1600px] mx-auto w-full px-5 sm:px-8 pt-44 pb-8">
+        <p data-hero-fade className="eyebrow text-cloudPaper/75">
+          Independent Meghalaya travel notes · Shillong
         </p>
 
-        <h1
-          className="animate-fade-up h-display max-w-4xl mt-8 uppercase"
-          style={{ animationDelay: '0.1s' }}
-        >
-          Meghalaya,
-          <br />
-          without the guesswork.
+        <h1 className="font-display font-semibold uppercase leading-[0.98] tracking-[-0.01em] mt-7 text-[clamp(3rem,9.5vw,9rem)]">
+          <span className="block overflow-hidden pb-1">
+            <span data-hero-line className="block">Meghalaya,</span>
+          </span>
+          <span className="block overflow-hidden pb-1">
+            <span data-hero-line className="block">without the</span>
+          </span>
+          <span className="block overflow-hidden pb-2">
+            <span data-hero-line className="block italic font-medium">guesswork.</span>
+          </span>
         </h1>
 
-        <p
-          className="animate-fade-up text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-2xl mt-6"
-          style={{ animationDelay: '0.2s' }}
-        >
-          Local notes from Shillong. Practical guides for the roads, trails and realities
-          beyond the postcard.
-        </p>
+        <div className="mt-8 flex flex-col lg:flex-row lg:items-end gap-8 lg:gap-16">
+          <p data-hero-fade className="text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-xl">
+            Local notes from Shillong. Practical guides for the roads, trails and realities
+            beyond the postcard.
+          </p>
+          <p data-hero-fade className="font-mono text-[12px] tracking-wide text-cloudPaper/70">
+            Published from Shillong by x3npai.
+            <span className="block mt-1">Local perspective. Clear evidence. Honest uncertainty.</span>
+          </p>
+        </div>
 
-        <p
-          className="animate-fade-up font-mono text-[12px] tracking-wide text-cloudPaper/70 mt-5"
-          style={{ animationDelay: '0.25s' }}
-        >
-          Published from Shillong by x3npai.
-        </p>
-
-        <div
-          className="animate-fade-up flex flex-col sm:flex-row gap-3 mt-8"
-          style={{ animationDelay: '0.3s' }}
-        >
+        <div data-hero-fade className="relative flex flex-col sm:flex-row gap-3 mt-10">
           <Link
-            href="#chapters"
-            className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-7 py-4 rounded-full hover:bg-umngotTealDark transition-colors"
+            href="#discover"
+            className="inline-flex items-center justify-center bg-umngotTeal text-white text-base font-semibold px-8 py-4 rounded-full hover:bg-umngotTealDark transition-colors"
           >
-            Explore Meghalaya.
+            Explore Meghalaya
           </Link>
           <a
             href="#field-log"
-            className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-7 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
+            className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-8 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
           >
-            Latest field notes.
+            Latest field notes
           </a>
+          {/* First stroke of the river thread, leaving the button row */}
+          <svg
+            aria-hidden="true"
+            className="hidden lg:block absolute left-[228px] top-1/2 w-[340px] h-[120px] overflow-visible pointer-events-none"
+            viewBox="0 0 340 120"
+            fill="none"
+          >
+            <path
+              data-hero-thread
+              d="M0 0 C 90 6, 150 34, 205 66 C 245 90, 290 104, 338 118"
+              stroke="#E8EEEA"
+              strokeOpacity="0.65"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+            />
+            <circle cx="0" cy="0" r="3" fill="#E8EEEA" fillOpacity="0.9" />
+          </svg>
         </div>
-
-        <p
-          className="animate-fade-up font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/60 mt-10"
-          style={{ animationDelay: '0.4s' }}
-        >
-          Local perspective. Clear evidence. Honest uncertainty.
-        </p>
       </div>
 
-      <div className="relative max-w-wide mx-auto w-full px-4 sm:px-6 pb-5 flex items-end justify-between gap-4">
-        <p className="text-[11px] text-cloudPaper/50">
-          Photo: Medhi jyoti via Wikimedia Commons (CC BY 4.0). Full credits on the image credits page.
+      <div className="relative max-w-[1600px] mx-auto w-full px-5 sm:px-8 pb-6 flex items-end justify-between gap-4">
+        <p className="text-[11px] text-cloudPaper/55 max-w-md">
+          Laitlum Canyon, dry season. Photo: Medhi jyoti via Wikimedia Commons (CC BY 4.0).
+          Full credits on the image credits page.
         </p>
-        <a href="#field-status" className="hidden sm:flex flex-col items-center gap-2 text-cloudPaper/70 hover:text-cloudPaper transition-colors" aria-label="Scroll to explore">
+        <p className="hidden md:block font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/55">
+          25.5788° N · 91.8933° E
+        </p>
+        <a
+          href="#field-status"
+          className="hidden sm:flex flex-col items-center gap-2 text-cloudPaper/70 hover:text-cloudPaper transition-colors"
+          aria-label="Scroll to explore"
+        >
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase">Scroll</span>
           <span className="block w-px h-10 bg-cloudPaper/50 scroll-cue-line" aria-hidden="true" />
         </a>
