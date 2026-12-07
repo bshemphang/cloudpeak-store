@@ -70,20 +70,26 @@ export default function MotionProvider({ children }: { children: React.ReactNode
         });
       });
       gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]').forEach((el) => {
-        gsap.from(el, {
-          clipPath: 'inset(0% 0% 100% 0%)',
-          duration: 1.45,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        });
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.4 },
+          },
+        );
         const img = el.querySelector('img');
         if (img) {
-          gsap.from(img, {
-            scale: 1.08,
-            duration: 1.4,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          });
+          gsap.fromTo(
+            img,
+            { scale: 1.1 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 0.4 },
+            },
+          );
         }
       });
       gsap.utils.toArray<SVGPathElement>('[data-thread]').forEach((el) => {

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ParallaxImage from './ParallaxImage';
 import { ChapterVideo, Credit } from './ChapterBits';
-import { gsap, prefersReducedMotion, drawThread } from '../lib/motion';
+import { gsap, prefersReducedMotion } from '../lib/motion';
 
 const ROUTE_STOPS = ['Shillong', 'Sohra', 'Nongriat', 'Dawki'];
 
@@ -30,10 +30,35 @@ export default function StoryChapters() {
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) return;
     const ctx = gsap.context(() => {
-      const path = sectionRef.current?.querySelector<SVGPathElement>('[data-river-thread]');
-      if (path && sectionRef.current) {
-        drawThread(path, sectionRef.current, 'top 65%', 'bottom 65%');
-      }
+      gsap.fromTo(
+        '[data-thread-fill]',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 65%',
+            end: 'bottom 65%',
+            scrub: 0.4,
+          },
+        },
+      );
+      gsap.fromTo(
+        '[data-thread-dot]',
+        { y: 0 },
+        {
+          y: () => (sectionRef.current ? sectionRef.current.offsetHeight : 0),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 65%',
+            end: 'bottom 65%',
+            scrub: 0.4,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -42,25 +67,12 @@ export default function StoryChapters() {
   return (
     <section id="chapters" ref={sectionRef} className="relative scroll-mt-20 overflow-hidden">
 
-      {/* River thread overlay. Decorative: the route order is stated in text
-          in chapter 04, this line is never presented as an exact road. */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full z-[1] pointer-events-none"
-        viewBox="0 0 100 1000"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <path
-          data-river-thread
-          d="M 6 0 C 6 90, 94 130, 94 220 C 94 310, 6 350, 6 440 C 6 530, 94 570, 94 660 C 94 750, 6 790, 6 880 C 6 945, 50 972, 50 1000"
-          stroke="#0F6B5C"
-          strokeOpacity="0.5"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+      {/* River thread: a margin line that fills with scroll, tip dot
+          tracking the reader. Behind content, never over text or photos. */}
+      <div aria-hidden="true" className="absolute left-3 sm:left-5 top-0 bottom-0 w-[2px] bg-umngotTeal/15 z-[1] pointer-events-none">
+        <div data-thread-fill className="absolute inset-0 bg-umngotTeal/70 origin-top" />
+        <div data-thread-dot className="absolute -left-[3px] -top-[4px] w-2 h-2 rounded-full bg-umngotTeal" />
+      </div>
 
       {/* Section header */}
       <div className="max-w-wide mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10">

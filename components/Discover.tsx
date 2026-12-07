@@ -116,7 +116,7 @@ function PlaceFigure({
 export default function Discover() {
   return (
     <section id="discover" className="relative bg-cloudPaper py-20 sm:py-32 overflow-hidden scroll-mt-20">
-      <svg aria-hidden="true" className="hidden xl:block absolute top-0 left-[716px] w-[300px] h-[150px] pointer-events-none" viewBox="0 0 300 150" fill="none">
+      <svg aria-hidden="true" className="hidden xl:block absolute top-0 left-[calc(max(0px,(100vw-1600px)/2)+258px)] w-[300px] h-[150px] pointer-events-none" viewBox="0 0 300 150" fill="none">
         <path data-thread d="M298 0 C 240 46, 150 78, 84 108 C 48 124, 22 138, 2 148" stroke="#0F6B5C" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
