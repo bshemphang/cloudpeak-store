@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ArticleProgress from '../../components/ArticleProgress';
 import { Metadata } from 'next';
 import ArticleToc from '../../components/ArticleToc';
 
@@ -45,6 +46,7 @@ const venues = [
 export default function DecemberEventsNotesPage() {
   return (
     <article className="bg-cloudPaper text-pineInk py-10 sm:py-14">
+      <ArticleProgress />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-6">
           <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-pineMuted">
@@ -105,7 +107,7 @@ export default function DecemberEventsNotesPage() {
           {/* Compact verification summary */}
           <div className="mb-8 border-y border-stoneBorder py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-pineMuted leading-relaxed">
             <span><strong className="text-pineInk">Checked Dec 4, 2026.</strong> Official listings confirmed.</span>
-            <span>Gate signboard and night cab cutoffs pending the Dec 5 walk.</span>
+            <span>Gate signboard and night cab cutoffs pending the walk.</span>
             <span>0 open corrections, 1 check pending.</span>
             <Link href="/editorial-policy" className="font-semibold text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark">
               How checking works
