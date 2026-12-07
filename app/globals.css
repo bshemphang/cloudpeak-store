@@ -368,7 +368,7 @@ html.lenis body {
 }
 
 /* River thread sits behind chapter content, never over text or photos. */
-#chapters > *:not(svg) {
+#chapters > *:not(svg):not([data-thread-rail]) {
   position: relative;
   z-index: 10;
 }
