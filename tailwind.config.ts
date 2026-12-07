@@ -11,6 +11,7 @@ const config: Config = {
         // Cinematic Field Journal palette. Teal is the only brand accent.
         // Amber is a functional signal only: warnings, dates, last-checked stamps.
         cloudPaper: '#FBFBF9',
+        riverMist: '#E8EEEA',
         mistSurface: '#F2EFE9',
         stoneBorder: '#DDD7CC',
         pineInk: '#15221E',
