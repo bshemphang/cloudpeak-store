@@ -5,6 +5,7 @@ import HeroShowcase from '../components/HeroShowcase';
 import Discover from '../components/Discover';
 import FindYourKind from '../components/FindYourKind';
 import Practical from '../components/Practical';
+import LocalStories from '../components/LocalStories';
 import FieldLog from '../components/FieldLog';
 import LiveNote from '../components/LiveNote';
 import RouteLine from '../components/RouteLine';
@@ -125,6 +126,8 @@ export default function Home() {
       <FindYourKind />
 
       <StoryChapters />
+
+      <LocalStories />
 
       <Practical />
 
