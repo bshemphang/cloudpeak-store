@@ -265,7 +265,7 @@ export default function FindYourKind() {
   const feeling = feelings.find((f) => f.id === feelingId) ?? feelings[0];
 
   return (
-    <section id="find-your-kind" className="relative bg-deepForest text-cloudPaper py-20 sm:py-32 overflow-hidden scroll-mt-20">
+    <section id="find-your-kind" className="relative bg-deepForest text-cloudPaper py-20 sm:py-32 pb-32 sm:pb-40 overflow-hidden scroll-mt-20">
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <p data-reveal="rise" className="eyebrow text-cloudPaper/60">
           Find your kind of Meghalaya
@@ -432,6 +432,17 @@ export default function FindYourKind() {
           </p>
         </div>
       </div>
+
+      {/* Curved edge into the next chapter, same story, next colour */}
+      <svg
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 w-full h-[70px] pointer-events-none"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path d="M0 70 L0 38 C 240 4, 480 62, 720 34 C 960 6, 1200 58, 1440 30 L1440 70 Z" fill="#FBFBF9" />
+      </svg>
     </section>
   );
 }

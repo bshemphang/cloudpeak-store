@@ -64,7 +64,7 @@ function Arrow() {
 // each one a real guide link, nothing decorative without a job.
 export default function Practical() {
   return (
-    <section id="practical" className="py-20 sm:py-32 bg-deepForest text-cloudPaper scroll-mt-20 overflow-hidden">
+    <section id="practical" className="relative py-20 sm:py-32 pb-32 sm:pb-40 bg-deepForest text-cloudPaper scroll-mt-20 overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">
@@ -165,6 +165,17 @@ export default function Practical() {
           </figure>
         </div>
       </div>
+
+      {/* Curved edge into the next chapter, same story, next colour */}
+      <svg
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 w-full h-[70px] pointer-events-none"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path d="M0 70 L0 38 C 240 4, 480 62, 720 34 C 960 6, 1200 58, 1440 30 L1440 70 Z" fill="#FBFBF9" />
+      </svg>
     </section>
   );
 }

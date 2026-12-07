@@ -283,16 +283,34 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => open && closeMenu()}
-            className="shrink-0 text-center leading-none"
+            className="shrink-0 flex items-center gap-3 leading-none"
             aria-label="Cloudpeak home"
           >
-            <span className="font-display text-[26px] sm:text-[30px] font-semibold tracking-[0.08em] uppercase">
+            <span className="relative block h-8 w-[52px] shrink-0" aria-hidden="true">
+              <img
+                src="/images/logo-mark-white.png"
+                alt=""
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                  open ? 'opacity-100 lg:opacity-0' : lightText ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <img
+                src="/images/logo-mark-navy.png"
+                alt=""
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                  open ? 'opacity-0 lg:opacity-100' : lightText ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            </span>
+            <span className="text-left">
+            <span className="font-display text-[24px] sm:text-[28px] font-semibold tracking-[0.08em] uppercase">
               Cloudpeak
             </span>
             <span
               className={`block font-mono text-[9px] tracking-[0.34em] uppercase mt-1 ${toneMuted}`}
             >
               Meghalaya field notes
+            </span>
             </span>
           </Link>
 

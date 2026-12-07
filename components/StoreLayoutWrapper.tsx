@@ -51,49 +51,70 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
         {children}
       </main>
 
-      <footer className="bg-mistSurface border-t border-stoneBorder text-pineInk mt-16">
-        <div className="max-w-wide mx-auto px-4 sm:px-6 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-pineInk">
+      <footer className="relative bg-mistSurface text-pineInk overflow-hidden">
+        {/* Thread hairline entering the footer, same line as the journey */}
+        <svg
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(720px,90vw)] h-16 pointer-events-none"
+          viewBox="0 0 720 64"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <path
+            d="M 360 0 C 340 24, 300 36, 220 44 C 150 51, 80 54, 0 56 M 360 0 C 380 24, 420 36, 500 44 C 570 51, 640 54, 720 56"
+            stroke="#0F6B5C"
+            strokeOpacity="0.4"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div className="relative max-w-[1600px] mx-auto px-5 sm:px-8 pt-24 pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5">
+              <img
+                src="/images/logo-mark-navy.png"
+                alt="Cloudpeak logo"
+                className="w-40 h-auto"
+                loading="lazy"
+              />
+              <p className="font-display text-3xl font-semibold tracking-[0.12em] uppercase mt-5">
                 Cloudpeak
-              </h2>
-              <p className="font-display text-lg text-pineInk mt-3">
-                Explore better. Prepare smarter.
               </p>
-              <p className="text-base text-pineMuted leading-relaxed mt-2">
-                Independent Meghalaya travel notes from Shillong.
+              <p className="font-display italic text-xl text-pineMuted mt-2">
+                Meghalaya, without the guesswork.
               </p>
-              <p className="text-sm font-semibold text-pineInk mt-4">
+              <p className="text-base text-pineMuted leading-relaxed mt-4 max-w-md">
+                Independent Meghalaya travel notes from Shillong, published by x3npai.
+                Free notes. No affiliate links or paid products live right now.
+              </p>
+              <p className="text-base font-semibold mt-5">
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="text-umngotTeal underline underline-offset-2 hover:text-umngotTealDark"
+                  className="text-umngotTealDark underline underline-offset-4 hover:text-umngotTeal"
                 >
                   {SITE.email}
                 </a>
               </p>
             </div>
 
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
-                Explore
-              </h3>
-              <ul className="space-y-2.5 text-base">
+            <nav className="lg:col-span-2" aria-label="Explore">
+              <h3 className="eyebrow text-pineMuted mb-5">Explore</h3>
+              <ul className="space-y-3 text-base">
                 {exploreLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
+                    <Link href={link.href} className="font-display text-xl text-pineInk hover:text-umngotTeal transition-colors">
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
-                Practical guides
-              </h3>
-              <ul className="space-y-2.5 text-base">
+            <nav className="lg:col-span-3" aria-label="Practical guides">
+              <h3 className="eyebrow text-pineMuted mb-5">Guides</h3>
+              <ul className="space-y-3 text-base">
                 {guideLinks.map((link) => (
                   <li key={link.href + link.label}>
                     <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
@@ -102,13 +123,11 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-pineInk mb-4">
-                Site notes and legal
-              </h3>
-              <ul className="space-y-2.5 text-base">
+            <nav className="lg:col-span-2" aria-label="Site notes and legal">
+              <h3 className="eyebrow text-pineMuted mb-5">Site notes</h3>
+              <ul className="space-y-3 text-base">
                 {legalLinks.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="text-pineMuted hover:text-umngotTeal transition-colors">
@@ -117,23 +136,21 @@ export default function StoreLayoutWrapper({ children }: { children: React.React
                   </li>
                 ))}
                 <li>
-                  <a href="mailto:cloudpeakindia@gmail.com?subject=Correction%20on%20Cloudpeak" className="text-pineMuted hover:text-umngotTeal transition-colors">
+                  <a href={`mailto:${SITE.email}?subject=Correction%20on%20Cloudpeak`} className="text-pineMuted hover:text-umngotTeal transition-colors">
                     Report an error
                   </a>
                 </li>
               </ul>
-              <p className="text-xs text-pineMuted leading-relaxed mt-4">
-                Free notes. No affiliate links or paid products live right now.
-              </p>
-            </div>
+            </nav>
           </div>
 
-          <div className="border-t border-stoneBorder mt-12 pt-6 flex flex-col gap-2 text-xs text-pineMuted">
+          <div className="border-t border-stoneBorder mt-16 pt-7 flex flex-col md:flex-row md:items-baseline justify-between gap-3 text-xs text-pineMuted leading-relaxed">
             <p>
-              © 2026 Cloudpeak. Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E. Contact: {SITE.email}
+              © 2026 Cloudpeak. Author: x3npai, Shillong, Meghalaya · 25.5788° N, 91.8933° E
             </p>
             <p>
-              Reference images: Wikimedia Commons (CC BY-SA 4.0, CC BY 4.0, and public domain), stored locally and compressed. Full credits on the image credits page.
+              Reference images: Wikimedia Commons (CC BY-SA 4.0, CC BY 4.0, and public domain).
+              Full credits on the image credits page.
             </p>
           </div>
         </div>

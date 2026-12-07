@@ -1,19 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ParallaxImage from './ParallaxImage';
-import { ChapterVideo, ChapterRail, Credit } from './ChapterBits';
+import { ChapterVideo, Credit } from './ChapterBits';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-
-const CHAPTERS = [
-  { id: 'chapter-land', num: '01', label: 'The land' },
-  { id: 'chapter-water', num: '02', label: 'The water' },
-  { id: 'chapter-forest', num: '03', label: 'The forest' },
-  { id: 'chapter-trail', num: '04', label: 'The trail' },
-  { id: 'chapter-city', num: '05', label: 'The city' },
-  { id: 'chapter-waterfalls', num: '06', label: 'The waterfalls' },
-];
 
 const ROUTE_STOPS = ['Shillong', 'Sohra', 'Nongriat', 'Dawki'];
 
@@ -32,7 +23,6 @@ function GuideLink({ href, children }: { href: string; children: React.ReactNode
 }
 
 export default function StoryChapters() {
-  const [active, setActive] = useState('chapter-land');
   const sectionRef = useRef<HTMLElement>(null);
 
   // The living river thread: one authored path weaving through the chapters,
@@ -58,25 +48,9 @@ export default function StoryChapters() {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    );
-    for (const c of CHAPTERS) {
-      const el = document.getElementById(c.id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section id="chapters" ref={sectionRef} className="relative scroll-mt-20 overflow-hidden">
-      <ChapterRail chapters={CHAPTERS} active={active} />
 
       {/* River thread overlay. Decorative: the route order is stated in text
           in chapter 04, this line is never presented as an exact road. */}
