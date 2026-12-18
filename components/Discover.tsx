@@ -84,7 +84,7 @@ function PlaceFigure({
           {place.status}
         </span>
       </div>
-      <div className="relative -mt-8 sm:-mt-12 pl-4 sm:pl-8">
+      <div className="relative mt-5">
         <h3
           data-reveal="rise"
           className={`font-display font-semibold leading-none text-pineInk ${titleClassName}`}
@@ -112,7 +112,7 @@ function PlaceFigure({
 }
 
 // Discover Meghalaya: an editorial composition, not a grid. Photographs at
-// different scales, names overlapping the frame edge, honest status tags.
+// different scales, names clear below the frame, honest status tags.
 export default function Discover() {
   return (
     <section id="discover" className="relative bg-cloudPaper py-20 sm:py-32 overflow-hidden scroll-mt-20">

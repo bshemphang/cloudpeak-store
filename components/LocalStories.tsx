@@ -71,10 +71,11 @@ export default function LocalStories() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mt-14 sm:mt-20">
           {/* Circular photograph, the Chania portrait idea without fake portraits */}
-          <div className="lg:col-span-6 relative flex flex-col items-center lg:items-start">
+          <div className="lg:col-span-6 relative flex justify-center lg:justify-start">
+            <div className="relative w-[78vw] max-w-[560px] mb-8">
             <div
               key={story.img}
-              className="relative w-[78vw] max-w-[560px] aspect-square rounded-full overflow-hidden bg-mistSurface"
+              className="relative w-full aspect-square rounded-full overflow-hidden bg-mistSurface"
             >
               <img
                 src={story.img}
@@ -85,10 +86,11 @@ export default function LocalStories() {
             </div>
             <p
               key={story.place}
-              className="mt-5 font-display font-semibold text-pineInk leading-none text-[clamp(3rem,7vw,6.5rem)]"
+              className="absolute -bottom-5 left-1/2 -translate-x-1/2 lg:left-8 lg:translate-x-0 bg-riverMist px-5 pb-1 font-display font-semibold text-pineInk leading-none text-[clamp(3rem,7vw,6.5rem)] whitespace-nowrap"
             >
               {story.place}
             </p>
+            </div>
           </div>
 
           <div key={story.place + '-text'} className="lg:col-span-6 lg:pl-10">
