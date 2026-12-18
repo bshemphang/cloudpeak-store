@@ -1,4 +1,4 @@
-import type { Config } from 'tailwindcss'
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
@@ -8,53 +8,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnightNavy: '#0A1628',
-        midnightNavyLight: '#132040',
-        midnightNavyDark: '#060E1A',
-        summitGold: '#D4A843',
-        summitGoldLight: '#E8C76A',
-        summitGoldDark: '#B8922F',
-        storeWhite: '#FFFFFF',
-        storeBlack: '#0A1628',
-        cardGray: '#F4F1EB',
-        accentRed: '#D4A843',
-        borderGray: '#E2DDD4',
+        // Cinematic Field Journal palette. Teal is the only brand accent.
+        // Amber is a functional signal only: warnings, dates, last-checked stamps.
+        cloudPaper: '#FBFBF9',
+        riverMist: '#E8EEEA',
+        mistSurface: '#F2EFE9',
+        stoneBorder: '#DDD7CC',
+        pineInk: '#15221E',
+        pineMuted: '#42524C',
+        deepForest: '#0B211B',
+        umngotTeal: '#0F6B5C',
+        umngotTealDark: '#0A4E43',
+        umngotTint: '#E6F2EF',
+        sohraAmber: '#8F530B',
+        sohraTint: '#FDF5E6',
+
+        // Safe light aliases so untouched routes (/privacy-policy, /terms-and-conditions, /shop) stay readable
+        storeWhite: '#FBFBF9',
+        cardGray: '#F2EFE9',
+        borderGray: '#DDD7CC',
+        midnightNavy: '#15221E',
+        midnightNavyLight: '#243731',
+        midnightNavyDark: '#0E1714',
+        summitGold: '#0F6B5C',
+        summitGoldLight: '#178775',
+        summitGoldDark: '#0A4E43',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-bebas)', 'Impact', 'sans-serif'],
+        display: ['var(--font-newsreader)', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['var(--font-plex-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      animation: {
-        marquee: 'marquee 30s linear infinite',
-        'slide-in': 'slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'slide-out': 'slideOut 0.3s ease-in forwards',
-        'cursor-ring': 'cursorRing 1.5s ease-out infinite',
-        'fade-up': 'fadeUp 0.7s ease forwards',
+      transitionTimingFunction: {
+        expoOut: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        slideIn: {
-          '0%': { transform: 'translateX(100%)' },
-          '100%': { transform: 'translateX(0)' },
-        },
-        slideOut: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
-        cursorRing: {
-          '0%': { transform: 'translate(-50%, -50%) scale(1)', opacity: '0.6' },
-          '100%': { transform: 'translate(-50%, -50%) scale(2.2)', opacity: '0' },
-        },
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(32px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+      maxWidth: {
+        measure: '65ch',
+        wide: '1320px',
       },
     },
   },
   plugins: [],
-}
-export default config
+};
+
+export default config;

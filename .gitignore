@@ -36,11 +36,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare
+.open-next
+.wrangler
+.dev.vars
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
-# order data & secrets (customer PII — never commit)
+# order data & secrets (customer PII, never commit)
 /data/orders.json
 /data/products.json
 /razorpay/
