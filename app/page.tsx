@@ -110,14 +110,14 @@ export default function Home() {
               Field status · Verified Dec 4, 2026
             </p>
             <p className="text-base text-pineInk font-medium leading-relaxed">
-              Winter Tales starts Dec 17 at Ward&apos;s Lake. Dawki river is clearest Nov to Feb. Winter sunset is about 4:30 PM. Carry cash in Rs 50, Rs 100, and Rs 200 notes.
+              Winter Tales is on at Ward&apos;s Lake till Dec 19. Dawki river is clearest Nov to Feb. Winter sunset is about 4:30 PM. Carry cash in Rs 50, Rs 100, and Rs 200 notes.
             </p>
           </div>
           <Link
             href="/shillong-december-events-notes"
             className="shrink-0 text-sm font-bold text-umngotTealDark underline underline-offset-4 hover:text-umngotTeal"
           >
-            Check Dec 12 &amp; 17 rules
+            Check entry rules
           </Link>
         </div>
       </section>
