@@ -67,7 +67,7 @@ const DESTINATIONS: Record<string, Destination> = {
       'Winter Tales runs Dec 17 to 19, 2026 at Ward’s Lake, under 1 km from Police Bazar, with entry at Rs 300 a day, children under 10 free, and a government photo ID asked at the gate. Walk in, because parking around Police Bazar is tight and the roads jam easily after 3 PM.',
     ],
     expect:
-      'A small hill city where the practical questions are transport, closures, and night returns. Dec 12 brings two evening events, at Polo Grounds and at LARITI in Mawdiangdiang, about 7 to 9 km out. Both are listed in event coverage but not confirmed against official listings, so they are marked verifying, and the risk on Dec 12 is the return after 10 PM, not getting there. Winter sunset is about 4:30 PM, and the temperature drops fast after it, so carry a warm layer and cash in Rs 50, Rs 100, and Rs 200 notes.',
+      'A small hill city where the practical questions are transport, closures, and night returns. The reported Dec 12 evening events at Polo Grounds and LARITI have passed and were never verified here. Winter Tales is on at Ward's Lake till Dec 19. Winter sunset is about 4:30 PM, and the temperature drops fast after it, so carry a warm layer and cash in Rs 50, Rs 100, and Rs 200 notes.',
     experience: [
       {
         img: '/media/documentary/police-bazar-road.webp',
@@ -96,7 +96,7 @@ const DESTINATIONS: Record<string, Destination> = {
     ],
     planning: [
       { label: 'Getting there', text: 'Walk in from Police Bazar, under 1 km. Parking around Police Bazar is tight and the roads jam easily after 3 PM.' },
-      { label: 'Time to allow', text: 'Winter Tales runs Dec 17 to 19. Dec 12 brings two evening events. Winter sunset is about 4:30 PM.' },
+      { label: 'Time to allow', text: 'Winter Tales is on till Dec 19. Winter sunset is about 4:30 PM.' },
       { label: 'What to carry', text: 'A warm layer for after 4:30 PM, cash in Rs 50, Rs 100, and Rs 200 notes, and a government photo ID with your e-ticket.' },
       { label: 'What to check', text: 'Ward’s Lake gate signboard hours, pending the walk. Post-8 PM shared-cab cutoffs. The Shillong Peak closed day is conflicting, so it is never stated as fact here.' },
       { label: 'Transport', text: 'Shared cabs thin out after about 8 PM as a local pattern, not a timetable.' },
