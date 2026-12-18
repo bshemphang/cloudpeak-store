@@ -372,3 +372,6 @@ html.lenis body {
   position: relative;
   z-index: 10;
 }
+
+/* Italic serif words sit tight against the word before them. */
+h1 .italic, h2 .italic, h3 .italic { padding-left: 0.07em; }

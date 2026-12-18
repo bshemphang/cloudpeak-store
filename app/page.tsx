@@ -107,7 +107,7 @@ export default function Home() {
         <div className="max-w-wide mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <p className="eyebrow text-sohraAmber mb-1">
-              Field status · Verified Dec 4, 2026
+              Field status · Updated Dec 18, 2026
             </p>
             <p className="text-base text-pineInk font-medium leading-relaxed">
               Winter Tales is on at Ward&apos;s Lake till Dec 19. Dawki river is clearest Nov to Feb. Winter sunset is about 4:30 PM. Carry cash in Rs 50, Rs 100, and Rs 200 notes.
