@@ -67,11 +67,11 @@ export default function HeroShowcase() {
             fetchPriority="high"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/25 to-deepForest/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-deepForest via-deepForest/45 to-deepForest/25" />
       </div>
 
-      <div data-hero-content className="relative max-w-[1600px] mx-auto w-full px-5 sm:px-8 pt-44 pb-8">
-        <p data-hero-fade className="eyebrow text-cloudPaper/75">
+      <div data-hero-content className="relative max-w-[1600px] mx-auto w-full px-5 sm:px-8 pt-36 pb-6">
+        <p data-hero-fade className="eyebrow text-cloudPaper">
           Independent Meghalaya travel notes · Shillong
         </p>
 
@@ -88,11 +88,11 @@ export default function HeroShowcase() {
         </h1>
 
         <div className="mt-8 flex flex-col lg:flex-row lg:items-end gap-8 lg:gap-16">
-          <p data-hero-fade className="text-base sm:text-xl text-cloudPaper/85 leading-relaxed max-w-xl">
+          <p data-hero-fade className="text-base sm:text-xl text-cloudPaper leading-relaxed max-w-xl">
             Local notes from Shillong. Practical guides for the roads, trails and realities
             beyond the postcard.
           </p>
-          <p data-hero-fade className="font-mono text-[12px] tracking-wide text-cloudPaper/70">
+          <p data-hero-fade className="font-mono text-[12px] tracking-wide text-cloudPaper bg-deepForest/55 rounded-lg px-3 py-2">
             Published from Shillong by x3npai.
             <span className="block mt-1">Local perspective. Clear evidence. Honest uncertainty.</span>
           </p>
@@ -107,7 +107,7 @@ export default function HeroShowcase() {
           </Link>
           <a
             href="#field-log"
-            className="inline-flex items-center justify-center border border-cloudPaper/50 text-cloudPaper text-base font-semibold px-8 py-4 rounded-full hover:bg-cloudPaper/10 transition-colors"
+            className="inline-flex items-center justify-center border border-cloudPaper/70 bg-deepForest/55 text-cloudPaper text-base font-semibold px-8 py-4 rounded-full hover:bg-deepForest/75 transition-colors"
           >
             Latest field notes
           </a>
@@ -132,11 +132,11 @@ export default function HeroShowcase() {
       </div>
 
       <div className="relative max-w-[1600px] mx-auto w-full px-5 sm:px-8 pb-6 flex items-end justify-between gap-4">
-        <p className="text-[11px] text-cloudPaper/55 max-w-md">
+        <p className="text-[11px] text-cloudPaper/90 max-w-md">
           Laitlum Canyon, dry season. Photo: Medhi jyoti via Wikimedia Commons (CC BY 4.0).
           Full credits on the image credits page.
         </p>
-        <p className="hidden md:block font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/55">
+        <p className="hidden md:block font-mono text-[11px] tracking-[0.18em] uppercase text-cloudPaper/90">
           25.5788° N · 91.8933° E
         </p>
         <a

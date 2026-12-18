@@ -248,7 +248,7 @@ export default function Navbar() {
         {overHero && !open && (
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[160px] bg-gradient-to-b from-deepForest/45 via-deepForest/15 to-transparent pointer-events-none"
+            className="absolute inset-x-0 top-0 h-[180px] bg-gradient-to-b from-deepForest/70 via-deepForest/35 to-transparent pointer-events-none"
           />
         )}
         <nav
@@ -395,7 +395,7 @@ export default function Navbar() {
                       aria-expanded={expanded}
                       onClick={() => setActiveGroup(group.id)}
                       className={`w-full flex items-baseline justify-between gap-4 py-4 text-left font-display text-[24px] lg:text-[26px] font-semibold transition-colors ${
-                        expanded ? 'text-cloudPaper' : 'text-cloudPaper/55 hover:text-cloudPaper'
+                        expanded ? 'text-cloudPaper' : 'text-cloudPaper/80 hover:text-cloudPaper'
                       }`}
                     >
                       {group.label}
@@ -416,7 +416,7 @@ export default function Navbar() {
                                 onClick={closeMenu}
                                 onMouseEnter={() => link.img && setPreview({ img: link.img, caption: link.caption ?? link.label })}
                                 onFocus={() => link.img && setPreview({ img: link.img, caption: link.caption ?? link.label })}
-                                className="group flex items-baseline gap-4 py-1 font-display text-[26px] lg:text-[32px] leading-[1.15] font-medium text-cloudPaper/90 hover:text-cloudPaper transition-colors"
+                                className="group flex items-baseline gap-4 py-1.5 font-display text-[26px] lg:text-[32px] leading-[1.3] font-medium text-cloudPaper/90 hover:text-cloudPaper transition-colors"
                               >
                                 <span className="transition-transform duration-300 ease-expoOut group-hover:translate-x-2">
                                   {link.label}
@@ -427,7 +427,7 @@ export default function Navbar() {
                                 />
                               </Link>
                             ) : (
-                              <span className="flex items-baseline gap-4 py-1 font-display text-[26px] lg:text-[32px] leading-[1.15] font-medium text-cloudPaper/45">
+                              <span className="flex items-baseline gap-4 py-1.5 font-display text-[26px] lg:text-[32px] leading-[1.3] font-medium text-cloudPaper/45">
                                 {link.label}
                                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-sohraAmber bg-sohraTint/10 border border-sohraAmber/40 rounded-full px-2.5 py-1 self-center">
                                   {link.status}

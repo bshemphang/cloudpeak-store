@@ -72,7 +72,7 @@ export default function LocalStories() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mt-14 sm:mt-20">
           {/* Circular photograph, the Chania portrait idea without fake portraits */}
           <div className="lg:col-span-6 relative flex justify-center lg:justify-start">
-            <div className="relative w-[78vw] max-w-[560px] mb-8">
+            <div className="relative w-[78vw] max-w-[560px]">
             <div
               key={story.img}
               className="relative w-full aspect-square rounded-full overflow-hidden bg-mistSurface"
@@ -81,12 +81,13 @@ export default function LocalStories() {
                 src={story.img}
                 alt={story.alt}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover" style={story.place === 'Mawphlang' ? { objectPosition: '30% center' } : undefined}
               />
             </div>
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 rounded-b-full bg-gradient-to-t from-deepForest/80 to-transparent pointer-events-none" />
             <p
               key={story.place}
-              className="absolute -bottom-5 left-1/2 -translate-x-1/2 lg:left-8 lg:translate-x-0 bg-riverMist px-5 pb-1 font-display font-semibold text-pineInk leading-none text-[clamp(3rem,7vw,6.5rem)] whitespace-nowrap"
+              className="absolute bottom-7 left-1/2 -translate-x-1/2 font-display font-semibold text-cloudPaper leading-none text-[clamp(2.6rem,6vw,5.5rem)] whitespace-nowrap"
             >
               {story.place}
             </p>

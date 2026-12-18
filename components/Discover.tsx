@@ -24,7 +24,7 @@ const laitlum: Place = {
   name: 'Laitlum',
   line: 'The hills are the beginning.',
   href: '/destinations/laitlum',
-  status: 'Guide live · Not yet checked',
+  status: 'Notes live · Not yet checked',
   img: '/media/destinations/laitlum-panoramic.webp',
   alt: 'Layered ridges seen from the Laitlum viewpoint',
   credit: 'ANKAN, CC BY-SA 4.0',
@@ -95,7 +95,7 @@ function PlaceFigure({
           {place.line}
         </p>
         <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-pineMuted/70 mt-2">
-          Photo: {place.credit}
+          Photo · {place.credit}
         </p>
       </div>
     </>
@@ -115,7 +115,7 @@ function PlaceFigure({
 // different scales, names clear below the frame, honest status tags.
 export default function Discover() {
   return (
-    <section id="discover" className="relative bg-cloudPaper py-20 sm:py-32 overflow-hidden scroll-mt-20">
+    <section id="discover" className="relative bg-cloudPaper py-16 sm:py-24 overflow-hidden scroll-mt-20">
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
