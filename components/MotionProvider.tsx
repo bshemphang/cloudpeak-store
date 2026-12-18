@@ -61,10 +61,17 @@ export default function MotionProvider({ children }: { children: React.ReactNode
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
-        requestAnimationFrame(() => {
-          if (window.__lenis) window.__lenis.scrollTo(target as HTMLElement, { offset: -84, immediate: true });
-          else (target as HTMLElement).scrollIntoView();
-        });
+        const jump = () => {
+          const el = document.querySelector(hash);
+          if (!el) return;
+          if (window.__lenis) window.__lenis.scrollTo(el as HTMLElement, { offset: -84, immediate: true });
+          else (el as HTMLElement).scrollIntoView();
+        };
+        requestAnimationFrame(jump);
+        // Images and pinned sections settle after first paint and
+        // shift the target, so land again once layout is stable.
+        setTimeout(jump, 700);
+        setTimeout(jump, 1600);
       }
     } else if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });

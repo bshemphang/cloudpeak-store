@@ -256,7 +256,7 @@ export default function Navbar() {
           className="relative max-w-[1600px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-4"
         >
           {/* Live detail, the masthead's small print */}
-          <div className="hidden xl:flex items-center gap-2.5 w-[240px] shrink-0" aria-hidden="true">
+          <div className="hidden 2xl:flex items-center gap-2.5 w-[240px] shrink-0" aria-hidden="true">
             <span className={`w-1.5 h-1.5 rounded-full ${open ? 'bg-umngotTeal' : lightText ? 'bg-cloudPaper' : 'bg-umngotTeal'}`} />
             <span className={`font-mono text-[11px] tracking-[0.14em] uppercase ${toneMuted}`}>
               Now in Shillong{time ? ` · ${time}` : ''}
@@ -264,7 +264,7 @@ export default function Navbar() {
           </div>
 
           {/* Left section items */}
-          <div className="hidden lg:flex items-center gap-8 flex-1 justify-end pr-10">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 flex-1 justify-end pr-6 xl:pr-10">
             {groups.slice(0, 2).map((group) => (
               <button
                 key={group.id}
@@ -315,7 +315,7 @@ export default function Navbar() {
           </Link>
 
           {/* Right section items */}
-          <div className="hidden lg:flex items-center gap-8 flex-1 pl-10">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 flex-1 pl-6 xl:pl-10">
             <button
               type="button"
               aria-expanded={open && activeGroup === 'stories'}
@@ -334,7 +334,7 @@ export default function Navbar() {
           </div>
 
           {/* Search and menu */}
-          <div className="flex items-center gap-3 shrink-0 lg:w-[240px] lg:justify-end">
+          <div className="flex items-center gap-3 shrink-0 2xl:w-[240px] justify-end">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
