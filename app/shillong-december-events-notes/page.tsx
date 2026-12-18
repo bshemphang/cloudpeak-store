@@ -124,7 +124,7 @@ export default function DecemberEventsNotesPage() {
                 <strong>Ward&apos;s Lake, Dec 17 to 19:</strong> walk in from Police Bazar, under 1 km. Entry Rs 300 a day, children under 10 free, government photo ID at the gate.
               </li>
               <li>
-                <strong>Dec 12, Polo and LARITI:</strong> two evening shows. The risk is not getting there, it is getting back after 10 PM. Pre-arrange your return pickup before you leave town.
+                <strong>Dec 12, Polo and LARITI:</strong> these reported shows have passed and were never verified here. The notes below stay as a record of the night return problem.
               </li>
               <li>
                 <strong>Before you leave your room:</strong> warm layer for after 4:30 PM, cash in Rs 50, Rs 100, and Rs 200 notes, tickets screenshotted offline.
