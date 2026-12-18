@@ -230,7 +230,7 @@ export default function Navbar() {
     }
   }, [preview, open]);
 
-  const itemClass = `nav-item text-[12px] font-semibold tracking-[0.18em] uppercase py-2 transition-colors ${toneText} hover:text-umngotTeal`;
+  const itemClass = `nav-item whitespace-nowrap text-[12px] font-semibold tracking-[0.18em] uppercase py-2 transition-colors ${toneText} hover:text-umngotTeal`;
 
   return (
     <>
@@ -380,8 +380,8 @@ export default function Navbar() {
             className="absolute inset-0 lg:inset-x-[3.5vw] lg:top-[92px] lg:bottom-[3.5vh] bg-deepForest text-cloudPaper overflow-hidden flex"
           >
             {/* Links column */}
-            <div className="menu-scroll flex-1 min-w-0 overflow-y-auto px-6 sm:px-10 lg:px-14 pt-24 lg:pt-12 pb-10 flex flex-col">
-              <p data-nav-rise className="eyebrow text-cloudPaper/50 mb-8">
+            <div data-lenis-prevent className="menu-scroll flex-1 min-w-0 overflow-y-auto overscroll-contain px-6 sm:px-10 lg:px-14 pt-24 lg:pt-10 pb-10 flex flex-col">
+              <p data-nav-rise className="eyebrow text-cloudPaper/50 mb-5">
                 Meghalaya, without the guesswork
               </p>
 
@@ -394,7 +394,7 @@ export default function Navbar() {
                       data-nav-rise
                       aria-expanded={expanded}
                       onClick={() => setActiveGroup(group.id)}
-                      className={`w-full flex items-baseline justify-between gap-4 py-4 text-left font-display text-[26px] lg:text-[30px] font-semibold transition-colors ${
+                      className={`w-full flex items-baseline justify-between gap-4 py-4 text-left font-display text-[24px] lg:text-[26px] font-semibold transition-colors ${
                         expanded ? 'text-cloudPaper' : 'text-cloudPaper/55 hover:text-cloudPaper'
                       }`}
                     >
@@ -416,7 +416,7 @@ export default function Navbar() {
                                 onClick={closeMenu}
                                 onMouseEnter={() => link.img && setPreview({ img: link.img, caption: link.caption ?? link.label })}
                                 onFocus={() => link.img && setPreview({ img: link.img, caption: link.caption ?? link.label })}
-                                className="group flex items-baseline gap-4 py-1.5 font-display text-[30px] lg:text-[38px] leading-[1.15] font-medium text-cloudPaper/90 hover:text-cloudPaper transition-colors"
+                                className="group flex items-baseline gap-4 py-1 font-display text-[26px] lg:text-[32px] leading-[1.15] font-medium text-cloudPaper/90 hover:text-cloudPaper transition-colors"
                               >
                                 <span className="transition-transform duration-300 ease-expoOut group-hover:translate-x-2">
                                   {link.label}
@@ -427,7 +427,7 @@ export default function Navbar() {
                                 />
                               </Link>
                             ) : (
-                              <span className="flex items-baseline gap-4 py-1.5 font-display text-[30px] lg:text-[38px] leading-[1.15] font-medium text-cloudPaper/45">
+                              <span className="flex items-baseline gap-4 py-1 font-display text-[26px] lg:text-[32px] leading-[1.15] font-medium text-cloudPaper/45">
                                 {link.label}
                                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-sohraAmber bg-sohraTint/10 border border-sohraAmber/40 rounded-full px-2.5 py-1 self-center">
                                   {link.status}

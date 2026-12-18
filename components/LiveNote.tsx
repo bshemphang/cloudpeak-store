@@ -3,18 +3,18 @@ import Link from 'next/link';
 const decisions = [
   {
     venue: "Ward's Lake",
-    when: 'Dec 17 to 19',
-    line: 'Winter Tales, Rs 300 a day. Walk in from Police Bazar, under 1 km. Carry a government photo ID.',
+    when: 'On now, till Dec 19',
+    line: 'Winter Tales is on now, Rs 300 a day. Walk in from Police Bazar, under 1 km. Carry a government photo ID.',
   },
   {
     venue: 'Polo Grounds',
-    when: 'Dec 12',
-    line: 'A large concert is reported at Polo Grounds, not yet verified. Evening diversions around Polo and Lumjingshai are likely. Pre-arrange your return.',
+    when: 'Dec 12, passed',
+    line: 'The reported Polo Grounds concert date has passed. It was never verified here, so no result is claimed.',
   },
   {
     venue: 'LARITI',
-    when: 'Dec 12, 6 to 10 PM',
-    line: 'A second show is reported at LARITI, about 7 to 9 km out, not yet verified. The 10 PM exit is the risk. Pre-arrange pickup before you leave town.',
+    when: 'Dec 12, passed',
+    line: 'The reported LARITI show date has passed. It was never verified here, so no result is claimed.',
   },
 ];
 
@@ -29,9 +29,8 @@ export default function LiveNote() {
               December Events Notes
             </h2>
             <p className="text-base sm:text-lg text-pineMuted leading-relaxed mt-4 max-w-measure">
-              Dec 12 at Polo and LARITI, and Dec 17 to 19 Winter Tales at Ward&apos;s Lake.
-              Walk, exit, and night return reality, with the gate rules people miss and the
-              10 PM exit trap at New Shillong.
+              Winter Tales is on at Ward&apos;s Lake till Dec 19. Walk, exit, and night return
+              reality, with the gate rules people miss. The Dec 12 reported shows have passed.
             </p>
             <div className="mt-6 space-y-3">
               {decisions.map((d) => (

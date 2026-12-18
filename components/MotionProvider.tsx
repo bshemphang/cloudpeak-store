@@ -54,6 +54,23 @@ export default function MotionProvider({ children }: { children: React.ReactNode
   }, []);
 
   useEffect(() => {
+    // New page starts at the top, hash links land on their section.
+    // Without this Lenis keeps the old scroll position and About
+    // opens near the footer.
+    const hash = window.location.hash;
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        requestAnimationFrame(() => {
+          if (window.__lenis) window.__lenis.scrollTo(target as HTMLElement, { offset: -84, immediate: true });
+          else (target as HTMLElement).scrollIntoView();
+        });
+      }
+    } else if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
     ScrollTrigger.refresh();
 
     // Shared reveal language. Elements stay visible without JS or under
@@ -76,7 +93,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 0%', scrub: 0.4 },
+            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 30%', scrub: 0.4 },
           },
         );
         const img = el.querySelector('img');
@@ -87,7 +104,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
             {
               scale: 1,
               ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 0%', scrub: 0.4 },
+              scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 30%', scrub: 0.4 },
             },
           );
         }
