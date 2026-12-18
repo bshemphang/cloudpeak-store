@@ -67,7 +67,7 @@ const DESTINATIONS: Record<string, Destination> = {
       'Winter Tales runs Dec 17 to 19, 2026 at Ward’s Lake, under 1 km from Police Bazar, with entry at Rs 300 a day, children under 10 free, and a government photo ID asked at the gate. Walk in, because parking around Police Bazar is tight and the roads jam easily after 3 PM.',
     ],
     expect:
-      'A small hill city where the practical questions are transport, closures, and night returns. The reported Dec 12 evening events at Polo Grounds and LARITI have passed and were never verified here. Winter Tales is on at Ward's Lake till Dec 19. Winter sunset is about 4:30 PM, and the temperature drops fast after it, so carry a warm layer and cash in Rs 50, Rs 100, and Rs 200 notes.',
+      'A small hill city where the practical questions are transport, closures, and night returns. The reported Dec 12 evening events at Polo Grounds and LARITI have passed and were never verified here. Winter Tales is on at Ward\'s Lake till Dec 19. Winter sunset is about 4:30 PM, and the temperature drops fast after it, so carry a warm layer and cash in Rs 50, Rs 100, and Rs 200 notes.',
     experience: [
       {
         img: '/media/documentary/police-bazar-road.webp',
